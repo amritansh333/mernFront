@@ -2,7 +2,7 @@ import ApplicationsSection from "@/components/machine-components/ApplicationsSec
 import SpecificationsSection from "@/components/machine-components/SpecificationsSection";
 import HeroSection from "@/components/machine-components/HeroSection";
 //import ProductCardsSection from "@/components/machine-components/ProductCardsSection";
-
+import IndustriesMarquee from "@/components/machine-components/IndustriesMarquee";
 import type {
   MachineComponentDownload,
   MachineComponentProduct,
@@ -166,11 +166,12 @@ export default function ProductRenderer({
         materials={product.materials ?? []}
       />
 
-      {/* Landing page only */}
-
       <SpecificationsSection specifications={specifications} />
 
       <ApplicationsSection applications={applications} />
+
+      {/* Related Industries Marquee */}
+      <IndustriesMarquee industries={product?.industries} />
     </>
   );
 }

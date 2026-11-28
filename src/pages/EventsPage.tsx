@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import {
-  ChevronDown,
-  Clock3,
-  Search,
-} from "lucide-react";
+import { ChevronDown, Clock3, Search } from "lucide-react";
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import EventCard from "@/components/EventCard";
@@ -165,8 +161,7 @@ export default function EventsPage() {
       const eventYear = getEventYear(item);
 
       const matchesYear =
-        selectedYear === "All" ||
-        eventYear?.toString() === selectedYear;
+        selectedYear === "All" || eventYear?.toString() === selectedYear;
 
       const searchable = [
         item.title,
@@ -190,8 +185,7 @@ export default function EventsPage() {
      RESET FILTERS
   ===================================================== */
 
-  const hasActiveFilters =
-    search.trim().length > 0 || selectedYear !== "All";
+  const hasActiveFilters = search.trim().length > 0 || selectedYear !== "All";
 
   function clearFilters() {
     setSearch("");
@@ -226,40 +220,40 @@ export default function EventsPage() {
     Single-line responsive layout
 ================================================= */}
 
-<section
-  className="
+      <section
+        className="
     container mx-auto
     px-5 py-5
     sm:px-6 sm:py-6
     lg:py-7
   "
->
-  <div
-    className="
+      >
+        <div
+          className="
       flex w-full items-center gap-2
       rounded-xl border border-border
       bg-card p-2 shadow-sm
     "
-  >
-    {/* Search */}
+        >
+          {/* Search */}
 
-    <div className="relative min-w-0 flex-1">
-      <Search
-        className="
+          <div className="relative min-w-0 flex-1">
+            <Search
+              className="
           pointer-events-none absolute left-3 top-1/2
           h-4 w-4 -translate-y-1/2
           text-muted-foreground
         "
-        aria-hidden="true"
-      />
+              aria-hidden="true"
+            />
 
-      <input
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search events..."
-        aria-label="Search events"
-        className="
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search events..."
+              aria-label="Search events"
+              className="
           h-11 w-full min-w-0
           rounded-xl border border-transparent
           bg-surface-subtle
@@ -271,17 +265,17 @@ export default function EventsPage() {
           focus:border-primary/30
           focus:ring-2 focus:ring-primary/10
         "
-      />
-    </div>
+            />
+          </div>
 
-    {/* Year Filter */}
+          {/* Year Filter */}
 
-<div className="relative shrink-0 w-[112px] xs:w-[120px] sm:w-36 md:w-44">
-  <select
-    value={selectedYear}
-    onChange={(event) => setSelectedYear(event.target.value)}
-    aria-label="Filter events by year"
-    className="
+          <div className="relative shrink-0 w-[112px] xs:w-[120px] sm:w-36 md:w-44">
+            <select
+              value={selectedYear}
+              onChange={(event) => setSelectedYear(event.target.value)}
+              aria-label="Filter events by year"
+              className="
       h-11 w-full appearance-none
       rounded-xl border border-border
       bg-background
@@ -292,27 +286,27 @@ export default function EventsPage() {
       focus:border-primary
       focus:ring-2 focus:ring-primary/10
     "
-  >
-    <option value="All">ALL YEARS</option>
+            >
+              <option value="All">ALL YEARS</option>
 
-    {years.map((year) => (
-      <option key={year} value={year}>
-        {year}
-      </option>
-    ))}
-  </select>
+              {years.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
 
-  <ChevronDown
-    className="
+            <ChevronDown
+              className="
       pointer-events-none absolute right-2 top-1/2
       h-4 w-4 -translate-y-1/2
       text-muted-foreground
     "
-    aria-hidden="true"
-  />
-</div>
-  </div>
-</section>
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* =================================================
           EVENTS LIST

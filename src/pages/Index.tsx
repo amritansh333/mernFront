@@ -235,7 +235,7 @@ const brandFamilies = [
     slug: "plascon-v",
     path: "/products/thermoplastics-semi-finished-products/sheets-blocks/plascon-v",
     name: "Ultra-High Molecular Weight Polyethylene (UHMWPE)",
-    prop: "Thermoplastics with low coefficient of friction and high abrasion resistance for Engineering Solutions",
+    prop: "Low-friction, high-abrasion-resistance UHMW PE for machined engineering components",
     image: plasconV,
   },
   {
@@ -314,7 +314,7 @@ const whyPoints = [
   {
     icon: Ruler,
     title: "Our Mission & Values",
-    desc: "To design superior performance polymer materials, and to have Khanna Polyrib establish standards in the quality.",
+    desc: "To design high-performance polymer materials and set the quality standard for our industry.",
   },
   {
     icon: BadgeCheck,
@@ -367,7 +367,7 @@ const promise = [
   {
     icon: Lightbulb,
     title: "Innovate with Technology",
-    desc: "Innovate as per latest technology with world-class infrastructure facilities.",
+    desc: "We adopt the latest processing technology in world-class facilities.",
   },
   {
     icon: PackageCheck,
@@ -1274,7 +1274,7 @@ function PolymersSection() {
               </h2>
 
               <Link to="/materials" className="cta-link">
-                View all Material families
+                View all material families
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -1563,7 +1563,7 @@ function InfrastructureSection() {
           <p className="text-muted-foreground text-sm mt-3 max-w-xl mx-auto">
             From extrusion to precision CNC machining —{" "}
             <span className="font-semibold text-base text-primary">
-              Fully equipped to deliver any polymer component at any volume.
+              fully equipped to deliver any polymer component at any volume.
             </span>
           </p>
         </div>
@@ -2111,13 +2111,13 @@ const Index = () => {
       >
         <div className="container max-w-7xl mx-auto px-6 text-center">
           <h2 className="polyrib-cta-heading font-heading text-3xl text-primary-foreground mb-4">
-            Upgrade to smarter thermoplastics. Partner with Polyrib
+            Upgrade to smarter thermoplastics. Partner with Polyrib.
           </h2>
 
           <p className="polyrib-cta-description text-primary-foreground/70 mb-8 max-w-xl mx-auto text-sm leading-relaxed">
             Precision-engineered plastic sheets and components that deliver
             long-term performance in demanding applications. Our engineering
-            team responds within 24 hours.
+            team responds within 48 hours.
           </p>
 
           <div className="polyrib-cta-button-wrapper flex flex-col sm:flex-row gap-3 justify-center">

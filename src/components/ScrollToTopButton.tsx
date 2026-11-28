@@ -24,8 +24,7 @@ const ScrollToTopButton: React.FC = () => {
     );
 
   // Raise the Scroll-to-Top button on pages that have sticky CTAs
-  const hasStickyProductCTAs =
-    isProductDetail || isMachineComponentSubcategory;
+  const hasStickyProductCTAs = isProductDetail || isMachineComponentSubcategory;
 
   useEffect(() => {
     const handleScroll = (): void => {
@@ -81,10 +80,7 @@ const ScrollToTopButton: React.FC = () => {
       `}
     >
       {/* SVG Progress Ring */}
-      <svg
-        className="absolute w-full h-full -rotate-90"
-        viewBox="0 0 56 56"
-      >
+      <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 56 56">
         <circle
           cx="28"
           cy="28"

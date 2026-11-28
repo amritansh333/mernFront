@@ -43,7 +43,7 @@ function getNavItems(
       megaMenu: true,
       columns: [
         {
-          heading: "Thermoplastics Semi-Finished Products",
+          heading: "Thermoplastic Semi-Finished Products",
           headingHref: "/products/thermoplastics-semi-finished-products",
           items: [
             {
@@ -169,7 +169,7 @@ function getNavItems(
           ],
         },
         {
-          heading: "Thermoplastics Engineered Products",
+          heading: "Thermoplastic Engineered Products",
           headingHref: "/products/thermoplastics-machine-components",
           items: [
             {
@@ -376,7 +376,7 @@ function getNavItems(
         { label: "PC (Pcclear)", href: "/materials/pc" },
         { label: "PP (Polyrib P)", href: "/materials/pp" },
         { label: "HDPE (Polyrib H)", href: "/materials/hdpe" },
-        { label: "Nylon (Kaylon)", href: "/materials/pa6" },
+        { label: "Cast Nylon (Kaylon)", href: "/materials/pa6" },
         { label: "Acetal / POM (Paketal)", href: "/materials/acetal-pom" },
         { label: "ABS / ASA (Polyrib A)", href: "/materials/abs" },
         { label: "PE / UHMW PE (Plascon)", href: "/materials/pe" },

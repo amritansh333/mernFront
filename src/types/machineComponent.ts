@@ -24,6 +24,13 @@ export interface MachineComponentMaterial {
   slug: string;
 }
 
+export interface MachineComponentIndustry {
+  _id: string;
+  name: string;
+  slug: string;
+  path?: string;
+}
+
 export interface MachineComponentProduct {
   hierarchy: MachineComponentHierarchy;
   _id?: string;
@@ -39,6 +46,7 @@ export interface MachineComponentProduct {
   seo?: MachineComponentSeo;
   downloads?: MachineComponentDownload[];
   materials?: MachineComponentMaterial[];
+  industries?: MachineComponentIndustry[];
 }
 
 export interface MachineComponentDataDetails {

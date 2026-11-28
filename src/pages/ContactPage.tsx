@@ -746,7 +746,9 @@ const getAncestorPaths = (path: string): string[] => {
 
 export default function ContactPage() {
   const [activeTab, setActiveTab] = useState<Tab>("quote");
-  const [activeContactFolder, setActiveContactFolder] = useState<string | null>(null);
+  const [activeContactFolder, setActiveContactFolder] = useState<string | null>(
+    null,
+  );
 
   /* Quote form */
   const [formData, setFormData] = useState({
@@ -1424,54 +1426,52 @@ export default function ContactPage() {
             {/* RIGHT: ACTION BUTTONS */}
 
             <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[440px]">
-  {/* REQUEST A QUOTE */}
-  <button
-    type="button"
-    onClick={() => handleTabChange("quote")}
-    aria-pressed={activeTab === "quote"}
-    className={`rounded-xl border border-primary w-full min-w-0 ${
-      tabButtonBase
-    } ${
-      activeTab === "quote" ? tabButtonActive : tabButtonInactive
-    }`}
-  >
-    <PenLine className="w-4 h-4 shrink-0" />
+              {/* REQUEST A QUOTE */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("quote")}
+                aria-pressed={activeTab === "quote"}
+                className={`rounded-xl border border-primary w-full min-w-0 ${
+                  tabButtonBase
+                } ${
+                  activeTab === "quote" ? tabButtonActive : tabButtonInactive
+                }`}
+              >
+                <PenLine className="w-4 h-4 shrink-0" />
 
-    <span className="min-w-0 whitespace-nowrap text-center">
-      Request a Quote
-    </span>
+                <span className="min-w-0 whitespace-nowrap text-center">
+                  Request a Quote
+                </span>
 
-    <ArrowRight
-      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-        activeTab === "quote" ? "translate-x-0.5" : ""
-      }`}
-    />
-  </button>
+                <ArrowRight
+                  className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                    activeTab === "quote" ? "translate-x-0.5" : ""
+                  }`}
+                />
+              </button>
 
-  {/* SEND YOUR DRAWING */}
-  <button
-    type="button"
-    onClick={() => handleTabChange("drawing")}
-    aria-pressed={activeTab === "drawing"}
-    className={`rounded-xl w-full min-w-0 ${
-      tabButtonBase
-    } ${
-      activeTab === "drawing" ? tabButtonActive : tabButtonInactive
-    }`}
-  >
-    <Upload className="w-4 h-4 shrink-0" />
+              {/* SEND YOUR DRAWING */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("drawing")}
+                aria-pressed={activeTab === "drawing"}
+                className={`rounded-xl w-full min-w-0 ${tabButtonBase} ${
+                  activeTab === "drawing" ? tabButtonActive : tabButtonInactive
+                }`}
+              >
+                <Upload className="w-4 h-4 shrink-0" />
 
-    <span className="min-w-0 whitespace-nowrap text-center">
-      Send Your Drawing
-    </span>
+                <span className="min-w-0 whitespace-nowrap text-center">
+                  Send Your Drawing
+                </span>
 
-    <ArrowRight
-      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-        activeTab === "drawing" ? "translate-x-0.5" : ""
-      }`}
-    />
-  </button>
-</div>
+                <ArrowRight
+                  className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                    activeTab === "drawing" ? "translate-x-0.5" : ""
+                  }`}
+                />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1485,455 +1485,469 @@ export default function ContactPage() {
     CONTACT FOLDER INTERACTION
 ================================================= */}
 
-<section
-  className="contact-folder-section mb-10 sm:mb-14"
-  aria-label="Contact information folders"
->
-  <div className="mb-4">
-    <p className="section-label">Contact Information</p>
-  </div>
-
-  {(() => {
-    const folders = [
-      {
-        id: "corporate",
-        title: "Corporate Office",
-        subtitle: "Kanpur · Corporate Office",
-        eyebrow: "Head Office",
-        tone: "corporate",
-      },
-      {
-        id: "works",
-        title: "Works",
-        subtitle: "Unnao · Manufacturing",
-        eyebrow: "Manufacturing",
-        tone: "works",
-      },
-      {
-        id: "associate",
-        title: "Associate Concerns",
-        subtitle: "KBK Plascon",
-        eyebrow: "Associate Concern",
-        tone: "associate",
-      },
-      {
-        id: "distributor",
-        title: "Distributors",
-        subtitle: "Regional contacts",
-        eyebrow: "Regional Network",
-        tone: "distributor",
-      },
-    ];
-
-    const activeFolder = folders.find(
-      (folder) => folder.id === activeContactFolder
-    );
-
-    const contactPanel = activeFolder ? (
-      <div className="contact-folder-panel-wrapper contact-folder-panel-wrapper--open">
-            <div
-              key={activeFolder.id}
-              id={`contact-folder-content-${activeFolder.id}`}
-              className={`contact-folder-panel contact-folder-panel--${activeFolder.tone}`}
-              role="region"
-              aria-label={`${activeFolder.title} contact details`}
-            >
-              {/* PANEL HEADER */}
-              <div className="contact-folder-panel-header">
-                <div className="contact-folder-panel-heading">
-                  <div className="contact-folder-panel-icon">
-                    <FolderOpen />
-                  </div>
-
-                  <div className="min-w-0">
-                    
-
-                    <h3 className="contact-folder-panel-title">
-                      {activeFolder.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveContactFolder(null)}
-                  className="contact-folder-close"
-                  aria-label="Close selected contact folder"
-                >
-                  <Minus />
-                  <span>Close</span>
-                </button>
-              </div>
-
-              {/* CORPORATE OFFICE */}
-              {activeContactFolder === "corporate" && (
-                <div className="contact-folder-content">
-                  <div className="contact-details-list">
-                    <div className="contact-detail-row">
-                      <MapPin className="contact-detail-icon" />
-
-                      <p>
-                        24/186, Birhana Road,
-                        <br />
-                        Kanpur – 208001, Uttar Pradesh
-                      </p>
-                    </div>
-
-                    <a
-                      href="tel:05124056299"
-                      className="contact-detail-link"
-                    >
-                      <Phone className="contact-detail-icon" />
-                      <span>0512-4056299</span>
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              {/* WORKS */}
-              {activeContactFolder === "works" && (
-                <div className="contact-folder-content">
-                  <div className="contact-details-list">
-                    <div className="contact-detail-row">
-                      <MapPin className="contact-detail-icon" />
-
-                      <p>
-                        191, Akrampur Industrial Estate,
-                        <br />
-                        Unnao – 209862, Uttar Pradesh, India
-                      </p>
-                    </div>
-
-                    <div className="contact-phone-group">
-                      {[
-                        "0515-3505329",
-                        "9936794816",
-                        "9936794805",
-                        "9936794868",
-                      ].map((number) => (
-                        <a
-                          key={number}
-                          href={`tel:${number.replace(/[^0-9+]/g, "")}`}
-                          className="contact-detail-link"
-                        >
-                          <Phone className="contact-detail-icon" />
-                          <span>{number}</span>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* ASSOCIATE CONCERN */}
-              {activeContactFolder === "associate" && (
-                <div className="contact-folder-content">
-                  <div className="contact-details-list">
-                    <div className="contact-detail-row">
-                      <MapPin className="contact-detail-icon" />
-
-                      <p>
-                        53, Akrampur Industrial Estate,
-                        <br />
-                        Unnao – 209862, Uttar Pradesh, India
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* DISTRIBUTOR NETWORK */}
-              {activeContactFolder === "distributor" && (
-                <div className="contact-folder-content contact-folder-content--distributors">
-
-                  {/* DELHI */}
-                  <article className="distributor-region">
-                    <div className="distributor-region-heading">
-                      <span className="distributor-region-marker">
-                        <MapPin />
-                      </span>
-
-                      <h4>Delhi – Okhla</h4>
-                    </div>
-
-                    <p className="distributor-company">
-                      KBK Polymers Pvt. Ltd.
-                    </p>
-
-                    <p className="distributor-address">
-                      A-107, DDA Complex, Okhla Industrial Area Phase 2
-                    </p>
-
-                    <div className="distributor-links">
-                      <a
-                        href="tel:+911126384242"
-                        className="contact-detail-link"
-                      >
-                        <Phone className="contact-detail-icon" />
-                        <span>+91 11 26384242 / 4343</span>
-                      </a>
-
-                      <a
-                        href="tel:+919871199895"
-                        className="contact-detail-link"
-                      >
-                        <Phone className="contact-detail-icon" />
-                        <span>+91 9871199895</span>
-                      </a>
-
-                      <a
-                        href="mailto:polyrib@rediffmail.com"
-                        className="contact-detail-link"
-                      >
-                        <Mail className="contact-detail-icon" />
-                        <span>polyrib@rediffmail.com</span>
-                      </a>
-                    </div>
-                  </article>
-
-                  {/* MAHARASHTRA */}
-                  <article className="distributor-region">
-                    <div className="distributor-region-heading">
-                      <span className="distributor-region-marker">
-                        <MapPin />
-                      </span>
-
-                      <h4>Maharashtra – Bhiwandi</h4>
-                    </div>
-
-                    <p className="distributor-company">
-                      KBK Polymers Pvt. Ltd.
-                    </p>
-
-                    <p className="distributor-address">
-                      B-37, 38 Paresh Complex, Village Kalher,
-                      <br />
-                      Bhiwandi – 421302, Maharashtra
-                    </p>
-
-                    <div className="distributor-links">
-                      <a
-                        href="tel:02522276225"
-                        className="contact-detail-link"
-                      >
-                        <Phone className="contact-detail-icon" />
-                        <span>02522-276225</span>
-                      </a>
-
-                      <a
-                        href="tel:+917738066056"
-                        className="contact-detail-link"
-                      >
-                        <Phone className="contact-detail-icon" />
-                        <span>+91 7738060656</span>
-                      </a>
-
-                      <a
-                        href="mailto:kbk_sachin@polyrib.com"
-                        className="contact-detail-link"
-                      >
-                        <Mail className="contact-detail-icon" />
-                        <span>kbk_sachin@polyrib.com</span>
-                      </a>
-                    </div>
-                  </article>
-
-                  {/* GUJARAT */}
-                  <article className="distributor-region">
-                    <div className="distributor-region-heading">
-                      <span className="distributor-region-marker">
-                        <MapPin />
-                      </span>
-
-                      <h4>Gujarat – Ahmedabad</h4>
-                    </div>
-
-                    <p className="distributor-company">
-                      KBK Polymers Pvt. Ltd.
-                    </p>
-
-                    <p className="distributor-address">
-                      National Bobin Compound, 239 Pushkar Industrial Estate,
-                      <br />
-                      Opp. Macons Factory, PH1 DIDC Vatwa,
-                      <br />
-                      Ahmedabad – 382445, Gujarat, India
-                    </p>
-
-                    <div className="distributor-links">
-                      {["9936794816", "9651999807"].map((number) => (
-                        <a
-                          key={number}
-                          href={`tel:${number}`}
-                          className="contact-detail-link"
-                        >
-                          <Phone className="contact-detail-icon" />
-                          <span>{number}</span>
-                        </a>
-                      ))}
-
-                      <a
-                        href="mailto:kbk_pk@polyrib.com"
-                        className="contact-detail-link"
-                      >
-                        <Mail className="contact-detail-icon" />
-                        <span>kbk_pk@polyrib.com</span>
-                      </a>
-                    </div>
-                  </article>
-
-                  {/* CENTRAL CONTACT */}
-                  <article className="distributor-region distributor-region--central">
-                    <div className="distributor-region-heading">
-                      <span className="distributor-region-marker">
-                        <Mail />
-                      </span>
-
-                      <h4>Central Contact</h4>
-                    </div>
-
-                    <div className="distributor-links">
-                      <a
-                        href="mailto:info@polyrib.com"
-                        className="contact-detail-link"
-                      >
-                        <Mail className="contact-detail-icon" />
-                        <span>info@polyrib.com</span>
-                      </a>
-
-                      <a
-                        href="https://www.polyrib.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-detail-link"
-                      >
-                        <ArrowRight className="contact-detail-icon" />
-                        <span>www.polyrib.com</span>
-                      </a>
-                    </div>
-                  </article>
-                </div>
-              )}
-
-              
-            </div>
-      </div>
-    ) : null;
-
-    return (
-      <>
-        {/* FOLDER CARDS + RESPONSIVE CONTACT PANEL */}
-<div className="contact-folder-grid">
-  {folders.map((folder, index) => {
-    const isActive = activeContactFolder === folder.id;
-
-    return (
-      <React.Fragment key={folder.id}>
-        <button
-          type="button"
-          onClick={() =>
-            setActiveContactFolder((current) =>
-              current === folder.id ? null : folder.id
-            )
-          }
-          aria-expanded={isActive}
-          aria-controls={`contact-folder-content-${folder.id}`}
-          aria-label={`${isActive ? "Close" : "Open"} ${
-            folder.title
-          } contact folder`}
-          className={`contact-folder-card contact-folder-card--${folder.tone} ${
-            isActive ? "contact-folder-card--active" : ""
-          }`}
+        <section
+          className="contact-folder-section mb-10 sm:mb-14"
+          aria-label="Contact information folders"
         >
-          <svg
-  className="contact-folder-shape"
-  viewBox="0 0 400 260"
-  preserveAspectRatio="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
-  <defs>
-    {/* Folder surface: slightly darker Polyrib blue on the left, fading to white on the right */}
-    <linearGradient
-      id={`folder-background-gradient-${folder.id}`}
-      x1="0%"
-      y1="0%"
-      x2="100%"
-      y2="0%"
-    >
-      <stop offset="0%" stopColor="#C5E3F0" />
-      <stop offset="20%" stopColor="#D3EAF4" />
-      <stop offset="45%" stopColor="#E6F2F8" />
-      <stop offset="75%" stopColor="#F5FAFC" />
-      <stop offset="100%" stopColor="#FFFFFF" />
-    </linearGradient>
+          <div className="mb-4">
+            <p className="section-label">Contact Information</p>
+          </div>
 
-    {/* Restrained industrial drafting pattern: fine traces and precision nodes */}
-    <pattern
-      id={`folder-technical-pattern-${folder.id}`}
-      width="72"
-      height="72"
-      patternUnits="userSpaceOnUse"
-    >
-      <g
-        fill="none"
-        stroke="#279ECE"
-        strokeWidth="0.85"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.13"
-      >
-        <path d="M8 18 H27 L35 10 H58" />
-        <path d="M20 54 H39 L47 46 H68" />
-        <path d="M8 18 V34 H18" />
-        <path d="M58 10 V26 H68" />
-      </g>
+          {(() => {
+            const folders = [
+              {
+                id: "corporate",
+                title: "Corporate Office",
+                subtitle: "Kanpur · Corporate Office",
+                eyebrow: "Head Office",
+                tone: "corporate",
+              },
+              {
+                id: "works",
+                title: "Works",
+                subtitle: "Unnao · Manufacturing",
+                eyebrow: "Manufacturing",
+                tone: "works",
+              },
+              {
+                id: "associate",
+                title: "Associate Concerns",
+                subtitle: "KBK Plascon",
+                eyebrow: "Associate Concern",
+                tone: "associate",
+              },
+              {
+                id: "distributor",
+                title: "Distributors",
+                subtitle: "Regional contacts",
+                eyebrow: "Regional Network",
+                tone: "distributor",
+              },
+            ];
 
-      <g fill="#279ECE" opacity="0.17">
-        <circle cx="8" cy="18" r="1.5" />
-        <circle cx="35" cy="10" r="1.5" />
-        <circle cx="58" cy="10" r="1.5" />
-        <circle cx="20" cy="54" r="1.5" />
-        <circle cx="47" cy="46" r="1.5" />
-        <circle cx="68" cy="46" r="1.5" />
-      </g>
-    </pattern>
+            const activeFolder = folders.find(
+              (folder) => folder.id === activeContactFolder,
+            );
 
-    {/* Fade the detail toward the text so the folder label stays clear */}
-    <linearGradient
-      id={`folder-pattern-fade-${folder.id}`}
-      x1="0"
-      y1="0"
-      x2="0"
-      y2="1"
-    >
-      <stop offset="0%" stopColor="white" stopOpacity="0.9" />
-      <stop offset="42%" stopColor="white" stopOpacity="0.55" />
-      <stop offset="72%" stopColor="white" stopOpacity="0.12" />
-      <stop offset="100%" stopColor="white" stopOpacity="0" />
-    </linearGradient>
+            const contactPanel = activeFolder ? (
+              <div className="contact-folder-panel-wrapper contact-folder-panel-wrapper--open">
+                <div
+                  key={activeFolder.id}
+                  id={`contact-folder-content-${activeFolder.id}`}
+                  className={`contact-folder-panel contact-folder-panel--${activeFolder.tone}`}
+                  role="region"
+                  aria-label={`${activeFolder.title} contact details`}
+                >
+                  {/* PANEL HEADER */}
+                  <div className="contact-folder-panel-header">
+                    <div className="contact-folder-panel-heading">
+                      <div className="contact-folder-panel-icon">
+                        <FolderOpen />
+                      </div>
 
-    <mask
-      id={`folder-pattern-mask-${folder.id}`}
-      maskUnits="userSpaceOnUse"
-      x="0"
-      y="0"
-      width="400"
-      height="260"
-    >
-      <rect
-        width="400"
-        height="260"
-        fill={`url(#folder-pattern-fade-${folder.id})`}
-      />
-    </mask>
-  </defs>
+                      <div className="min-w-0">
+                        <h3 className="contact-folder-panel-title">
+                          {activeFolder.title}
+                        </h3>
+                      </div>
+                    </div>
 
-  {/* Main folder */}
-  <path
-    className="contact-folder-shape-fill"
-    style={{ fill: `url(#folder-background-gradient-${folder.id})` }}
-    d="
+                    <button
+                      type="button"
+                      onClick={() => setActiveContactFolder(null)}
+                      className="contact-folder-close"
+                      aria-label="Close selected contact folder"
+                    >
+                      <Minus />
+                      <span>Close</span>
+                    </button>
+                  </div>
+
+                  {/* CORPORATE OFFICE */}
+                  {activeContactFolder === "corporate" && (
+                    <div className="contact-folder-content">
+                      <div className="contact-details-list">
+                        <div className="contact-detail-row">
+                          <MapPin className="contact-detail-icon" />
+
+                          <p>
+                            24/186, Birhana Road,
+                            <br />
+                            Kanpur – 208001, Uttar Pradesh
+                          </p>
+                        </div>
+
+                        <a
+                          href="tel:05124056299"
+                          className="contact-detail-link"
+                        >
+                          <Phone className="contact-detail-icon" />
+                          <span>0512-4056299</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* WORKS */}
+                  {activeContactFolder === "works" && (
+                    <div className="contact-folder-content">
+                      <div className="contact-details-list">
+                        <div className="contact-detail-row">
+                          <MapPin className="contact-detail-icon" />
+
+                          <p>
+                            191, Akrampur Industrial Estate,
+                            <br />
+                            Unnao – 209862, Uttar Pradesh, India
+                          </p>
+                        </div>
+
+                        <div className="contact-phone-group">
+                          {[
+                            "0515-3505329",
+                            "9936794816",
+                            "9936794805",
+                            "9936794868",
+                          ].map((number) => (
+                            <a
+                              key={number}
+                              href={`tel:${number.replace(/[^0-9+]/g, "")}`}
+                              className="contact-detail-link"
+                            >
+                              <Phone className="contact-detail-icon" />
+                              <span>{number}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ASSOCIATE CONCERN */}
+                  {activeContactFolder === "associate" && (
+                    <div className="contact-folder-content">
+                      <div className="contact-details-list">
+                        <div className="contact-detail-row">
+                          <MapPin className="contact-detail-icon" />
+
+                          <p>
+                            53, Akrampur Industrial Estate,
+                            <br />
+                            Unnao – 209862, Uttar Pradesh, India
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* DISTRIBUTOR NETWORK */}
+                  {activeContactFolder === "distributor" && (
+                    <div className="contact-folder-content contact-folder-content--distributors">
+                      {/* DELHI */}
+                      <article className="distributor-region">
+                        <div className="distributor-region-heading">
+                          <span className="distributor-region-marker">
+                            <MapPin />
+                          </span>
+
+                          <h4>Delhi – Okhla</h4>
+                        </div>
+
+                        <p className="distributor-company">
+                          KBK Polymers Pvt. Ltd.
+                        </p>
+
+                        <p className="distributor-address">
+                          A-107, DDA Complex, Okhla Industrial Area Phase 2
+                        </p>
+
+                        <div className="distributor-links">
+                          <a
+                            href="tel:+911126384242"
+                            className="contact-detail-link"
+                          >
+                            <Phone className="contact-detail-icon" />
+                            <span>+91 11 26384242 / 4343</span>
+                          </a>
+
+                          <a
+                            href="tel:+919871199895"
+                            className="contact-detail-link"
+                          >
+                            <Phone className="contact-detail-icon" />
+                            <span>+91 9871199895</span>
+                          </a>
+
+                          <a
+                            href="mailto:polyrib@rediffmail.com"
+                            className="contact-detail-link"
+                          >
+                            <Mail className="contact-detail-icon" />
+                            <span>polyrib@rediffmail.com</span>
+                          </a>
+                        </div>
+                      </article>
+
+                      {/* MAHARASHTRA */}
+                      <article className="distributor-region">
+                        <div className="distributor-region-heading">
+                          <span className="distributor-region-marker">
+                            <MapPin />
+                          </span>
+
+                          <h4>Maharashtra – Bhiwandi</h4>
+                        </div>
+
+                        <p className="distributor-company">
+                          KBK Polymers Pvt. Ltd.
+                        </p>
+
+                        <p className="distributor-address">
+                          B-37, 38 Paresh Complex, Village Kalher,
+                          <br />
+                          Bhiwandi – 421302, Maharashtra
+                        </p>
+
+                        <div className="distributor-links">
+                          <a
+                            href="tel:02522276225"
+                            className="contact-detail-link"
+                          >
+                            <Phone className="contact-detail-icon" />
+                            <span>02522-276225</span>
+                          </a>
+
+                          <a
+                            href="tel:+917738066056"
+                            className="contact-detail-link"
+                          >
+                            <Phone className="contact-detail-icon" />
+                            <span>+91 7738060656</span>
+                          </a>
+
+                          <a
+                            href="mailto:kbk_sachin@polyrib.com"
+                            className="contact-detail-link"
+                          >
+                            <Mail className="contact-detail-icon" />
+                            <span>kbk_sachin@polyrib.com</span>
+                          </a>
+                        </div>
+                      </article>
+
+                      {/* GUJARAT */}
+                      <article className="distributor-region">
+                        <div className="distributor-region-heading">
+                          <span className="distributor-region-marker">
+                            <MapPin />
+                          </span>
+
+                          <h4>Gujarat – Ahmedabad</h4>
+                        </div>
+
+                        <p className="distributor-company">
+                          KBK Polymers Pvt. Ltd.
+                        </p>
+
+                        <p className="distributor-address">
+                          National Bobin Compound, 239 Pushkar Industrial
+                          Estate,
+                          <br />
+                          Opp. Macons Factory, PH1 DIDC Vatwa,
+                          <br />
+                          Ahmedabad – 382445, Gujarat, India
+                        </p>
+
+                        <div className="distributor-links">
+                          {["9936794816", "9651999807"].map((number) => (
+                            <a
+                              key={number}
+                              href={`tel:${number}`}
+                              className="contact-detail-link"
+                            >
+                              <Phone className="contact-detail-icon" />
+                              <span>{number}</span>
+                            </a>
+                          ))}
+
+                          <a
+                            href="mailto:kbk_pk@polyrib.com"
+                            className="contact-detail-link"
+                          >
+                            <Mail className="contact-detail-icon" />
+                            <span>kbk_pk@polyrib.com</span>
+                          </a>
+                        </div>
+                      </article>
+
+                      {/* CENTRAL CONTACT */}
+                      <article className="distributor-region distributor-region--central">
+                        <div className="distributor-region-heading">
+                          <span className="distributor-region-marker">
+                            <Mail />
+                          </span>
+
+                          <h4>Central Contact</h4>
+                        </div>
+
+                        <div className="distributor-links">
+                          <a
+                            href="mailto:info@polyrib.com"
+                            className="contact-detail-link"
+                          >
+                            <Mail className="contact-detail-icon" />
+                            <span>info@polyrib.com</span>
+                          </a>
+
+                          <a
+                            href="https://www.polyrib.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="contact-detail-link"
+                          >
+                            <ArrowRight className="contact-detail-icon" />
+                            <span>www.polyrib.com</span>
+                          </a>
+                        </div>
+                      </article>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : null;
+
+            return (
+              <>
+                {/* FOLDER CARDS + RESPONSIVE CONTACT PANEL */}
+                <div className="contact-folder-grid">
+                  {folders.map((folder, index) => {
+                    const isActive = activeContactFolder === folder.id;
+
+                    return (
+                      <React.Fragment key={folder.id}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveContactFolder((current) =>
+                              current === folder.id ? null : folder.id,
+                            )
+                          }
+                          aria-expanded={isActive}
+                          aria-controls={`contact-folder-content-${folder.id}`}
+                          aria-label={`${isActive ? "Close" : "Open"} ${
+                            folder.title
+                          } contact folder`}
+                          className={`contact-folder-card contact-folder-card--${folder.tone} ${
+                            isActive ? "contact-folder-card--active" : ""
+                          }`}
+                        >
+                          <svg
+                            className="contact-folder-shape"
+                            viewBox="0 0 400 260"
+                            preserveAspectRatio="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              {/* Folder surface: slightly darker Polyrib blue on the left, fading to white on the right */}
+                              <linearGradient
+                                id={`folder-background-gradient-${folder.id}`}
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="0%"
+                              >
+                                <stop offset="0%" stopColor="#C5E3F0" />
+                                <stop offset="20%" stopColor="#D3EAF4" />
+                                <stop offset="45%" stopColor="#E6F2F8" />
+                                <stop offset="75%" stopColor="#F5FAFC" />
+                                <stop offset="100%" stopColor="#FFFFFF" />
+                              </linearGradient>
+
+                              {/* Restrained industrial drafting pattern: fine traces and precision nodes */}
+                              <pattern
+                                id={`folder-technical-pattern-${folder.id}`}
+                                width="72"
+                                height="72"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <g
+                                  fill="none"
+                                  stroke="#279ECE"
+                                  strokeWidth="0.85"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  opacity="0.13"
+                                >
+                                  <path d="M8 18 H27 L35 10 H58" />
+                                  <path d="M20 54 H39 L47 46 H68" />
+                                  <path d="M8 18 V34 H18" />
+                                  <path d="M58 10 V26 H68" />
+                                </g>
+
+                                <g fill="#279ECE" opacity="0.17">
+                                  <circle cx="8" cy="18" r="1.5" />
+                                  <circle cx="35" cy="10" r="1.5" />
+                                  <circle cx="58" cy="10" r="1.5" />
+                                  <circle cx="20" cy="54" r="1.5" />
+                                  <circle cx="47" cy="46" r="1.5" />
+                                  <circle cx="68" cy="46" r="1.5" />
+                                </g>
+                              </pattern>
+
+                              {/* Fade the detail toward the text so the folder label stays clear */}
+                              <linearGradient
+                                id={`folder-pattern-fade-${folder.id}`}
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                              >
+                                <stop
+                                  offset="0%"
+                                  stopColor="white"
+                                  stopOpacity="0.9"
+                                />
+                                <stop
+                                  offset="42%"
+                                  stopColor="white"
+                                  stopOpacity="0.55"
+                                />
+                                <stop
+                                  offset="72%"
+                                  stopColor="white"
+                                  stopOpacity="0.12"
+                                />
+                                <stop
+                                  offset="100%"
+                                  stopColor="white"
+                                  stopOpacity="0"
+                                />
+                              </linearGradient>
+
+                              <mask
+                                id={`folder-pattern-mask-${folder.id}`}
+                                maskUnits="userSpaceOnUse"
+                                x="0"
+                                y="0"
+                                width="400"
+                                height="260"
+                              >
+                                <rect
+                                  width="400"
+                                  height="260"
+                                  fill={`url(#folder-pattern-fade-${folder.id})`}
+                                />
+                              </mask>
+                            </defs>
+
+                            {/* Main folder */}
+                            <path
+                              className="contact-folder-shape-fill"
+                              style={{
+                                fill: `url(#folder-background-gradient-${folder.id})`,
+                              }}
+                              d="
       M 16 20
       Q 16 8 28 8
       L 132 8
@@ -1948,11 +1962,11 @@ export default function ContactPage() {
       Q 16 248 16 236
       Z
     "
-  />
+                            />
 
-  {/* Subtle technical pattern, clipped to the folder silhouette */}
-  <path
-    d="
+                            {/* Subtle technical pattern, clipped to the folder silhouette */}
+                            <path
+                              d="
       M 16 20
       Q 16 8 28 8
       L 132 8
@@ -1967,15 +1981,15 @@ export default function ContactPage() {
       Q 16 248 16 236
       Z
     "
-    fill={`url(#folder-technical-pattern-${folder.id})`}
-    mask={`url(#folder-pattern-mask-${folder.id})`}
-    pointerEvents="none"
-  />
+                              fill={`url(#folder-technical-pattern-${folder.id})`}
+                              mask={`url(#folder-pattern-mask-${folder.id})`}
+                              pointerEvents="none"
+                            />
 
-  {/* Folder outline */}
-  <path
-    className="contact-folder-shape-stroke"
-    d="
+                            {/* Folder outline */}
+                            <path
+                              className="contact-folder-shape-stroke"
+                              d="
       M 16 20
       Q 16 8 28 8
       L 132 8
@@ -1990,131 +2004,121 @@ export default function ContactPage() {
       Q 16 248 16 236
       Z
     "
-  />
-</svg>
+                            />
+                          </svg>
 
-          {/* FOLDER CONTENT */}
-          <span className="contact-folder-inner">
-            <span className="contact-folder-info">
-              <span className="contact-folder-title">
-                {folder.title}
-              </span>
+                          {/* FOLDER CONTENT */}
+                          <span className="contact-folder-inner">
+                            <span className="contact-folder-info">
+                              <span className="contact-folder-title">
+                                {folder.title}
+                              </span>
 
-              <span className="contact-folder-subtitle">
-                {folder.subtitle}
-              </span>
-            </span>
+                              <span className="contact-folder-subtitle">
+                                {folder.subtitle}
+                              </span>
+                            </span>
 
-            <span className="contact-folder-action">
-              {isActive ? <Minus /> : <Plus />}
-            </span>
-          </span>
-        </button>
+                            <span className="contact-folder-action">
+                              {isActive ? <Minus /> : <Plus />}
+                            </span>
+                          </span>
+                        </button>
 
-        {/* Reserve the second column when the active card is in column one.
+                        {/* Reserve the second column when the active card is in column one.
             This makes the panel start on the very next row instead of allowing
             the next folder to sit beside the selected folder. */}
-        {isActive && index % 2 === 0 && (
-          <span
-            className="contact-folder-grid-spacer"
-            aria-hidden="true"
-          />
-        )}
+                        {isActive && index % 2 === 0 && (
+                          <span
+                            className="contact-folder-grid-spacer"
+                            aria-hidden="true"
+                          />
+                        )}
 
-        {/* Insert the one active panel directly after its selected folder */}
-        {isActive && contactPanel}
-      </React.Fragment>
-    );
-  })}
-</div>
-
-      </>
-    );
-  })()}
-</section>
+                        {/* Insert the one active panel directly after its selected folder */}
+                        {isActive && contactPanel}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </>
+            );
+          })()}
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-stretch">
           {/* =============================================
     LEFT SIDEBAR — CONTACT & VALUE CARDS
 ============================================= */}
 
-<aside className="quote-sidebar">
+          <aside className="quote-sidebar">
+            {/* TECHNICAL TEAM */}
+            <div className="quote-sidebar-card quote-technical-card">
+              <div className="quote-card-topline">
+                <span className="quote-card-icon">
+                  <Mail className="w-5 h-5" />
+                </span>
 
-  {/* TECHNICAL TEAM */}
-  <div className="quote-sidebar-card quote-technical-card">
+                <span className="section-label">Technical Team</span>
+              </div>
 
-    <div className="quote-card-topline">
-      <span className="quote-card-icon">
-        <Mail className="w-5 h-5" />
-      </span>
+              <h3 className="quote-card-title">Need technical assistance?</h3>
 
-      <span className="section-label">Technical Team</span>
-    </div>
+              <p className="quote-card-description">
+                Get expert guidance on material selection, machining
+                specifications, or application requirements from our technical
+                team.
+              </p>
 
-    <h3 className="quote-card-title">
-      Need technical assistance?
-    </h3>
+              <a href="mailto:info@polyrib.com" className="quote-email-link">
+                <span>info@polyrib.com</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
 
-    <p className="quote-card-description">
-      Get expert guidance on material selection, machining
-      specifications, or application requirements from our
-      technical team.
-    </p>
+              <span className="quote-card-watermark" aria-hidden="true">
+                <Mail />
+              </span>
+            </div>
 
-    <a
-      href="mailto:info@polyrib.com"
-      className="quote-email-link"
-    >
-      <span>info@polyrib.com</span>
-      <ArrowRight className="w-4 h-4" />
-    </a>
+            {/* WHY POLYRIB */}
+            <div className="quote-sidebar-card quote-why-card">
+              <div className="quote-why-heading">
+                <span className="quote-why-icon">
+                  <CheckCircle2 className="w-5 h-5" />
+                </span>
 
-    <span className="quote-card-watermark" aria-hidden="true">
-      <Mail />
-    </span>
-  </div>
+                <div>
+                  <span className="quote-why-eyebrow">
+                    The Polyrib Advantage
+                  </span>
 
-  {/* WHY POLYRIB */}
-  <div className="quote-sidebar-card quote-why-card">
+                  <h3 className="quote-why-title">
+                    Why engineers choose Polyrib
+                  </h3>
+                </div>
+              </div>
 
-    <div className="quote-why-heading">
-      <span className="quote-why-icon">
-        <CheckCircle2 className="w-5 h-5" />
-      </span>
+              <ul className="quote-benefit-list">
+                {[
+                  "Application-driven material selection",
+                  "Precision machining to your drawings",
+                  "Custom & batch manufacturing",
+                  "ISO 9001 certified quality assurance",
+                  "Technical datasheets for all materials",
+                ].map((item) => (
+                  <li key={item}>
+                    <span className="quote-benefit-check">
+                      <CheckCircle2 />
+                    </span>
 
-      <div>
-        <span className="quote-why-eyebrow">
-          The Polyrib Advantage
-        </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-        <h3 className="quote-why-title">
-          Why engineers choose Polyrib
-        </h3>
-      </div>
-    </div>
-
-    <ul className="quote-benefit-list">
-      {[
-        "Application-driven material selection",
-        "Precision machining to your drawings",
-        "Custom & batch manufacturing",
-        "ISO 9001 certified quality assurance",
-        "Technical datasheets for all materials",
-      ].map((item) => (
-        <li key={item}>
-          <span className="quote-benefit-check">
-            <CheckCircle2 />
-          </span>
-
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-
-    <span className="quote-why-decoration" aria-hidden="true" />
-  </div>
-
-</aside>
+              <span className="quote-why-decoration" aria-hidden="true" />
+            </div>
+          </aside>
 
           {/* =============================================
               RIGHT: FORMS
@@ -2136,7 +2140,7 @@ export default function ContactPage() {
 
                   <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
                     Thank you. Our team will review your requirements and
-                    respond within 24 business hours.
+                    respond within 48 business hours.
                   </p>
 
                   <button

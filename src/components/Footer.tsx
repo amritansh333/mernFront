@@ -24,7 +24,7 @@ function getFooterLinks(
         type: "subcategory" as const,
       },
       {
-        label: "Machine Components",
+        label: "Engineered Products",
         href: "/products/thermoplastics-machine-components",
         type: "category" as const,
       },
@@ -44,8 +44,8 @@ function getFooterLinks(
       { label: "PC (Pcclear)", href: "/materials/pc" },
       { label: "PP (Polyrib P)", href: "/materials/pp" },
       { label: "HDPE (Polyrib H)", href: "/materials/hdpe" },
-      { label: "Nylon (Kaylon)", href: "/materials/pa6" },
-      { label: "Acetal / POM (Paketal)", href: "/materials/acetal-pom" }
+      { label: "Cast Nylon (Kaylon)", href: "/materials/pa6" },
+      { label: "Acetal / POM (Paketal)", href: "/materials/acetal-pom" },
     ],
     Company: [
       { label: "About Us", href: "/about" },
@@ -135,7 +135,6 @@ export function Footer() {
             {/* Trust content */}
             <div className="max-w-2xl">
               <div className="flex items-center gap-1.5 mb-1.5">
-                
                 <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold text-white/75">
                   Trusted Since 1985
                 </p>
@@ -201,8 +200,8 @@ export function Footer() {
 
             <p className="text-white text-xs sm:text-sm leading-relaxed mb-3 max-w-lg">
               India's leading manufacturer of engineering Thermoplastic
-              Semi-Finished Products and Thermoplastic Engineered Products. Trusted across 20+
-              industries worldwide.
+              Semi-Finished Products and Thermoplastic Engineered Products.
+              Trusted across 20+ industries worldwide.
             </p>
 
             {/* Brands */}
@@ -225,9 +224,8 @@ export function Footer() {
                       border border-white/[0.08]
                       text-white
                       rounded-xl
-                      hover:bg-primary/20
-                      hover:border-primary/40
-                      hover:text-white
+                      hover:border-primary-light
+                      hover:text-primary-light
                       transition-all duration-200
                     "
                   >
@@ -260,7 +258,7 @@ export function Footer() {
                     <Link
                       key={link.label}
                       to={link.href}
-                      className="block text-xs sm:text-sm text-white/95 hover:text-white transition-colors leading-relaxed"
+                      className="block text-xs sm:text-sm text-white/95  hover:text-primary-light transition-colors leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -275,7 +273,7 @@ export function Footer() {
                   className="flex items-start gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wide text-white hover:text-primary-light transition-colors"
                 >
                   <span className="w-1.5 h-1.5 mt-1 rounded-full bg-amber-400 shrink-0" />
-                  <span>Machine Components</span>
+                  <span>Engineered Products</span>
                 </Link>
 
                 <div className="ml-[7px] mt-1 pl-3 border-l border-amber-400/20 space-y-1">
@@ -283,7 +281,7 @@ export function Footer() {
                     <Link
                       key={link.label}
                       to={link.href}
-                      className="block text-xs sm:text-sm text-white/95 hover:text-white transition-colors leading-relaxed"
+                      className="block text-xs sm:text-sm text-white/95 hover:text-primary-light transition-colors leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -304,7 +302,7 @@ export function Footer() {
                 <Link
                   key={link.label}
                   to={link.href}
-                  className="group flex items-start gap-2 text-xs sm:text-sm text-white/95 hover:text-white transition-colors"
+                  className="group flex items-start gap-2 text-xs sm:text-sm text-white/95 hover:text-primary-light transition-colors"
                 >
                   <span className="w-1 h-1 mt-1.5 rounded-full bg-primary-light/70 shrink-0 group-hover:bg-primary-light" />
                   <span className="leading-relaxed">{link.label}</span>
@@ -326,7 +324,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-xs sm:text-sm text-white/95 hover:text-white transition-colors leading-relaxed"
+                      className="text-xs sm:text-sm text-white/95 hover:text-primary-light transition-colors leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -346,7 +344,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-xs sm:text-sm text-white/95 hover:text-white transition-colors leading-relaxed"
+                      className="text-xs sm:text-sm text-white/95 hover:text-primary-light transition-colors leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -363,7 +361,7 @@ export function Footer() {
           <div className="flex items-start gap-2.5">
             <MapPin className="w-4 h-4 text-primary-light shrink-0 mt-0.5" />
 
-            <span className="text-white text-xs sm:text-sm leading-relaxed">
+            <span className="text-white text-xs sm:text-sm leading-relaxed hover:text-primary-light">
               24/168 Birhana Road, Kanpur-208001, India
             </span>
           </div>
@@ -375,11 +373,11 @@ export function Footer() {
               <Phone className="w-4 h-4 text-primary-light shrink-0" />
 
               <a
-                href="tel:05152970306"
-                className="text-white/95 text-xs sm:text-sm hover:text-white transition-colors truncate"
-                aria-label="Call 0515-2970306"
+                href="tel:05124056299"
+                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors truncate"
+                aria-label="Call 0512-4056299"
               >
-                0515-2970306
+                0512-4056299
               </a>
             </div>
 
@@ -389,7 +387,7 @@ export function Footer() {
 
               <a
                 href="mailto:info@polyrib.com"
-                className="text-white/95 text-xs sm:text-sm hover:text-white transition-colors truncate"
+                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors truncate"
               >
                 info@polyrib.com
               </a>
@@ -424,7 +422,7 @@ export function Footer() {
           <div className="flex items-center justify-center gap-4 text-[10px] sm:text-xs text-white/95">
             <Link
               to="/privacy-policy"
-              className="hover:text-white/70 transition-colors"
+              className="hover:text-primary-light transition-colors"
             >
               Privacy Policy
             </Link>
@@ -433,7 +431,7 @@ export function Footer() {
 
             <Link
               to="/terms-and-conditions"
-              className="hover:text-white/70 transition-colors"
+              className="hover:text-primary-light transition-colors"
             >
               Terms & Conditions
             </Link>

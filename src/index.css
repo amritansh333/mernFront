@@ -4178,7 +4178,7 @@
 .contact-folder-shape-stroke {
   fill: none;
 
-  stroke: #88D4EF;
+  stroke: #88d4ef;
 
   stroke-width: 1.5;
 
@@ -6255,7 +6255,6 @@
   }
 }
 
-
 /* =========================================================
    CONTACT PAGE — WHITE TO SKY-BLUE INDUSTRIAL BACKGROUND
    Full-bleed backdrop behind the existing contact content.
@@ -6286,13 +6285,7 @@
       rgba(117, 201, 231, 0.13) 0%,
       rgba(117, 201, 231, 0) 38%
     ),
-    linear-gradient(
-      118deg,
-      #ffffff 0%,
-      #f9fdff 36%,
-      #f0f9fc 68%,
-      #e5f4f9 100%
-    );
+    linear-gradient(118deg, #ffffff 0%, #f9fdff 36%, #f0f9fc 68%, #e5f4f9 100%);
 }
 
 /* Very subtle precision-engineering texture over the gradient */
@@ -6308,20 +6301,9 @@
   pointer-events: none;
 
   background-image:
-    radial-gradient(
-      circle,
-      rgba(39, 158, 206, 0.14) 0.8px,
-      transparent 1.1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(39, 158, 206, 0.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(39, 158, 206, 0.025) 1px,
-      transparent 1px
-    );
+    radial-gradient(circle, rgba(39, 158, 206, 0.14) 0.8px, transparent 1.1px),
+    linear-gradient(90deg, rgba(39, 158, 206, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(39, 158, 206, 0.025) 1px, transparent 1px);
 
   background-size:
     28px 28px,
@@ -6373,7 +6355,6 @@
   }
 }
 
-
 /* =========================================
    CSR SLIDER DECORATIVE GEOMETRIC PATTERNS
 ========================================= */
@@ -6407,12 +6388,11 @@
   border: 1px solid rgba(39, 158, 206, 0.18);
   border-radius: 24px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(39, 158, 206, 0.08),
-      rgba(39, 158, 206, 0.02)
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(39, 158, 206, 0.08),
+    rgba(39, 158, 206, 0.02)
+  );
 }
 
 /* Inner geometric accent */
@@ -6423,12 +6403,7 @@
   border: 1px solid rgba(39, 158, 206, 0.16);
   border-radius: 18px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(39, 158, 206, 0.06),
-      transparent
-    );
+  background: linear-gradient(135deg, rgba(39, 158, 206, 0.06), transparent);
 }
 
 /* BOTTOM RIGHT */
@@ -6440,12 +6415,11 @@
 
   border-radius: 24px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(39, 158, 206, 0.10),
-      rgba(32, 130, 172, 0.04)
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(39, 158, 206, 0.1),
+    rgba(32, 130, 172, 0.04)
+  );
 
   border: 1px solid rgba(39, 158, 206, 0.15);
 }
@@ -6457,12 +6431,7 @@
 
   border-radius: 20px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(39, 158, 206, 0.08),
-      transparent
-    );
+  background: linear-gradient(135deg, rgba(39, 158, 206, 0.08), transparent);
 
   border: 1px solid rgba(39, 158, 206, 0.12);
 }
@@ -6489,7 +6458,6 @@
   }
 }
 
-
 /* Slight zoom only on the active image when hovering the slider */
 .csr-slider-wrapper:hover .csr-slide-active {
   transform: translateX(0) scale(1.035) !important;
@@ -6498,6 +6466,613 @@
 /* Keep the active image's normal position outside hover */
 .csr-slide-active {
   transform: translateX(0) scale(1) !important;
+  transition: transform 600ms ease-in-out;
+}
+
+/* =========================================================
+   PRODUCT RELATED INDUSTRIES MARQUEE
+========================================================= */
+
+.product-industries-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* Prevent vertical clipping of cards and hover effects */
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+/* Subtle edge fade */
+.product-industries-marquee::before,
+.product-industries-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.product-industries-marquee::before {
+  left: 0;
+}
+
+.product-industries-marquee::after {
+  right: 0;
+}
+
+/* Moving track */
+.product-industries-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+
+  animation: product-industries-scroll 35s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on interaction */
+.product-industries-marquee:hover .product-industries-track,
+.product-industries-marquee:focus-within .product-industries-track {
+  animation-play-state: paused;
+}
+
+/* Groups */
+.product-industries-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 12px;
+
+  padding-right: 12px;
+}
+
+/* Industry cards — sized similarly to Typical Applications */
+.product-industry-card {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 76px;
+  padding: 14px 18px;
+
+  overflow: visible;
+
+  border: 1px solid #279ece;
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 2px 8px rgba(31, 127, 168, 0.04);
+
   transition:
-    transform 600ms ease-in-out;
+    border-color 250ms ease,
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+/* Hover */
+.product-industry-card:hover {
+  transform: translateY(-3px);
+  border-color: #1688b9;
+  color: #1688b9;
+
+  box-shadow: 0 6px 16px rgba(39, 158, 206, 0.12);
+}
+
+/* Industry icon container */
+.product-industry-icon {
+  display: flex;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 100%;
+
+  border: 1px solid #c9e8f5;
+  background: #e7f5fb;
+
+  color: #1688b9;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.product-industry-card:hover .product-industry-icon {
+  background: #d9f0fa;
+  transform: scale(1.05);
+}
+
+/* Industry name */
+.product-industry-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+/* Arrow */
+.product-industry-arrow {
+  display: flex;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  color: #7ca5ba;
+
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+.product-industry-card:hover .product-industry-arrow {
+  transform: translate(3px, -3px);
+  color: #1688b9;
+}
+
+/* Seamless infinite loop */
+@keyframes product-industries-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+  .product-industries-track {
+    animation-duration: 30s;
+  }
+
+  .product-industries-group {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .product-industry-card {
+    min-height: 68px;
+    padding: 12px 15px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .product-industry-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .product-industry-name {
+    font-size: 13px;
+  }
+
+  .product-industry-arrow {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .product-industries-marquee {
+    padding-top: 7px;
+    padding-bottom: 10px;
+  }
+
+  .product-industries-marquee::before,
+  .product-industries-marquee::after {
+    width: 24px;
+  }
+
+  .product-industries-track {
+    animation-duration: 26s;
+  }
+
+  .product-industries-group {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .product-industry-card {
+    min-height: 60px;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .product-industry-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .product-industry-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .product-industry-name {
+    font-size: 12px;
+  }
+
+  .product-industry-arrow {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-industries-track {
+    animation: none;
+  }
+
+  .product-industries-marquee {
+    overflow-x: auto;
+  }
+}
+
+/* =========================================================
+   MACHINE COMPONENTS - RELATED INDUSTRIES
+========================================================= */
+
+.machine-industries-section {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 48px;
+}
+
+.machine-industries-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Heading */
+
+.machine-industries-heading {
+  margin-bottom: 28px;
+}
+
+.machine-industries-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 10px;
+
+  color: #279ece;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.machine-industries-heading h2 {
+  margin: 0;
+
+  color: #0f2a3d;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.machine-industries-heading p {
+  margin-top: 10px;
+
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Marquee Container */
+
+.machine-industries-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.machine-industries-marquee::before {
+  left: 0;
+}
+
+.machine-industries-marquee::after {
+  right: 0;
+}
+
+/* Track */
+
+.machine-industries-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+
+  animation: machine-industries-scroll 35s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover/focus */
+
+.machine-industries-marquee:hover .machine-industries-track,
+.machine-industries-marquee:focus-within .machine-industries-track {
+  animation-play-state: paused;
+}
+
+/* Groups */
+
+.machine-industries-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 12px;
+
+  padding-right: 12px;
+}
+
+/* Cards */
+
+.machine-industry-card {
+  position: relative;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 76px;
+  padding: 14px 18px;
+
+  border: 1px solid rgba(39, 158, 206, 0.3);
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  color: #243746;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 2px 8px rgba(31, 127, 168, 0.04);
+
+  transition:
+    border-color 250ms ease,
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+/* Hover */
+
+.machine-industry-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #279ece;
+  background: #f3fafd;
+
+  box-shadow: 0 6px 16px rgba(39, 158, 206, 0.12);
+}
+
+/* Icon */
+
+.machine-industry-icon {
+  display: flex;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #c9e8f5;
+  border-radius: 50%;
+
+  background: #e7f5fb;
+  color: #1688b9;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.machine-industry-card:hover .machine-industry-icon {
+  background: #d9f0fa;
+  transform: scale(1.05);
+}
+
+/* Name */
+
+.machine-industry-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+/* Arrow */
+
+.machine-industry-arrow {
+  display: flex;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  color: #7ca5ba;
+
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+.machine-industry-card:hover .machine-industry-arrow {
+  transform: translate(3px, -3px);
+  color: #1688b9;
+}
+
+/* Infinite Animation */
+
+@keyframes machine-industries-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+  .machine-industries-track {
+    animation-duration: 30s;
+  }
+
+  .machine-industries-group {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .machine-industry-card {
+    min-height: 68px;
+    padding: 12px 15px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .machine-industry-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .machine-industry-name {
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .machine-industries-section {
+    padding: 32px 0 40px;
+  }
+
+  .machine-industries-container {
+    padding-inline: 20px;
+  }
+
+  .machine-industries-heading {
+    margin-bottom: 22px;
+  }
+
+  .machine-industries-heading h2 {
+    font-size: 24px;
+  }
+
+  .machine-industries-heading p {
+    font-size: 13px;
+  }
+
+  .machine-industries-marquee {
+    padding-top: 7px;
+    padding-bottom: 10px;
+  }
+
+  .machine-industries-marquee::before,
+  .machine-industries-marquee::after {
+    width: 24px;
+  }
+
+  .machine-industries-track {
+    animation-duration: 26s;
+  }
+
+  .machine-industries-group {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .machine-industry-card {
+    min-height: 60px;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .machine-industry-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .machine-industry-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .machine-industry-name {
+    font-size: 12px;
+  }
+
+  .machine-industry-arrow {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-industries-track {
+    animation: none;
+  }
+
+  .machine-industries-marquee {
+    overflow-x: auto;
+  }
 }

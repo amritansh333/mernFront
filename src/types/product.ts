@@ -4,6 +4,13 @@ export interface ProductMaterial {
   slug: string;
 }
 
+export interface ProductIndustry {
+  _id: string;
+  name: string;
+  slug: string;
+  path?: string;
+}
+
 export interface Product {
   _id: string;
   name: string;
@@ -13,6 +20,7 @@ export interface Product {
   applications: string[];
   specifications: Record<string, string | string[]>;
   materials?: ProductMaterial[];
+  industries?: ProductIndustry[];
   pdfUrl?: string;
   image?: string;
 }

@@ -192,9 +192,7 @@ export default function FloatingCTA() {
         aria-label={isOpen ? "Close contact options" : "Open contact options"}
         aria-expanded={isOpen}
       >
-        <span
-          className={`floating-cta__icon ${isOpen ? "is-open" : ""}`}
-        >
+        <span className={`floating-cta__icon ${isOpen ? "is-open" : ""}`}>
           <Menu className="floating-cta__menu-icon" />
           <X className="floating-cta__close-icon" />
         </span>

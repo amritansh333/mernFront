@@ -108,16 +108,13 @@ export default function BlogPage() {
           HERO
       ========================================================= */}
       <PageHeroBanner
-  eyebrow="Knowledge & Updates"
-  title="Blogs"
-  image={BlogHeroImage}
-  imageAlt="Blog Hero Banner"
-  imagePosition="center center"
-  breadcrumbs={[
-    { label: "Home", to: "/" },
-    { label: "Blogs" },
-  ]}
-/>
+        eyebrow="Knowledge & Updates"
+        title="Blogs"
+        image={BlogHeroImage}
+        imageAlt="Blog Hero Banner"
+        imagePosition="center center"
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blogs" }]}
+      />
 
       {/* =========================================================
           CONTENT

@@ -157,23 +157,23 @@ export default function BlogDetailPage() {
           BLOG DETAIL HERO
       ========================================================= */}
       <PageHeroBanner
-  className="blog-detail-hero"
-  eyebrow={post.category || "Knowledge & Updates"}
-  title={post.title}
-  image={
-    post.galleryImages?.length
-      ? post.galleryImages[0]
-      : post.image || manufacturingImage
-  }
-  imageAlt={`${post.title} hero banner`}
-  imagePosition="center center"
-  height="auto"
-  breadcrumbs={[
-    { label: "Home", to: "/" },
-    { label: "Blogs", to: "/blog" },
-    { label: post.title },
-  ]}
-/>
+        className="blog-detail-hero"
+        eyebrow={post.category || "Knowledge & Updates"}
+        title={post.title}
+        image={
+          post.galleryImages?.length
+            ? post.galleryImages[0]
+            : post.image || manufacturingImage
+        }
+        imageAlt={`${post.title} hero banner`}
+        imagePosition="center center"
+        height="auto"
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "Blogs", to: "/blog" },
+          { label: post.title },
+        ]}
+      />
 
       <style>{`
         /* Blog detail banner - scoped styles only */

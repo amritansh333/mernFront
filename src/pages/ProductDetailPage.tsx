@@ -24,6 +24,15 @@ import {
   ChevronsRight,
   FileText,
   Package,
+  Car,
+  Droplets,
+  Utensils,
+  Cog,
+  Warehouse,
+  HeartPulse,
+  Pickaxe,
+  Waves,
+  ArrowUpRight,
 } from "lucide-react";
 import type { Product } from "@/types/product";
 import type { Brand } from "@/types/catalog";
@@ -49,6 +58,23 @@ const applicationIcons = [
 
 const propertyIcons = [ShieldCheck, Layers, Zap, Settings, CheckCircle];
 
+const industryIconMap: Record<string, React.ElementType> = {
+  automotive: Car,
+  chemical: FlaskConical,
+  "food-beverage": Utensils,
+  "heavy-equipment": Cog,
+  "material-handling": Truck,
+  medical: HeartPulse,
+  mining: Pickaxe,
+  "pulp-paper": Factory,
+  transportation: Truck,
+  "water-waste-water": Waves,
+};
+
+const getIndustryIcon = (slug: string) => {
+  return industryIconMap[slug] || Building2;
+};
+
 export default function ProductDetailPage() {
   const { categorySlug, subcategorySlug, brandSlug, productSlug } = useParams();
 
@@ -63,7 +89,8 @@ export default function ProductDetailPage() {
     if (!slug) return "";
     return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   };
-  const { bottomOffset: footerBottomOffset, visible: stickyCtasVisible } = useFooterAwareSticky();
+  const { bottomOffset: footerBottomOffset, visible: stickyCtasVisible } =
+    useFooterAwareSticky();
 
   useEffect(() => {
     if (!productSlug) return;
@@ -112,12 +139,12 @@ export default function ProductDetailPage() {
 
   const WHATSAPP_NUMBER = "919936794816";
 
-const WHATSAPP_MESSAGE =
-  "Hello Polyrib Team, I would like to know more about your products and services.";
+  const WHATSAPP_MESSAGE =
+    "Hello Polyrib Team, I would like to know more about your products and services.";
 
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_MESSAGE,
-)}`;
+  const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    WHATSAPP_MESSAGE,
+  )}`;
 
   useEffect(() => {
     setCurrentImage(0);
@@ -268,7 +295,10 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
   };
 
   return (
-    <div className="min-h-screen bg-white pb-[calc(7rem+env(safe-area-inset-bottom))] pt-16" style={pageTexture}>
+    <div
+      className="min-h-screen bg-white pb-[calc(7rem+env(safe-area-inset-bottom))] pt-16"
+      style={pageTexture}
+    >
       {/* ---------------- PAGE HERO BANNER ---------------- */}
 
       <PageHeroBanner
@@ -749,8 +779,8 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
                 </h2>
 
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Explore the industries and applications where this product
-                  delivers reliable performance.
+                  Explore the applications where this product delivers reliable
+                  performance.
                 </p>
               </div>
 
@@ -784,68 +814,147 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
         )
       )}
 
+      {/* ---------------- RELATED INDUSTRIES MARQUEE ---------------- */}
+
+      {!loading && product?.industries?.length > 0 && (
+        <section className="relative overflow-hidden bg-transparent py-10 sm:py-12">
+          <div className="container mx-auto max-w-7xl px-6">
+            {/* Section Heading */}
+            <div className="mb-8">
+              <p className="section-label mb-2">INDUSTRY CONNECTIONS</p>
+
+              <h2 className="font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+                Related Industries
+              </h2>
+
+              <p className="mt-2 text-sm text-muted-foreground">
+                Explore the industries where this product delivers reliable
+                performance.
+              </p>
+            </div>
+
+            {/* Infinite Marquee */}
+            <div className="product-industries-marquee">
+              <div className="product-industries-track">
+                {/* Original Group */}
+                <div className="product-industries-group">
+                  {product.industries.map((industry) => {
+                    const Icon = getIndustryIcon(industry.slug);
+
+                    return (
+                      <Link
+                        key={`industry-${industry._id}`}
+                        to={industry.path || `/industries/${industry.slug}`}
+                        className="product-industry-card"
+                        aria-label={`Explore ${industry.name} industry`}
+                      >
+                        <span className="product-industry-icon">
+                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        </span>
+
+                        <span className="product-industry-name">
+                          {industry.name}
+                        </span>
+
+                        <span className="product-industry-arrow">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {/* Duplicate Group for Seamless Loop */}
+                <div className="product-industries-group" aria-hidden="true">
+                  {product.industries.map((industry) => {
+                    const Icon = getIndustryIcon(industry.slug);
+
+                    return (
+                      <div
+                        key={`industry-copy-${industry._id}`}
+                        className="product-industry-card"
+                      >
+                        <span className="product-industry-icon">
+                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        </span>
+
+                        <span className="product-industry-name">
+                          {industry.name}
+                        </span>
+
+                        <span className="product-industry-arrow">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ---------------- STICKY PRODUCT CTAs ---------------- */}
-<div
-  className="fixed inset-x-0 z-[60] border-t border-white/30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.65rem)] pt-3 shadow-[0_-8px_28px_rgba(31,127,168,0.12)] backdrop-blur-md transition-[bottom] duration-200"
-  style={{
-    bottom: footerBottomOffset,
-    opacity: stickyCtasVisible ? 1 : 0,
-    pointerEvents: stickyCtasVisible ? "auto" : "none",
-    visibility: stickyCtasVisible ? "visible" : "hidden",
-  }}
-  role="region"
-  aria-label="Product actions"
->
-  <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-2 sm:gap-3">
-
-    {/* Request Quote */}
-    <Link
-      to="/contact"
-      className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-2 text-center text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/20 active:scale-[0.99] sm:text-sm"
-    >
-      <span>Request a Quote</span>
-      <PenLine className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg]" />
-    </Link>
-
-    {/* Download Datasheet */}
-    {product.pdfUrl ? (
-      <a
-        href={`${BASE_URL}${product.pdfUrl}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#279ECE] bg-white/80 px-2 text-center text-xs font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:text-sm"
+      <div
+        className="fixed inset-x-0 z-[60] border-t border-white/30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.65rem)] pt-3 shadow-[0_-8px_28px_rgba(31,127,168,0.12)] backdrop-blur-md transition-[bottom] duration-200"
+        style={{
+          bottom: footerBottomOffset,
+          opacity: stickyCtasVisible ? 1 : 0,
+          pointerEvents: stickyCtasVisible ? "auto" : "none",
+          visibility: stickyCtasVisible ? "visible" : "hidden",
+        }}
+        role="region"
+        aria-label="Product actions"
       >
-        <span>Download Datasheet</span>
-        <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
-      </a>
-    ) : (
-      <div aria-hidden="true" />
-    )}
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-2 sm:gap-3">
+          {/* Request Quote */}
+          <Link
+            to="/contact"
+            className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-2 text-center text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/20 active:scale-[0.99] sm:text-sm"
+          >
+            <span>Request a Quote</span>
+            <PenLine className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg]" />
+          </Link>
 
-    {/* Chat on WhatsApp */}
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Polyrib on WhatsApp"
-      className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#25D366] bg-gradient-to-r from-[#25D366] to-[#128C7E] px-2 text-center text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#25D366]/25 active:scale-[0.99] sm:text-sm"
-    >
-      <span>Chat on WhatsApp</span>
+          {/* Download Datasheet */}
+          {product.pdfUrl ? (
+            <a
+              href={`${BASE_URL}${product.pdfUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#279ECE] bg-white/80 px-2 text-center text-xs font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:text-sm"
+            >
+              <span>Download Datasheet</span>
+              <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          ) : (
+            <div aria-hidden="true" />
+          )}
 
-      {/* WhatsApp Logo */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110"
-        aria-hidden="true"
-      >
-        <path d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.1.55 4.15 1.6 5.96L0 24l6.34-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.55 0 11.88-5.33 11.88-11.89 0-3.17-1.24-6.15-3.46-8.44ZM12.1 21.78a9.88 9.88 0 0 1-5.03-1.37l-.36-.22-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.4c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2 0-.38-.05-.52-.15-.15-.65-1.56-.89-2.14-.1-.58-.5-.5-.52-.5h-.45c-.2 0-.52.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z" />
-      </svg>
-    </a>
+          {/* Chat on WhatsApp */}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Polyrib on WhatsApp"
+            className="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-xl border border-[#25D366] bg-gradient-to-r from-[#25D366] to-[#128C7E] px-2 text-center text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#25D366]/25 active:scale-[0.99] sm:text-sm"
+          >
+            <span>Chat on WhatsApp</span>
 
-  </div>
-</div>
+            {/* WhatsApp Logo */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110"
+              aria-hidden="true"
+            >
+              <path d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.1.55 4.15 1.6 5.96L0 24l6.34-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.55 0 11.88-5.33 11.88-11.89 0-3.17-1.24-6.15-3.46-8.44ZM12.1 21.78a9.88 9.88 0 0 1-5.03-1.37l-.36-.22-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.4c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2 0-.38-.05-.52-.15-.15-.65-1.56-.89-2.14-.1-.58-.5-.5-.52-.5h-.45c-.2 0-.52.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

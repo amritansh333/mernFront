@@ -895,7 +895,8 @@ export default function MachineComponentSubcategoryPage() {
       currentRoute: `${location.pathname}${location.search}${location.hash}`,
     });
 
-  const { bottomOffset: footerBottomOffset, visible: stickyCtasVisible } = useFooterAwareSticky();
+  const { bottomOffset: footerBottomOffset, visible: stickyCtasVisible } =
+    useFooterAwareSticky();
 
   useEffect(() => {
     if (!subcategory) return;
@@ -1224,14 +1225,14 @@ export default function MachineComponentSubcategoryPage() {
 
           <div id="downloads" className="scroll-mt-24">
             <HeroSection
-            title={subcategoryData.heroTitle || subcategoryData.name}
-            description={subcategoryData.description}
-            image={subcategoryData.image}
-            imageSlug={subcategoryData.slug || subcategory}
-            features={subcategoryData.technicalCharacteristics}
-            downloads={subcategoryData.downloads}
-            materials={subcategoryData.materials ?? []}
-            showActionButtons
+              title={subcategoryData.heroTitle || subcategoryData.name}
+              description={subcategoryData.description}
+              image={subcategoryData.image}
+              imageSlug={subcategoryData.slug || subcategory}
+              features={subcategoryData.technicalCharacteristics}
+              downloads={subcategoryData.downloads}
+              materials={subcategoryData.materials ?? []}
+              showActionButtons
             />
           </div>
 
@@ -1337,16 +1338,16 @@ export default function MachineComponentSubcategoryPage() {
 
       {/* ---------------- STICKY MACHINE COMPONENT CTAs ---------------- */}
       <div
-  className="fixed inset-x-0 z-[60] border-t border-white/30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.65rem)] pt-3 shadow-[0_-8px_28px_rgba(31,127,168,0.12)] backdrop-blur-md transition-[bottom] duration-200"
-  style={{
-    bottom: footerBottomOffset,
-    opacity: stickyCtasVisible ? 1 : 0,
-    pointerEvents: stickyCtasVisible ? "auto" : "none",
-    visibility: stickyCtasVisible ? "visible" : "hidden",
-  }}
-  role="region"
-  aria-label="Product actions"
->
+        className="fixed inset-x-0 z-[60] border-t border-white/30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.65rem)] pt-3 shadow-[0_-8px_28px_rgba(31,127,168,0.12)] backdrop-blur-md transition-[bottom] duration-200"
+        style={{
+          bottom: footerBottomOffset,
+          opacity: stickyCtasVisible ? 1 : 0,
+          pointerEvents: stickyCtasVisible ? "auto" : "none",
+          visibility: stickyCtasVisible ? "visible" : "hidden",
+        }}
+        role="region"
+        aria-label="Product actions"
+      >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-2 sm:gap-3">
           {/* Request Quote */}
           <Link

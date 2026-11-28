@@ -148,9 +148,7 @@ export default function CSRPage() {
   }, []);
 
   const prevSlide = () => {
-    setCurrent((prev) =>
-      prev === 0 ? csrImages.length - 1 : prev - 1
-    );
+    setCurrent((prev) => (prev === 0 ? csrImages.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
@@ -227,19 +225,15 @@ export default function CSRPage() {
                 <p>
                   As a manufacturer of polymer materials, we recognise our
                   responsibility to manage our{" "}
-                  <strong className="text-primary">
-                    environmental impact
-                  </strong>{" "}
+                  <strong className="text-primary">environmental impact</strong>{" "}
                   thoughtfully — from responsible raw material sourcing to
                   energy-efficient processing and end-of-life material recovery.
                 </p>
 
                 <p>
                   This page summarises our key{" "}
-                  <strong className="text-primary">
-                    CSR commitments
-                  </strong>
-                  . We publish an{" "}
+                  <strong className="text-primary">CSR commitments</strong>. We
+                  publish an{" "}
                   <strong className="text-primary">
                     Annual Sustainability Update
                   </strong>{" "}
