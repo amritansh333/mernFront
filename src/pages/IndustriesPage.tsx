@@ -33,17 +33,15 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
 interface IndustryDetail {
   product: {
-    _id: string;
     name: string;
-    use: string[] | string;
+    use: string[];
     href: string;
   };
-  material: {
-    _id: string;
-    slug: string;
-    name: string;
-    href: string;
-  } | null;
+}
+
+interface IndustryMaterial {
+  name: string;
+  path: string;
 }
 
 interface Industry {
@@ -56,6 +54,7 @@ interface Industry {
   intro: string;
   capabilities: string[];
   details: IndustryDetail[];
+  materials: IndustryMaterial[];
   standards: string[];
   order: number;
   path: string;
@@ -255,26 +254,22 @@ export default function IndustriesPage() {
 
                       {/* Product Details - Hidden on Mobile */}
                       <div className="hidden sm:grid grid-cols-3 gap-1.5 lg:gap-2 mb-3">
-                        {(ind.details || []).map((detail, index) => {
-                          const productName = detail.product?.name || "";
+                        {(ind.details || [])
+                          .slice(0, 3)
+                          .map((detail, index) => {
+                            const productName = detail.product?.name || "";
 
-                          const materialName = detail.material?.name;
-
-                          return (
-                            <div
-                              key={`${detail.product?._id || productName}-${index}`}
-                              className="min-w-0"
-                            >
-                              <div className="font-heading font-semibold text-primary text-[9px] lg:text-[11px] leading-snug break-words">
-                                {materialName}
+                            return (
+                              <div
+                                key={`${productName}-${index}`}
+                                className="min-w-0"
+                              >
+                                <div className="text-[9px] lg:text-[10px] text-muted-foreground leading-tight break-words">
+                                  {productName}
+                                </div>
                               </div>
-
-                              <div className="text-[9px] lg:text-[10px] text-muted-foreground leading-tight mt-0.5 break-words">
-                                {productName}
-                              </div>
-                            </div>
-                          );
-                        })}
+                            );
+                          })}
                       </div>
 
                       {/* Flexible Space - Pushes Explore to Bottom */}

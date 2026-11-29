@@ -34,22 +34,18 @@ import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
 interface IndustryProduct {
-  _id: string;
   name: string;
   use: string[] | string;
   href: string;
 }
 
 interface IndustryMaterial {
-  _id: string;
-  slug: string;
   name: string;
-  href: string;
+  path: string;
 }
 
 interface IndustryDetail {
   product: IndustryProduct;
-  material: IndustryMaterial | null;
 }
 
 interface Industry {
@@ -63,6 +59,7 @@ interface Industry {
   intro: string;
   capabilities: string[];
   details: IndustryDetail[];
+  materials: IndustryMaterial[];
   standards: string[];
   order: number;
   path: string;
@@ -118,10 +115,10 @@ const getImageUrl = (image?: string) => {
 
 const getProductUse = (use?: string[] | string) => {
   if (Array.isArray(use)) {
-    return use.filter(Boolean).join(", ");
+    return use.filter(Boolean);
   }
 
-  return use || "";
+  return use ? [use] : [];
 };
 
 export default function IndustryDetailPage() {
@@ -264,14 +261,8 @@ export default function IndustryDetailPage() {
   const galleryImages =
     data.gallery?.length > 0 ? data.gallery : data.image ? [data.image] : [];
 
-  // Get unique materials from the dynamically returned product details.
-  const materials = Array.from(
-    new Map(
-      (data.details || [])
-        .filter((detail) => detail.material?._id)
-        .map((detail) => [detail.material!._id, detail.material!]),
-    ).values(),
-  );
+  // Materials are returned separately by the backend.
+  const materials = data.materials || [];
 
   return (
     <div className="min-h-screen bg-white pt-16" style={pageTexture}>
@@ -306,10 +297,10 @@ export default function IndustryDetailPage() {
               </p>
 
               <div className="flex flex-wrap gap-2 mt-6">
-                {materials.map((material) => (
+                {materials.map((material, index) => (
                   <Link
-                    key={material._id}
-                    to={`/materials/${material.slug}`}
+                    key={`${material.name}-${index}`}
+                    to={material.path || "#"}
                     className="inline-flex items-center gap-2 text-xs px-3 py-1 bg-primary/5 text-primary font-bold rounded-xl border border-primary/30 hover:bg-primary/20 transition-colors duration-200"
                   >
                     <FlaskConical className="w-3.5 h-3.5 shrink-0" />
@@ -377,26 +368,44 @@ export default function IndustryDetailPage() {
                   const productUse = getProductUse(product.use);
 
                   const productContent = (
-                    <>
-                      <div>
-                        <div className="font-heading font-semibold text-charcoal text-sm group-hover:text-primary transition-colors duration-200">
-                          {productName}
-                        </div>
+  <>
+    <div className="flex items-center gap-2 min-w-0 flex-1">
+      {/* Product Icon - Vertically Centered in All Responsiveness */}
+      <Package className="w-4 h-4 text-primary shrink-0" />
 
-                        {productUse && (
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            {productUse}
-                          </div>
-                        )}
-                      </div>
+      <div className="min-w-0">
+        <div className="font-heading font-semibold text-charcoal text-sm group-hover:text-primary transition-colors duration-200">
+          {productName}
+        </div>
 
-                      <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
-                    </>
-                  );
+        {productUse.length > 0 && (
+          <div className="text-xs text-muted-foreground mt-0.5">
+            <div className="flex flex-wrap items-center gap-x-1">
+              {productUse.map((use, useIndex) => (
+                <React.Fragment key={`${use}-${useIndex}`}>
+                  {useIndex > 0 && (
+                    <span
+                      className="inline-block w-1 h-1 bg-primary shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <span>{use}</span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
+  </>
+);
 
                   return product.href ? (
                     <Link
-                      key={product._id || `${productName}-${index}`}
+                      key={`${productName}-${index}`}
                       to={product.href}
                       className="flex items-center justify-between gap-4 p-4 bg-card border border-primary hover:border-primary/40 hover:shadow-card transition-all duration-200 group rounded-xl"
                     >
@@ -404,7 +413,7 @@ export default function IndustryDetailPage() {
                     </Link>
                   ) : (
                     <div
-                      key={product._id || `${productName}-${index}`}
+                      key={`${productName}-${index}`}
                       className="flex items-center justify-between gap-4 p-4 bg-card border border-primary rounded-xl"
                     >
                       {productContent}

@@ -13,6 +13,13 @@ import {
   Waves,
   Warehouse,
   Boxes,
+  Plane,
+  Sprout,
+  PaintbrushVertical,
+  Droplets,
+  Package,
+  FileText,
+  Zap,
 } from "lucide-react";
 
 import type { MachineComponentIndustry } from "@/types/machineComponent";
@@ -22,20 +29,27 @@ interface IndustriesMarqueeProps {
 }
 
 const industryIconMap: Record<string, React.ElementType> = {
+  aerospace: Plane,
+  "agro-processing": Sprout,
   automotive: Car,
+  "build-construction": Building2,
+  cement: Factory,
   chemical: FlaskConical,
   "food-beverage": Utensils,
   "heavy-equipment": Cog,
+  "iron-steel": Factory,
+  leather: PaintbrushVertical,
+  marine: Waves,
   "material-handling": Truck,
   medical: HeartPulse,
   mining: Pickaxe,
-  "pulp-paper": Factory,
+  "oil-gas": Droplets,
+  packaging: Package,
+  "pulp-paper": FileText,
+  signage: PaintbrushVertical,
+  "sports-recreation": Zap,
   transportation: Truck,
   "water-waste-water": Waves,
-  signage: Building2,
-  "sports-recreation": Building2,
-  "agro-processing": Factory,
-  construction: Warehouse,
 };
 
 function getIndustryIcon(slug: string) {

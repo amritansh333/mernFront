@@ -33,6 +33,8 @@ import {
   Pickaxe,
   Waves,
   ArrowUpRight,
+  Plane,
+  Sprout,
 } from "lucide-react";
 import type { Product } from "@/types/product";
 import type { Brand } from "@/types/catalog";
@@ -54,19 +56,32 @@ const applicationIcons = [
   Boxes,
   ShieldCheck,
   FlaskConical,
+  Plane,
+  Sprout
 ];
 
 const propertyIcons = [ShieldCheck, Layers, Zap, Settings, CheckCircle];
 
 const industryIconMap: Record<string, React.ElementType> = {
+  aerospace: Plane,
+  "agro-processing": Sprout,
   automotive: Car,
+  "build-construction": Building2,
+  cement: Factory,
   chemical: FlaskConical,
   "food-beverage": Utensils,
   "heavy-equipment": Cog,
+  "iron-steel": Factory,
+  leather: PaintbrushVertical,
+  marine: Waves,
   "material-handling": Truck,
   medical: HeartPulse,
   mining: Pickaxe,
-  "pulp-paper": Factory,
+  "oil-gas": Droplets,
+  packaging: Package,
+  "pulp-paper": FileText,
+  signage: PaintbrushVertical,
+  "sports-recreation": Zap,
   transportation: Truck,
   "water-waste-water": Waves,
 };
