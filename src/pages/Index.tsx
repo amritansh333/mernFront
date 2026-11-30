@@ -1566,6 +1566,13 @@ function InfrastructureSection() {
               fully equipped to deliver any polymer component at any volume.
             </span>
           </p>
+          <Link
+            to="/manufacturing-capabilities"
+            className="mt-5 inline-flex items-center gap-2 border border-primary/50 bg-primary/60 text-white px-5 py-3 text-sm font-semibold transition-colors hover:bg-primary rounded-xl"
+          >
+            Explore Manufacturing Capabilities
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         {/* Grid layout with increased gap and separate rounded cards */}

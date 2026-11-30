@@ -53,6 +53,7 @@ function getFooterLinks(
       { label: "Careers", href: "/careers" },
       { label: "Blogs", href: "/blog" },
       { label: "Events", href: "/events" },
+      { label: "Manufacturing Capabilities", href: "/manufacturing-capabilities" },
     ],
     Support: [
       { label: "Contact Us", href: "/contact?tab=quote" },

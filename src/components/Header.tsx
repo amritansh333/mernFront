@@ -398,8 +398,8 @@ function getNavItems(
         { label: "Careers", href: "/careers" },
         { label: "Blogs", href: "/blog" },
         { label: "Events", href: "/events" },
+        { label: "Manufacturing Capabilities", href: "/manufacturing-capabilities" },
         { label: "Resources & Downloads", href: "/resources" },
-        { label: "Send Your Drawing", href: "/contact?tab=drawing" },
       ],
     },
     {

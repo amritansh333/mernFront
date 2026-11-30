@@ -33,6 +33,7 @@ import IndustryDetailPage from "@/pages/IndustryDetailPage";
 import MaterialsPage from "@/pages/MaterialsPage";
 import MaterialSelectorPage from "@/pages/MaterialSelectorPage";
 import ResourcesPage from "@/pages/ResourcesPage";
+import ManufacturingCapabilitiesPage from "@/pages/ManufacturingCapabilitiesPage";
 
 import ProductExperienceRouter from "@/pages/ProductExperienceRouter";
 import NotFound from "@/pages/NotFound";
@@ -120,6 +121,7 @@ function AppContent() {
           />
 
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/manufacturing-capabilities" element={<ManufacturingCapabilitiesPage />} />
 
           {/* PRODUCT FLOW */}
           <Route path="/products/*" element={<ProductExperienceRouter />} />
