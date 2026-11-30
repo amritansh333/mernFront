@@ -36,7 +36,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 interface IndustryProduct {
   name: string;
   use: string[] | string;
-  href: string;
+  path: string;
 }
 
 interface IndustryMaterial {
@@ -403,10 +403,10 @@ export default function IndustryDetailPage() {
   </>
 );
 
-                  return product.href ? (
+                  return product.path ? (
                     <Link
                       key={`${productName}-${index}`}
-                      to={product.href}
+                      to={product.path}
                       className="flex items-center justify-between gap-4 p-4 bg-card border border-primary hover:border-primary/40 hover:shadow-card transition-all duration-200 group rounded-xl"
                     >
                       {productContent}

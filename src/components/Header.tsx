@@ -114,7 +114,7 @@ function getNavItems(
                 },
                 {
                   label: "PAKAYLON",
-                  href: "/products/thermoplastics-semi-finished-products/rods-tubes/pakaylon",
+                  href: "/products/thermoplastics-semi-finished-products/rods-tubes/pakaylon-rods",
                 },
               ],
             },
