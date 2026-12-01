@@ -25,6 +25,11 @@ export interface ManufacturingMedia {
   seoDescription?: string;
 }
 
+export interface ManufacturingFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface ManufacturingCapability {
   _id: string;
   title: string;
@@ -35,8 +40,10 @@ export interface ManufacturingCapability {
   displayOrder?: number;
   status: "draft" | "published" | "archived";
   featured?: boolean;
+  publishedAt?: string;
   media?: ManufacturingMedia[];
   tags?: string[];
+
   additionalInfo?: {
     manufacturingProcess?: string;
     machineName?: string;
@@ -46,8 +53,10 @@ export interface ManufacturingCapability {
     technicalDetails?: string;
     specifications?: string;
     applications?: string[];
-    faqs?: Array<{ question: string; answer: string }>;
+    relatedCapabilities?: ManufacturingCapability[];
+    faqs?: ManufacturingFAQ[];
   };
+
   seo?: {
     title?: string;
     description?: string;
@@ -57,11 +66,15 @@ export interface ManufacturingCapability {
     ogDescription?: string;
     ogImage?: string;
   };
+
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export async function getManufacturingCapabilities() {
   const response = await api.get<{ data: ManufacturingCapability[] }>(
     "/manufacturing-capabilities",
   );
+
   return response.data.data;
 }
