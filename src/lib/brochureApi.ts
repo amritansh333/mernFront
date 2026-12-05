@@ -17,11 +17,14 @@ export interface RequestOtpResponse {
   success: boolean;
   message?: string;
   expiresAt?: string;
+  otpSessionId?: string;
+  submissionId?: string;
 }
 
 export interface VerifyOtpPayload {
   mobileNumber: string;
   otp: string;
+  otpSessionId?: string;
 }
 
 export interface VerifyOtpResponse {
@@ -31,6 +34,7 @@ export interface VerifyOtpResponse {
 
 export interface ResendOtpPayload {
   mobileNumber: string;
+  otpSessionId?: string;
 }
 
 export interface ResendOtpResponse {
@@ -52,6 +56,9 @@ export interface BrochureSessionResponse {
   valid?: boolean;
   active?: boolean;
   message?: string;
+  leadId?: string;
+  submissionId?: string;
+  productSlug?: string;
 }
 
 export function isBrochureAuthError(error: unknown) {
@@ -144,7 +151,7 @@ export async function downloadBrochure(
   productSlug: string,
 ): Promise<DownloadBrochureResponse> {
   const response = await api.get<DownloadBrochureResponse>(
-    `/brochure/download/${productSlug}`,
+    `/brochure/download/${encodeURIComponent(productSlug)}`,
   );
 
   return response.data;
@@ -165,17 +172,127 @@ export async function checkBrochureSession(): Promise<boolean> {
   }
 }
 
+export async function getBrochureSession(): Promise<BrochureSessionResponse | null> {
+  try {
+    const response =
+      await api.get<BrochureSessionResponse>("/brochure/session");
+
+    return isSessionAuthenticated(response.data) ? response.data : null;
+  } catch (error) {
+    if (isBrochureAuthError(error)) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
 export function startBrochureDownload(downloadUrl?: string) {
   if (!downloadUrl) {
     return;
   }
 
   const link = document.createElement("a");
+
   link.href = downloadUrl;
   link.rel = "noopener";
   link.target = "_blank";
   link.download = "";
+
   document.body.appendChild(link);
   link.click();
   link.remove();
+}
+
+function getBrochureApiBaseUrl() {
+  return String(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+}
+
+export function getAuthorizedBrochureViewUrl(productSlug: string) {
+  const baseUrl = getBrochureApiBaseUrl();
+
+  return `${baseUrl}/api/brochure/view/${encodeURIComponent(productSlug)}`;
+}
+
+export async function downloadAuthorizedBrochure(
+  productSlug: string,
+  filename?: string,
+) {
+  const baseUrl = getBrochureApiBaseUrl();
+
+  const eventId =
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  const response = await fetch(
+    `${baseUrl}/api/brochure/download/${encodeURIComponent(productSlug)}`,
+    {
+      credentials: "include",
+      headers: {
+        "X-Brochure-Event-Id": eventId,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      response.status === 401 || response.status === 403
+        ? "Your brochure authorization has expired."
+        : "Unable to download the brochure.",
+    );
+  }
+
+  const blob = await response.blob();
+
+  if (!blob.size) {
+    throw new Error("The brochure PDF is empty.");
+  }
+
+  const objectUrl = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = objectUrl;
+
+  link.download =
+    filename || `${productSlug.replace(/[^a-z0-9_-]/gi, "-")}-brochure.pdf`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
+
+export async function trackAuthorizedBrochureView(
+  productSlug: string,
+  eventId: string,
+) {
+  const baseUrl = getBrochureApiBaseUrl();
+
+  const response = await fetch(
+    `${baseUrl}/api/brochure/view/${encodeURIComponent(productSlug)}/track`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Brochure-Event-Id": eventId,
+      },
+      body: JSON.stringify({
+        eventId,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      response.status === 401 || response.status === 403
+        ? "Your brochure authorization has expired."
+        : "Unable to record the brochure view.",
+    );
+  }
+
+  return response.json();
 }

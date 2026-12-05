@@ -7076,3 +7076,229 @@
     overflow-x: auto;
   }
 }
+
+
+.viewer-icon {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #276a96;
+  border-radius: 4px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.viewer-icon:hover {
+  background: #eef7fb;
+  color: #174d72;
+}
+
+.viewer-icon:focus-visible {
+  outline: 2px solid #279ece;
+  outline-offset: 2px;
+}
+
+.viewer-icon:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.textLayer ::selection {
+  background: rgba(0, 125, 255, 0.35);
+  color: transparent;
+}
+
+.textLayer > span {
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  color: transparent;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.textLayer .highlight {
+  margin: -1px;
+  padding: 1px;
+  background-color: rgba(180, 0, 170, 0.25);
+  border-radius: 4px;
+}
+
+.textLayer canvas {
+  pointer-events: none;
+}
+
+/* =========================================
+   MOBILE TOP TOOLBAR
+========================================= */
+
+.viewer-mobile-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+
+  display: flex;
+  min-height: 48px;
+  width: 100%;
+
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 4px 8px;
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+
+  border-bottom: 1px solid #d7e3ea;
+  background: #ffffff;
+
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.viewer-mobile-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   MOBILE PDF DOCUMENT AREA
+========================================= */
+
+.viewer-mobile-document {
+  width: 100%;
+  min-width: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.viewer-mobile-document canvas {
+  max-width: none;
+}
+
+/* =========================================
+   LEGACY MENU SUPPORT
+========================================= */
+
+.viewer-menu {
+  display: flex;
+  height: 48px;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #276a96;
+}
+
+.viewer-menu:hover {
+  background: #eef7fb;
+}
+
+/* =========================================
+   LEGACY MOBILE BUTTON SUPPORT
+========================================= */
+
+.viewer-mobile-button {
+  display: flex;
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #276a96;
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 767px) {
+  .viewer-mobile-toolbar {
+    min-height: 48px;
+  }
+
+  .viewer-mobile-toolbar .viewer-icon {
+    width: 34px;
+    height: 36px;
+  }
+}
+
+/* =========================================
+   TABLET AND DESKTOP
+========================================= */
+
+@media (min-width: 768px) {
+  .viewer-mobile-toolbar {
+    display: none;
+  }
+}
+
+
+/* Brochure PDF loading animation */
+.brochure-loader {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brochure-loader-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #d5e7ef;
+  border-top-color: #279ece;
+  border-right-color: #279ece;
+  border-radius: 50%;
+  animation: brochure-loader-spin 0.8s linear infinite;
+  will-change: transform;
+}
+
+.brochure-loader-center {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #279ece;
+}
+
+@keyframes brochure-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brochure-loader-ring {
+    animation-duration: 2s;
+  }
+}

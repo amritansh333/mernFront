@@ -37,12 +37,14 @@ import ManufacturingCapabilitiesPage from "@/pages/ManufacturingCapabilitiesPage
 
 import ProductExperienceRouter from "@/pages/ProductExperienceRouter";
 import NotFound from "@/pages/NotFound";
+import BrochureViewerPage from "@/pages/BrochureViewerPage";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 
 function AppContent() {
   const location = useLocation();
+  const isBrochureViewer = location.pathname.startsWith("/brochure/view/");
 
   const [splashComplete, setSplashComplete] = useState(false);
 
@@ -95,12 +97,13 @@ function AppContent() {
           !splashComplete ? "site-content--paused" : ""
         }`}
       >
-        <ScrollToTop />
-        <ScrollProgressBar />
+        {!isBrochureViewer && <ScrollToTop />}
+        {!isBrochureViewer && <ScrollProgressBar />}
 
-        <Header />
+        {!isBrochureViewer && <Header />}
 
         <Routes>
+          <Route path="/brochure/view/:productSlug" element={<BrochureViewerPage />} />
           {/* Static pages */}
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<AboutPage />} />
@@ -136,15 +139,17 @@ function AppContent() {
           />
         </Routes>
 
-        <FloatingCTA />
-        <ScrollToTopButton />
-        <CookieConsentManager />
+        {!isBrochureViewer && <FloatingCTA />}
+        {!isBrochureViewer && <ScrollToTopButton />}
+        {!isBrochureViewer && <CookieConsentManager />}
 
-        <Footer />
+        {!isBrochureViewer && <Footer />}
       </div>
 
       {/* Global splash overlay */}
-      {!splashComplete && <SplashScreen onComplete={handleSplashComplete} />}
+      {!isBrochureViewer && !splashComplete && (
+        <SplashScreen onComplete={handleSplashComplete} />
+      )}
     </MachineComponentsDataProvider>
   );
 }

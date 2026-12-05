@@ -114,6 +114,7 @@ export default function BrochureForm({
         payload,
         expiresAt: response.expiresAt,
         message: response.message,
+        otpSessionId: response.otpSessionId,
       });
     } catch (error) {
       const message =

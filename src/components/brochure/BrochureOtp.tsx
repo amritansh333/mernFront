@@ -6,20 +6,18 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import {
-  downloadBrochure,
   getBrochureErrorMessage,
-  isBrochureAuthError,
   resendOtp,
-  startBrochureDownload,
   verifyOtp,
 } from "@/lib/brochureApi";
 
 interface BrochureOtpProps {
   mobileNumber: string;
   productSlug: string;
+  otpSessionId?: string;
   expiresAt?: string;
   message?: string;
-  onAuthorized: () => void;
+  onAuthorized: (viewerWindow?: Window | null) => void;
   onUnauthorized: () => void;
 }
 
@@ -49,6 +47,7 @@ function getInitialCountdown(expiresAt?: string) {
 export default function BrochureOtp({
   mobileNumber,
   productSlug,
+  otpSessionId,
   expiresAt,
   message,
   onAuthorized,
@@ -106,17 +105,25 @@ export default function BrochureOtp({
 
     setIsVerifying(true);
     setErrorMessage(null);
+    const viewerWindow = window.open("about:blank", "_blank");
+    if (viewerWindow) {
+      viewerWindow.opener = null;
+    }
 
     try {
       const verifyResponse = await verifyOtp({
         mobileNumber,
         otp,
+        otpSessionId,
       });
 
       if (verifyResponse.success === false) {
         throw new Error(verifyResponse.message || "Unable to verify OTP.");
       }
     } catch (error) {
+      if (viewerWindow && !viewerWindow.closed) {
+        viewerWindow.close();
+      }
       setErrorMessage(
         getBrochureErrorMessage(error, "Network error. Please try again."),
       );
@@ -124,29 +131,8 @@ export default function BrochureOtp({
       return;
     }
 
-    try {
-      const downloadResponse = await downloadBrochure(productSlug);
-
-      if (downloadResponse.success === false) {
-        throw new Error(
-          downloadResponse.message || "Brochure authorization failed.",
-        );
-      }
-
-      startBrochureDownload(downloadResponse.downloadUrl);
-      onAuthorized();
-    } catch (error) {
-      if (isBrochureAuthError(error)) {
-        onUnauthorized();
-        return;
-      }
-
-      setErrorMessage(
-        getBrochureErrorMessage(error, "Network error. Please try again."),
-      );
-    } finally {
-      setIsVerifying(false);
-    }
+    onAuthorized(viewerWindow);
+    setIsVerifying(false);
   };
 
   const handleResend = async () => {
@@ -160,6 +146,7 @@ export default function BrochureOtp({
     try {
       const resendResponse = await resendOtp({
         mobileNumber,
+        otpSessionId,
       });
 
       if (resendResponse.success === false) {
