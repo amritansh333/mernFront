@@ -2112,7 +2112,7 @@ const Index = () => {
       {/* CTA Banner */}
       <section
         ref={ctaRef}
-        className={`polyrib-cta-section bg-primary py-8 ${
+        className={`polyrib-cta-section bg-primary/80 py-8 ${
           ctaVisible ? "cta-visible" : ""
         }`}
       >

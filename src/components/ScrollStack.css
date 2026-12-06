@@ -213,7 +213,7 @@
   box-sizing: border-box;
   overflow: hidden;
 
-  border: 1px solid #d3e6f1;
+  border: 1px solid #9bcde4;
   border-radius: 14px;
 
   background: #fff;
@@ -228,7 +228,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .polyrib-brand-stack .category-card:hover {
-    border-color: #9bcde4;
+    border-color: #3b8eb4;
     box-shadow: 0 3px 10px rgb(32 130 172 / 0.06);
   }
 }
@@ -236,7 +236,7 @@
 /* Touch feedback. */
 
 .polyrib-brand-stack .category-card:active {
-  border-color: #9bcde4;
+  border-color: #3b8eb4;
   box-shadow: none;
 }
 
