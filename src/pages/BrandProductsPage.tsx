@@ -9,25 +9,53 @@ import type { Brand, Product } from "@/types/catalog";
 import api from "@/lib/api";
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-
 import LoadingState from "@/components/machine-components/LoadingState";
-
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import { resolveApiAssetUrl } from "@/lib/assetUrl";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
 interface ProductImageCarouselProps {
   image?: string;
-  slug: string;
   name: string;
 }
 
+const getNextNumberedImageCandidates = (image: string) => {
+  const suffixIndex = image.search(/[?#]/);
+  const imagePath = suffixIndex < 0 ? image : image.slice(0, suffixIndex);
+  const urlSuffix = suffixIndex < 0 ? "" : image.slice(suffixIndex);
+  const lastSlash = imagePath.lastIndexOf("/");
+  const directory = imagePath.slice(0, lastSlash + 1);
+  const filename = imagePath.slice(lastSlash + 1);
+  const extensionIndex = filename.lastIndexOf(".");
+  const extension = extensionIndex > 0 ? filename.slice(extensionIndex) : "";
+  const stem = extensionIndex > 0 ? filename.slice(0, extensionIndex) : filename;
+  const numberedSuffix = stem.match(/([_-])(\d+)$/);
+  const baseName = numberedSuffix
+    ? stem.slice(0, -numberedSuffix[0].length)
+    : stem;
+  const separator = numberedSuffix?.[1] ?? "_";
+  const firstNumber = numberedSuffix ? Number(numberedSuffix[2]) + 1 : 1;
+
+  return Array.from({ length: 20 }, (_, index) => {
+    const number = firstNumber + index;
+
+    return `${directory}${baseName}${separator}${number}${extension}${urlSuffix}`;
+  });
+};
+
+const getImageUrl = (src: string) =>
+  src.startsWith("//")
+    ? `${window.location.protocol}${src}`
+    : resolveApiAssetUrl(src);
+
 function ProductImageCarousel({
   image,
-  slug,
   name,
 }: ProductImageCarouselProps) {
-  const [galleryImages, setGalleryImages] = useState<string[]>([]);
+  const [galleryImages, setGalleryImages] = useState<string[]>(() =>
+    image ? [image] : [],
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -51,56 +79,29 @@ function ProductImageCarousel({
   useEffect(() => {
     let cancelled = false;
 
+    setGalleryImages(image ? [image] : []);
+    setActiveIndex(0);
+
+    if (!image) return;
+
     const discoverImages = async () => {
-      if (!image) {
-        setGalleryImages([]);
-        setActiveIndex(0);
-        return;
+      for (const candidate of getNextNumberedImageCandidates(image)) {
+        if (cancelled) return;
+
+        const loaded = await new Promise<boolean>((resolve) => {
+          const img = new Image();
+
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = getImageUrl(candidate);
+        });
+
+        if (cancelled || !loaded) return;
+
+        setGalleryImages((current) =>
+          current.includes(candidate) ? current : [...current, candidate],
+        );
       }
-
-      const primaryImage = image.startsWith("http")
-        ? image
-        : `${API_BASE_URL}${image}`;
-
-      const extensionMatch = image.match(/\.[^.]+(?=([?#]|$))/);
-      const extension = extensionMatch?.[0] ?? ".jpeg";
-
-      const cleanImagePath = image.split(/[?#]/)[0];
-      const lastSlash = cleanImagePath.lastIndexOf("/");
-      const directory = cleanImagePath.slice(0, lastSlash + 1);
-      const filename = cleanImagePath.slice(lastSlash + 1);
-      const baseSlug = filename.replace(/\.[^.]+$/, "");
-
-      // Check slug_1.jpeg, slug_2.jpeg, etc.
-      const candidates = Array.from({ length: 20 }, (_, index) => {
-        const candidatePath = `${directory}${baseSlug}_${index + 1}${extension}`;
-
-        return candidatePath.startsWith("http")
-          ? candidatePath
-          : `${API_BASE_URL}${candidatePath}`;
-      });
-
-      const discoveredImages = await Promise.all(
-        candidates.map(
-          (src) =>
-            new Promise<string | null>((resolve) => {
-              const img = new Image();
-
-              img.onload = () => resolve(src);
-              img.onerror = () => resolve(null);
-              img.src = src;
-            }),
-        ),
-      );
-
-      if (cancelled) return;
-
-      setGalleryImages([
-        primaryImage,
-        ...discoveredImages.filter((src): src is string => src !== null),
-      ]);
-
-      setActiveIndex(0);
     };
 
     void discoverImages();
@@ -108,7 +109,7 @@ function ProductImageCarousel({
     return () => {
       cancelled = true;
     };
-  }, [image, slug]);
+  }, [image]);
 
   // Automatically switch images every 2 seconds.
   useEffect(() => {
@@ -136,10 +137,21 @@ function ProductImageCarousel({
       {galleryImages.map((src, index) => (
         <img
           key={src}
-          src={src}
+          src={getImageUrl(src)}
           alt={`${name} - image ${index + 1}`}
+          aria-hidden={index !== activeIndex}
           loading={index === 0 ? "eager" : "lazy"}
-          className={`product-gallery-image ${
+          onError={() => {
+            setGalleryImages((current) => current.filter((item) => item !== src));
+            setActiveIndex((current) =>
+              index < current
+                ? current - 1
+                : index === current
+                  ? Math.max(0, current - 1)
+                  : current,
+            );
+          }}
+          className={`product-gallery-image absolute inset-0 ${
             index === activeIndex ? "product-gallery-image-active" : ""
           } w-full h-full object-contain`}
           style={
@@ -291,7 +303,6 @@ export default function BrandProductsPage() {
               >
                 <ProductImageCarousel
                   image={product.image}
-                  slug={product.slug}
                   name={product.name}
                 />
 

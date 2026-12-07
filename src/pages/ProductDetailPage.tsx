@@ -1,8 +1,18 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
+  X,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
   CheckCircle,
   PenLine,
   Download,
@@ -45,6 +55,15 @@ import LoadingState from "@/components/machine-components/LoadingState";
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+const MAX_ADDITIONAL_IMAGES = 12;
+
+const resolveProductImageUrl = (src: string) => {
+  if (/^(?:https?:)?\/\//i.test(src)) return src;
+  const baseUrl = BASE_URL.replace(/\/$/, "");
+  return `${baseUrl}${src.startsWith("/") ? src : `/${src}`}`;
+};
+
+const clampZoom = (value: number) => Math.min(3, Math.max(1, value));
 
 const applicationIcons = [
   Factory,
@@ -99,6 +118,22 @@ export default function ProductDetailPage() {
   const [currentImage, setCurrentImage] = useState(0);
   const [discoveredImages, setDiscoveredImages] = useState<string[]>([]);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [failedImages, setFailedImages] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const [isImageHovered, setIsImageHovered] = useState(false);
+  const [isInteractingWithThumbnails, setIsInteractingWithThumbnails] =
+    useState(false);
+  const [isImagePointerActive, setIsImagePointerActive] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const imagePointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const previousPinchDistanceRef = useRef<number | null>(null);
 
   const formatText = (slug?: string) => {
     if (!slug) return "";
@@ -110,47 +145,89 @@ export default function ProductDetailPage() {
   useEffect(() => {
     if (!productSlug) return;
 
+    let cancelled = false;
+    setLoading(true);
+    setProduct(null);
+    setBrand(null);
     const fetchProduct = async () => {
       try {
         const res = await api.get(`/products/${productSlug}`);
+        if (cancelled) return;
         setBrand(res.data.brand);
         setProduct(res.data.product);
       } catch (err) {
+        if (cancelled) return;
         console.error(err);
         setProduct(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchProduct();
+    void fetchProduct();
+    return () => {
+      cancelled = true;
+    };
   }, [productSlug]);
 
   const images = useMemo(() => {
-    const uniqueImages = new Set<string>();
+    const additionalImages =
+      discoveredImages[0] === product?.image ? discoveredImages.slice(1) : [];
+    return Array.from(
+      new Set(
+        [product?.image, ...additionalImages].filter((image): image is string =>
+          Boolean(image),
+        ),
+      ),
+    );
+  }, [discoveredImages, product?.image]);
 
-    for (const image of discoveredImages) {
-      if (image) uniqueImages.add(image);
-    }
-
-    return Array.from(uniqueImages);
-  }, [discoveredImages]);
+  const galleryImages = useMemo(
+    () => images.filter((image) => !failedImages.has(image)),
+    [failedImages, images],
+  );
+  const galleryLengthRef = useRef(galleryImages.length);
+  galleryLengthRef.current = galleryImages.length;
 
   const nextImage = useCallback(() => {
     setCurrentImage((previous) =>
-      images.length > 1 ? (previous + 1) % images.length : 0,
+      galleryImages.length > 1 ? (previous + 1) % galleryImages.length : 0,
     );
-  }, [images.length]);
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+  }, [galleryImages.length]);
 
   const prevImage = useCallback(() => {
     setCurrentImage((previous) =>
-      images.length > 1
+      galleryImages.length > 1
         ? previous === 0
-          ? images.length - 1
+          ? galleryImages.length - 1
           : previous - 1
         : 0,
     );
-  }, [images.length]);
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+  }, [galleryImages.length]);
+
+  const selectImage = useCallback((index: number) => {
+    setCurrentImage(index);
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+  }, []);
+
+  const openLightbox = useCallback(() => {
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+    setIsLightboxOpen(true);
+  }, []);
+
+  const updateZoom = useCallback((amount: number) => {
+    setZoomScale((current) => clampZoom(current + amount));
+  }, []);
 
   const WHATSAPP_NUMBER = "919936794816";
 
@@ -164,6 +241,10 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setCurrentImage(0);
     setDiscoveredImages([]);
+    setFailedImages(new Set());
+    setIsLightboxOpen(false);
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
   }, [productSlug]);
 
   useEffect(() => {
@@ -189,76 +270,74 @@ export default function ProductDetailPage() {
 
     let cancelled = false;
     const primaryImage = product.image;
-
-    const imageDirectory = primaryImage.slice(
-      0,
-      primaryImage.lastIndexOf("/") + 1,
-    );
-
-    const imageFilename = primaryImage.slice(primaryImage.lastIndexOf("/") + 1);
-
+    const cleanImage = primaryImage.split(/[?#]/, 1)[0];
+    const imageDirectory = cleanImage.slice(0, cleanImage.lastIndexOf("/") + 1);
+    const imageFilename = cleanImage.slice(cleanImage.lastIndexOf("/") + 1);
     const extensionIndex = imageFilename.lastIndexOf(".");
     const extension =
       extensionIndex >= 0 ? imageFilename.slice(extensionIndex) : "";
-
     const filenameWithoutExtension =
       extensionIndex >= 0
         ? imageFilename.slice(0, extensionIndex)
         : imageFilename;
-
     const baseFilename = filenameWithoutExtension.replace(/[_-]\d+$/, "");
+    const urlSuffix = primaryImage.match(/[?#].*$/)?.[0] ?? "";
+    const seen = new Set([primaryImage]);
+    const discovered = [primaryImage];
+    let activeProbeController: AbortController | null = null;
+    let activeProbeTimer: number | null = null;
 
-    const candidates = [
-      primaryImage,
-      ...Array.from({ length: 100 }, (_, index) => {
-        const number = index + 1;
-        return `${imageDirectory}${baseFilename}_${number}${extension}`;
-      }),
-      ...Array.from({ length: 100 }, (_, index) => {
-        const number = index + 1;
-        return `${imageDirectory}${baseFilename}-${number}${extension}`;
-      }),
-    ];
+    setDiscoveredImages([primaryImage]);
+    setFailedImages(new Set());
+    setCurrentImage(0);
 
-    const getImageUrl = (src: string) =>
-      src.startsWith("http") ? src : `${BASE_URL}${src}`;
-
-    const checkImage = (src: string) =>
+    const checkImage = (candidate: string) =>
       new Promise<boolean>((resolve) => {
-        const image = new Image();
-
-        image.onload = () => resolve(true);
-        image.onerror = () => resolve(false);
-        image.src = getImageUrl(src);
+        const controller = new AbortController();
+        activeProbeController = controller;
+        activeProbeTimer = window.setTimeout(() => controller.abort(), 8000);
+        void fetch(resolveProductImageUrl(candidate), {
+          method: "HEAD",
+          signal: controller.signal,
+        })
+          .then((response) => resolve(response.ok))
+          .catch(() => resolve(false))
+          .finally(() => {
+            if (activeProbeTimer !== null) {
+              window.clearTimeout(activeProbeTimer);
+              activeProbeTimer = null;
+            }
+            activeProbeController = null;
+          });
       });
 
     const discoverImages = async () => {
-      const validImages: string[] = [];
-
-      if (await checkImage(primaryImage)) {
-        validImages.push(primaryImage);
-      }
-
-      const additionalImages = await Promise.all(
-        candidates.slice(1).map(async (candidate) => {
-          if (cancelled || candidate === primaryImage) {
-            return null;
+      let additionalCount = 0;
+      for (
+        let number = 1;
+        number <= MAX_ADDITIONAL_IMAGES &&
+        additionalCount < MAX_ADDITIONAL_IMAGES;
+        number += 1
+      ) {
+        let foundAtThisIndex = false;
+        for (const separator of ["_", "-"]) {
+          if (cancelled) return;
+          const candidate = `${imageDirectory}${baseFilename}${separator}${number}${extension}${urlSuffix}`;
+          if (seen.has(candidate)) {
+            foundAtThisIndex = true;
+            continue;
           }
-
-          const exists = await checkImage(candidate);
-
-          return exists ? candidate : null;
-        }),
-      );
-
-      if (cancelled) return;
-
-      validImages.push(
-        ...additionalImages.filter((image): image is string => image !== null),
-      );
-
-      if (!cancelled) {
-        setDiscoveredImages(validImages);
+          seen.add(candidate);
+          if (await checkImage(candidate)) {
+            if (cancelled) return;
+            foundAtThisIndex = true;
+            additionalCount += 1;
+            discovered.push(candidate);
+            setDiscoveredImages([...discovered]);
+            if (additionalCount >= MAX_ADDITIONAL_IMAGES) break;
+          }
+        }
+        if (!foundAtThisIndex) break;
       }
     };
 
@@ -266,18 +345,185 @@ export default function ProductDetailPage() {
 
     return () => {
       cancelled = true;
+      if (activeProbeTimer !== null) window.clearTimeout(activeProbeTimer);
+      activeProbeController?.abort();
     };
   }, [product?.image]);
 
   useEffect(() => {
-    if (reduceMotion || images.length <= 1) return;
+    if (
+      reduceMotion ||
+      galleryImages.length <= 1 ||
+      isLightboxOpen ||
+      zoomScale > 1 ||
+      isInteractingWithThumbnails
+    ) {
+      return;
+    }
 
     const interval = window.setInterval(() => {
-      setCurrentImage((previous) => (previous + 1) % images.length);
+      setCurrentImage((previous) => (previous + 1) % galleryImages.length);
     }, 2000);
 
     return () => window.clearInterval(interval);
-  }, [images.length, reduceMotion]);
+  }, [
+    currentImage,
+    galleryImages.length,
+    isInteractingWithThumbnails,
+    isLightboxOpen,
+    reduceMotion,
+    zoomScale,
+  ]);
+
+  useEffect(() => {
+    setCurrentImage((current) =>
+      galleryImages.length ? Math.min(current, galleryImages.length - 1) : 0,
+    );
+  }, [galleryImages.length]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lightboxCloseRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsLightboxOpen(false);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setCurrentImage((current) =>
+          galleryLengthRef.current > 1
+            ? (current - 1 + galleryLengthRef.current) %
+              galleryLengthRef.current
+            : 0,
+        );
+        setZoomScale(1);
+        setZoomOrigin({ x: 50, y: 50 });
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setCurrentImage((current) =>
+          galleryLengthRef.current > 1
+            ? (current + 1) % galleryLengthRef.current
+            : 0,
+        );
+        setZoomScale(1);
+        setZoomOrigin({ x: 50, y: 50 });
+      } else if (event.key === "Tab" && lightboxRef.current) {
+        const focusable = lightboxRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isLightboxOpen]);
+
+  const activeImage = galleryImages[currentImage];
+  const activeImageUrl = activeImage ? resolveProductImageUrl(activeImage) : "";
+
+  const handleImageWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setZoomOrigin({
+      x: Math.max(
+        0,
+        Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100),
+      ),
+      y: Math.max(
+        0,
+        Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100),
+      ),
+    });
+    updateZoom(event.deltaY < 0 ? 0.25 : -0.25);
+  };
+
+  const handleImagePointerDown = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType !== "touch") return;
+    setIsImagePointerActive(true);
+    imagePointersRef.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    });
+    if (imagePointersRef.current.size === 2) {
+      const [first, second] = Array.from(imagePointersRef.current.values());
+      previousPinchDistanceRef.current = Math.hypot(
+        first.x - second.x,
+        first.y - second.y,
+      );
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handleImagePointerMove = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (!imagePointersRef.current.has(event.pointerId)) return;
+    event.preventDefault();
+    imagePointersRef.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    });
+    if (imagePointersRef.current.size < 2) return;
+
+    const [first, second] = Array.from(imagePointersRef.current.values());
+    const distance = Math.hypot(first.x - second.x, first.y - second.y);
+    const previousDistance = previousPinchDistanceRef.current;
+    if (previousDistance && distance > 0) {
+      setZoomScale((current) =>
+        clampZoom(current * (distance / previousDistance)),
+      );
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const midpointX = (first.x + second.x) / 2;
+      const midpointY = (first.y + second.y) / 2;
+      setZoomOrigin({
+        x: Math.max(
+          0,
+          Math.min(100, ((midpointX - bounds.left) / bounds.width) * 100),
+        ),
+        y: Math.max(
+          0,
+          Math.min(100, ((midpointY - bounds.top) / bounds.height) * 100),
+        ),
+      });
+    }
+    previousPinchDistanceRef.current = distance;
+  };
+
+  const handleImagePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    imagePointersRef.current.delete(event.pointerId);
+    previousPinchDistanceRef.current = null;
+    if (imagePointersRef.current.size === 0) setIsImagePointerActive(false);
+  };
+
+  const handleGalleryKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prevImage();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      nextImage();
+    } else if (event.key === "Escape" && zoomScale > 1) {
+      setZoomScale(1);
+      setZoomOrigin({ x: 50, y: 50 });
+    }
+  };
 
   // Shared loading state - keep this after all Hooks.
   if (loading) {
@@ -428,72 +674,193 @@ export default function ProductDetailPage() {
             ) : (
               images.length > 0 && (
                 <>
-                  <div className="product-gallery relative aspect-[4/3] overflow-hidden rounded-xl border border-primary/70 bg-white">
-                    {/* MATERIAL BADGE */}
-                    {!!product?.materials?.length && (
-                      <div className="absolute left-3 top-3 z-30 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2">
-                        {product.materials.map((material) => (
-                          <Link
-                            key={material._id}
-                            to={`/materials/${material.slug}`}
-                            className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-white/95 px-3 py-2 shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-primary hover:bg-primary/5 hover:shadow-md"
-                            aria-label={`View ${material.name} material`}
+                  <div className="relative aspect-[4/3] w-full rounded-2xl border border-[#279ECE]/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(27,95,124,0.12)]">
+                    <div
+                      ref={galleryRef}
+                      className="product-gallery absolute inset-1.5 overflow-hidden rounded-[0.9rem] border border-[#D8EAF2] bg-[#FBFDFF]"
+                      onWheel={handleImageWheel}
+                      onPointerDown={handleImagePointerDown}
+                      onPointerMove={handleImagePointerMove}
+                      onPointerUp={handleImagePointerEnd}
+                      onPointerCancel={handleImagePointerEnd}
+                      onKeyDown={handleGalleryKeyDown}
+                      style={{
+                        position: "absolute",
+                        touchAction:
+                          zoomScale > 1 || isImagePointerActive
+                            ? "none"
+                            : "pan-y",
+                      }}
+                    >
+                      {/* MATERIAL BADGE */}
+                      {!!product?.materials?.length && (
+                        <div className="absolute left-3 top-3 z-30 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2">
+                          {product.materials.map((material) => (
+                            <Link
+                              key={material._id}
+                              to={`/materials/${material.slug}`}
+                              onClick={(event) => event.stopPropagation()}
+                              className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-white/95 px-3 py-2 shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-primary hover:bg-primary/5 hover:shadow-md"
+                              aria-label={`View ${material.name} material`}
+                            >
+                              <FlaskConical className="h-3.5 w-3.5 shrink-0 text-[#279ECE]" />
+
+                              <span className="text-[10px] font-bold uppercase tracking-wide text-[#276A96] sm:text-[11px]">
+                                {material.name?.trim()}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+
+                      {activeImageUrl ? (
+                        <button
+                          type="button"
+                          onClick={openLightbox}
+                          onMouseEnter={() => setIsImageHovered(true)}
+                          onMouseLeave={() => setIsImageHovered(false)}
+                          aria-label={`Open image ${currentImage + 1} of ${galleryImages.length} in full-screen viewer`}
+                          className="absolute inset-0 z-[1] flex h-full w-full cursor-zoom-in items-center justify-center overflow-hidden bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#279ECE]"
+                        >
+                          <img
+                            key={activeImage}
+                            src={activeImageUrl}
+                            alt={`${product?.name ?? "Product"} - image ${currentImage + 1}`}
+                            className="product-gallery-image product-gallery-image-active absolute inset-0 h-full w-full object-contain"
+                            style={{
+                              transform: `scale(${zoomScale * (isImageHovered && zoomScale === 1 ? 1.015 : 1)})`,
+                              transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                              transition: reduceMotion
+                                ? "none"
+                                : "transform 180ms ease-out",
+                            }}
+                            loading="eager"
+                            decoding="async"
+                            onError={() => {
+                              setFailedImages((current) =>
+                                new Set(current).add(activeImage),
+                              );
+                            }}
+                          />
+                        </button>
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-slate-500">
+                          Product image is currently unavailable.
+                        </div>
+                      )}
+
+                      {galleryImages.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              prevImage();
+                            }}
+                            aria-label="Previous product image"
+                            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/85 text-[#1F7FA8] shadow-md backdrop-blur-sm transition duration-200 hover:scale-105 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#279ECE] sm:left-4 sm:h-11 sm:w-11"
                           >
-                            <FlaskConical className="h-3.5 w-3.5 shrink-0 text-[#279ECE]" />
+                            <ChevronLeft className="h-5 w-5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              nextImage();
+                            }}
+                            aria-label="Next product image"
+                            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/85 text-[#1F7FA8] shadow-md backdrop-blur-sm transition duration-200 hover:scale-105 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#279ECE] sm:right-4 sm:h-11 sm:w-11"
+                          >
+                            <ChevronRight className="h-5 w-5" />
+                          </button>
+                        </>
+                      )}
 
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-[#276A96] sm:text-[11px]">
-                              {material.name?.trim()}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-
-                    {images.map((src, index) => {
-                      const isActive = index === currentImage;
-                      const imageUrl = src.startsWith("http")
-                        ? src
-                        : `${BASE_URL}${src}`;
-
-                      return (
-                        <img
-                          key={src}
-                          src={imageUrl}
-                          alt={`${product?.name ?? "Product"} - image ${index + 1}`}
-                          aria-hidden={!isActive}
-                          className={`product-gallery-image absolute inset-0 h-full w-full object-contain ${
-                            isActive ? "product-gallery-image-active" : ""
-                          }`}
-                          style={
-                            {
-                              "--gallery-index": index,
-                            } as React.CSSProperties
-                          }
-                          loading={index === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                        />
-                      );
-                    })}
+                      {!!activeImageUrl && (
+                        <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1 rounded-xl border border-white/70 bg-white/90 p-1 shadow-md backdrop-blur-sm">
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              updateZoom(0.5);
+                            }}
+                            aria-label="Zoom in"
+                            disabled={zoomScale >= 3}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#1F7FA8] transition hover:bg-[#EAF7FC] disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <ZoomIn className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              updateZoom(-0.5);
+                            }}
+                            aria-label="Zoom out"
+                            disabled={zoomScale <= 1}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#1F7FA8] transition hover:bg-[#EAF7FC] disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <ZoomOut className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setZoomScale(1);
+                              setZoomOrigin({ x: 50, y: 50 });
+                            }}
+                            aria-label="Reset image zoom"
+                            disabled={zoomScale === 1}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#1F7FA8] transition hover:bg-[#EAF7FC] disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <RotateCcw className="h-4 w-4" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {images.length > 1 && (
-                    <div className="mt-4 flex justify-center gap-2">
-                      {images.map((src, index) => (
-                        <button
-                          key={src}
-                          type="button"
-                          onClick={() => setCurrentImage(index)}
-                          aria-label={`Show product image ${index + 1}`}
-                          aria-current={
-                            index === currentImage ? "true" : undefined
-                          }
-                          className={`h-2.5 rounded-full transition-all duration-300 ${
-                            index === currentImage
-                              ? "w-8 bg-[#279ECE]"
-                              : "w-2.5 bg-gray-300 hover:bg-[#279ECE]/60"
-                          }`}
-                        />
-                      ))}
+                  {galleryImages.length > 1 && (
+                    <div
+                      className="mx-auto mt-4 w-full max-w-[376px] overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      onMouseEnter={() => setIsInteractingWithThumbnails(true)}
+                      onMouseLeave={() => setIsInteractingWithThumbnails(false)}
+                      onFocus={() => setIsInteractingWithThumbnails(true)}
+                      onBlur={(event) => {
+                        if (
+                          !event.currentTarget.contains(event.relatedTarget)
+                        ) {
+                          setIsInteractingWithThumbnails(false);
+                        }
+                      }}
+                      aria-label="Product image thumbnails"
+                      role="group"
+                    >
+                      <div className="mx-auto flex w-max gap-2">
+                        {galleryImages.map((src, index) => (
+                          <button
+                            key={src}
+                            type="button"
+                            onClick={() => selectImage(index)}
+                            aria-label={`Show product image ${index + 1} of ${galleryImages.length}`}
+                            aria-pressed={index === currentImage}
+                            className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 bg-white p-0.5 transition-all duration-200 sm:h-16 sm:w-16 ${
+                              index === currentImage
+                                ? "border-[#279ECE] shadow-[0_0_0_2px_rgba(39,158,206,0.16)]"
+                                : "border-slate-200 hover:border-[#279ECE]/60"
+                            }`}
+                          >
+                            <img
+                              src={resolveProductImageUrl(src)}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-full w-full rounded-lg object-contain"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -908,6 +1275,166 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </section>
+      )}
+
+      {isLightboxOpen && activeImageUrl && (
+        <div
+          ref={lightboxRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${product.name} image viewer`}
+          tabIndex={-1}
+          className="fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-slate-950/95 text-white backdrop-blur-sm"
+          style={{
+            paddingTop: "calc(env(safe-area-inset-top) + 1rem)",
+            paddingRight: "calc(env(safe-area-inset-right) + 1rem)",
+            paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
+            paddingLeft: "calc(env(safe-area-inset-left) + 1rem)",
+          }}
+          onClick={() => setIsLightboxOpen(false)}
+        >
+          <div
+            className="flex min-h-0 flex-1 flex-col"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="flex shrink-0 items-center justify-between gap-4 pb-3">
+              <p className="min-w-0 truncate text-sm font-medium text-white/85">
+                {product.name}
+                {galleryImages.length > 1 &&
+                  ` · ${currentImage + 1} of ${galleryImages.length}`}
+              </p>
+              <button
+                ref={lightboxCloseRef}
+                type="button"
+                onClick={() => setIsLightboxOpen(false)}
+                aria-label="Close image viewer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg transition hover:scale-105 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#69C4E8]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </header>
+
+            <div
+              className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl"
+              onWheel={handleImageWheel}
+              onPointerDown={handleImagePointerDown}
+              onPointerMove={handleImagePointerMove}
+              onPointerUp={handleImagePointerEnd}
+              onPointerCancel={handleImagePointerEnd}
+              style={{
+                touchAction:
+                  zoomScale > 1 || isImagePointerActive ? "none" : "pan-y",
+              }}
+            >
+              <img
+                key={activeImage}
+                src={activeImageUrl}
+                alt={`${product.name} - image ${currentImage + 1}`}
+                className="max-h-full max-w-full object-contain"
+                style={{
+                  transform: `scale(${zoomScale})`,
+                  transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                  transition: reduceMotion
+                    ? "none"
+                    : "transform 180ms ease-out",
+                }}
+                loading="eager"
+                decoding="async"
+                onError={() => {
+                  if (activeImage) {
+                    setFailedImages((current) =>
+                      new Set(current).add(activeImage),
+                    );
+                  }
+                }}
+              />
+
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={prevImage}
+                    aria-label="Previous product image"
+                    className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:left-4 sm:h-12 sm:w-12"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next product image"
+                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:right-4 sm:h-12 sm:w-12"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                </>
+              )}
+
+              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-xl border border-white/15 bg-slate-900/70 p-1 shadow-lg backdrop-blur-md">
+                <button
+                  type="button"
+                  onClick={() => updateZoom(0.5)}
+                  aria-label="Zoom in"
+                  disabled={zoomScale >= 3}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                >
+                  <ZoomIn className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateZoom(-0.5)}
+                  aria-label="Zoom out"
+                  disabled={zoomScale <= 1}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                >
+                  <ZoomOut className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoomScale(1);
+                    setZoomOrigin({ x: 50, y: 50 });
+                  }}
+                  aria-label="Reset image zoom"
+                  disabled={zoomScale === 1}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {galleryImages.length > 1 && (
+              <div className="mx-auto mt-3 w-full max-w-[360px] shrink-0 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="mx-auto flex w-max gap-2">
+                  {galleryImages.map((src, index) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => selectImage(index)}
+                      aria-label={`Show product image ${index + 1} of ${galleryImages.length}`}
+                      aria-pressed={index === currentImage}
+                      className={`h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 bg-white/10 p-0.5 transition-all duration-200 sm:h-14 sm:w-14 ${
+                        index === currentImage
+                          ? "border-[#279ECE] shadow-[0_0_0_2px_rgba(39,158,206,0.28)]"
+                          : "border-white/30 hover:border-white/70"
+                      }`}
+                    >
+                      <img
+                        src={resolveProductImageUrl(src)}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-full w-full rounded-md object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       )}
 
       {/* ---------------- STICKY PRODUCT CTAs ---------------- */}

@@ -254,7 +254,7 @@ export default function DrawingRequestForm() {
         </div>
         <div className="min-w-0">
           <h2 className="font-heading text-xl text-charcoal">
-            Send Your Drawing
+            Send Your Engineering Drawing
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Upload your drawing, sample sketch, or technical specification for a
