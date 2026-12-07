@@ -249,7 +249,7 @@ export default function DrawingRequestForm() {
       className="border border-border p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
     >
       <div className="flex items-start gap-3 mb-2">
-        <div className="w-10 h-10 bg-primary/10 flex items-center justify-center rounded-full">
+        <div className="w-10 h-10 bg-primary/10 flex items-center justify-center shrink-0 rounded-full">
           <FileUp className="w-5 h-5 text-primary" />
         </div>
         <div className="min-w-0">
