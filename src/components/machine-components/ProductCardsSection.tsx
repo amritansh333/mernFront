@@ -256,7 +256,7 @@ function ProductCardItem({
           <img
             key={src}
             src={src}
-            alt={`${product.name ?? "Product"} — image ${index + 1}`}
+            alt={`${product.name ?? "Product"} - image ${index + 1}`}
             aria-hidden={!isActive}
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"

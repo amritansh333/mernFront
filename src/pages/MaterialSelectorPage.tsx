@@ -137,7 +137,7 @@ const LOAD_TYPES: {
   {
     id: "static",
     label: "Static Load",
-    desc: "Structural, clamping, fastening — no movement",
+    desc: "Structural, clamping, fastening - no movement",
     icon: Weight,
   },
   {
@@ -329,7 +329,7 @@ const MATERIALS_DB = [
   {
     id: "polyrib-v",
     name: "POLYRIB V",
-    full: "UHMW Polyethylene — Polyrib's abrasion & impact grade",
+    full: "UHMW Polyethylene - Polyrib's abrasion & impact grade",
 
     industries: [
       "automotive",
@@ -381,7 +381,7 @@ const MATERIALS_DB = [
   {
     id: "polyrib-h",
     name: "POLYRIB H",
-    full: "HDPE — Polyrib's chemical resistance & outdoor durability grade",
+    full: "HDPE - Polyrib's chemical resistance & outdoor durability grade",
 
     industries: [
       "aerospace",
@@ -440,7 +440,7 @@ const MATERIALS_DB = [
   {
     id: "polyrib-p",
     name: "POLYRIB P",
-    full: "Polypropylene — Polyrib's chemical tank & fabrication grade",
+    full: "Polypropylene - Polyrib's chemical tank & fabrication grade",
 
     industries: [
       "agro-processing",
@@ -493,7 +493,7 @@ const MATERIALS_DB = [
   {
     id: "pcclear",
     name: "PCCLEAR",
-    full: "Polycarbonate — Polyrib's high-clarity glazing & display grade",
+    full: "Polycarbonate - Polyrib's high-clarity glazing & display grade",
 
     industries: [
       "aerospace",
@@ -552,7 +552,7 @@ const MATERIALS_DB = [
   {
     id: "pakaylon",
     name: "PAKAYLON",
-    full: "Cast PA6 Nylon — Polyrib's wear-resistant engineering rod & block",
+    full: "Cast PA6 Nylon - Polyrib's wear-resistant engineering rod & block",
 
     industries: [
       "aerospace",
@@ -611,7 +611,7 @@ const MATERIALS_DB = [
   {
     id: "paketal",
     name: "PAKETAL",
-    full: "Acetal / POM — Polyrib's precision machining grade",
+    full: "Acetal / POM - Polyrib's precision machining grade",
 
     industries: [
       "aerospace",
@@ -655,7 +655,7 @@ const MATERIALS_DB = [
     colour: "Natural / Black",
     forms: "Rods, Tubes, Sheets",
 
-    note: "The benchmark for CNC-machined precision parts — gears, valve seats, bearings, cams. Natural and black grades in stock.",
+    note: "The benchmark for CNC-machined precision parts - gears, valve seats, bearings, cams. Natural and black grades in stock.",
 
     href: "/products/thermoplastics-semi-finished-products/sheets-blocks/paketal",
   },
@@ -663,7 +663,7 @@ const MATERIALS_DB = [
   {
     id: "dipra",
     name: "DIPRA",
-    full: "PP Gate Liners & Roof Liners — Polyrib's specialist PP range",
+    full: "PP Gate Liners & Roof Liners - Polyrib's specialist PP range",
 
     industries: [
       "agro-processing",

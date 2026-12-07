@@ -480,7 +480,7 @@ const POLYRIB_H_PRODUCTS: Product[] = [
     subcategorySlug: "sheets-blocks",
     categorySlug: "semi-finished",
     description:
-      "Speciality extruded HDPE GX-267 grade — improved impact performance at low temperatures for refrigeration and cold storage liners.",
+      "Speciality extruded HDPE GX-267 grade - improved impact performance at low temperatures for refrigeration and cold storage liners.",
     keyProperties: ["GX-267 grade", "Low temp impact", "Cold storage rated"],
     applications: ["Refrigeration liners", "Cold storage", "Freezer equipment"],
     tempRange: "−60°C to +80°C",
@@ -1323,7 +1323,7 @@ const POLYLIMB_PRODUCTS: Product[] = [
     subcategorySlug: "application-sheets",
     categorySlug: "machine-components",
     description:
-      "Memory-effect orthopaedic thermoplastic — returns to original shape on reheating for repeated adjustments during patient fitting sessions.",
+      "Memory-effect orthopaedic thermoplastic - returns to original shape on reheating for repeated adjustments during patient fitting sessions.",
     keyProperties: ["Memory effect", "Repeatedly adjustable", "Biocompatible"],
     applications: ["Splints", "Orthotics adjustment", "Paediatric bracing"],
     tempRange: "−20°C to +80°C",
@@ -1496,7 +1496,7 @@ const ARETE_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── PLASCON V (Machine Components — Strips & Profiles) ──────────────────────
+// ─── PLASCON V (Machine Components - Strips & Profiles) ──────────────────────
 
 const PLASCON_V_STRIPS_PRODUCTS: Product[] = [
   {
@@ -1634,7 +1634,7 @@ const PLASCON_V_STRIPS_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── PCCLEAR (Machine Components — Vacuum Formed Parts) ──────────────────────
+// ─── PCCLEAR (Machine Components - Vacuum Formed Parts) ──────────────────────
 
 const PCCLEAR_VACUUM_PRODUCTS: Product[] = [
   {
@@ -1700,7 +1700,7 @@ const PCCLEAR_VACUUM_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── RIPLA (Machine Components — Cutting Boards) ─────────────────────────────
+// ─── RIPLA (Machine Components - Cutting Boards) ─────────────────────────────
 
 const RIPLA_CUTTING_PRODUCTS: Product[] = [
   {
@@ -1766,7 +1766,7 @@ const RIPLA_CUTTING_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── PLASCON V (Semi-Finished — Rods & Tubes) ────────────────────────────────
+// ─── PLASCON V (Semi-Finished - Rods & Tubes) ────────────────────────────────
 
 const PLASCON_V_RODS_PRODUCTS: Product[] = [
   {
@@ -1805,7 +1805,7 @@ const PLASCON_V_RODS_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── KBK A — ABS (Semi-Finished — Sheets & Blocks) ──────────────────────────
+// ─── KBK A - ABS (Semi-Finished - Sheets & Blocks) ──────────────────────────
 
 const KBK_A_PRODUCTS: Product[] = [
   {
@@ -1961,7 +1961,7 @@ const KBK_A_PRODUCTS: Product[] = [
   },
 ];
 
-// ─── KBK PS — HI-PS (Semi-Finished — Sheets & Blocks) ───────────────────────
+// ─── KBK PS - HI-PS (Semi-Finished - Sheets & Blocks) ───────────────────────
 
 const KBK_PS_PRODUCTS: Product[] = [
   {
@@ -2162,7 +2162,7 @@ export const ALL_BRANDS: Brand[] = [
     name: "POLYRIB V",
     tagline: "UHMW PE – Ultimate Abrasion & Impact Resistance",
     description:
-      "POLYRIB V is Polyrib's UHMW PE (Ultra-High Molecular Weight Polyethylene) family — the go-to choice for wear liners, conveyor systems, mining equipment, and food-contact applications. With 8 specialist grades including food grade, antistatic, flame retardant, and superslide variants.",
+      "POLYRIB V is Polyrib's UHMW PE (Ultra-High Molecular Weight Polyethylene) family - the go-to choice for wear liners, conveyor systems, mining equipment, and food-contact applications. With 8 specialist grades including food grade, antistatic, flame retardant, and superslide variants.",
     subcategorySlug: "sheets-blocks",
     categorySlug: "semi-finished",
     basePolymer: "UHMW PE",
@@ -2288,7 +2288,7 @@ export const ALL_BRANDS: Brand[] = [
     name: "PAKETAL",
     tagline: "Acetal / POM – Precision Machined Components",
     description:
-      "PAKETAL is Polyrib's acetal/POM homopolymer rod and sheet range. The benchmark material for precision machined components — gears, bearings, valve seats and cams — with natural and black grades in stock.",
+      "PAKETAL is Polyrib's acetal/POM homopolymer rod and sheet range. The benchmark material for precision machined components - gears, bearings, valve seats and cams - with natural and black grades in stock.",
     subcategorySlug: "rods-tubes",
     categorySlug: "semi-finished",
     basePolymer: "Acetal (POM Homopolymer)",
@@ -2309,7 +2309,7 @@ export const ALL_BRANDS: Brand[] = [
     name: "CUTRITE",
     tagline: "Hygienic Chopping Boards for Food Processing",
     description:
-      "CUTRITE is Polyrib's professional chopping board range — HACCP-compliant, colour-coded food processing boards in 6 variants from standard embossed to FDA-grade and heavy-duty industrial grades for abattoirs and large-scale food production.",
+      "CUTRITE is Polyrib's professional chopping board range - HACCP-compliant, colour-coded food processing boards in 6 variants from standard embossed to FDA-grade and heavy-duty industrial grades for abattoirs and large-scale food production.",
     subcategorySlug: "chopping-boards",
     categorySlug: "machine-components",
     basePolymer: "HDPE / LDPE",
@@ -2366,14 +2366,14 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: ARETE_PRODUCTS,
   },
-  // ── PLASCON V (Machine Components — Strips & Profiles)
+  // ── PLASCON V (Machine Components - Strips & Profiles)
   {
     id: "plascon-v-mc",
     slug: "plascon-v-mc",
     name: "PLASCON V",
     tagline: "UHMW PE Strips & Profiles for Machine Components",
     description:
-      "PLASCON V is the UHMW PE strip and profile range for machine components — stress-relieved grades with optional lubricant additives, MoS₂, ceramic and glass-bead fillers for conveyor, packaging and processing line applications.",
+      "PLASCON V is the UHMW PE strip and profile range for machine components - stress-relieved grades with optional lubricant additives, MoS₂, ceramic and glass-bead fillers for conveyor, packaging and processing line applications.",
     subcategorySlug: "strips-profiles",
     categorySlug: "machine-components",
     basePolymer: "UHMW PE",
@@ -2388,7 +2388,7 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: PLASCON_V_STRIPS_PRODUCTS,
   },
-  // ── PCCLEAR (Machine Components — Vacuum Formed)
+  // ── PCCLEAR (Machine Components - Vacuum Formed)
   {
     id: "pcclear-vacuum",
     slug: "pcclear-vacuum",
@@ -2410,7 +2410,7 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: PCCLEAR_VACUUM_PRODUCTS,
   },
-  // ── RIPLA (Machine Components — Cutting Boards)
+  // ── RIPLA (Machine Components - Cutting Boards)
   {
     id: "ripla",
     slug: "ripla",
@@ -2432,14 +2432,14 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: RIPLA_CUTTING_PRODUCTS,
   },
-  // ── PLASCON V (Semi-Finished — Rods & Tubes)
+  // ── PLASCON V (Semi-Finished - Rods & Tubes)
   {
     id: "plascon-v-sf",
     slug: "plascon-v-sf",
     name: "PLASCON V",
     tagline: "UHMW PE Rods for Precision Machine Components",
     description:
-      "PLASCON V rods and tubes in UHMW PE — stress-relieved grades for precision machine components, bearings, rollers and gears.",
+      "PLASCON V rods and tubes in UHMW PE - stress-relieved grades for precision machine components, bearings, rollers and gears.",
     subcategorySlug: "rods-tubes",
     categorySlug: "semi-finished",
     basePolymer: "UHMW PE",
@@ -2454,7 +2454,7 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: PLASCON_V_RODS_PRODUCTS,
   },
-  // ── KBK A — ABS (Semi-Finished — Sheets & Blocks)
+  // ── KBK A - ABS (Semi-Finished - Sheets & Blocks)
   {
     id: "kbk-a",
     slug: "kbk-a",
@@ -2476,7 +2476,7 @@ export const ALL_BRANDS: Brand[] = [
     ],
     products: KBK_A_PRODUCTS,
   },
-  // ── KBK PS — HI-PS (Semi-Finished — Sheets & Blocks)
+  // ── KBK PS - HI-PS (Semi-Finished - Sheets & Blocks)
   {
     id: "kbk-ps",
     slug: "kbk-ps",
@@ -2550,7 +2550,7 @@ export const SEMI_FINISHED_SUBCATEGORIES = [
     slug: "sheets-blocks",
     name: "Sheets & Blocks",
     description:
-      "The full Polyrib brand range for sheet and block thermoplastics — POLYRIB V, H, P, DIPRA, PCCLEAR and more.",
+      "The full Polyrib brand range for sheet and block thermoplastics - POLYRIB V, H, P, DIPRA, PCCLEAR and more.",
     href: "/products/semi-finished/sheets-blocks",
   },
   {

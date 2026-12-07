@@ -356,7 +356,7 @@ export default function HeroSection({
             }}
           >
             <div className="relative z-10 border border-primary/70 bg-white p-3 shadow-2xl rounded-xl">
-              {/* Main Image — same animation as ProductsPage.tsx */}
+              {/* Main Image - same animation as ProductsPage.tsx */}
               <div className="card-image product-gallery relative aspect-[4/3] overflow-hidden bg-[#F8FAFC] rounded-xl">
                 {materials.length > 0 && (
                   <div
@@ -386,7 +386,7 @@ export default function HeroSection({
                     <img
                       key={src}
                       src={src}
-                      alt={`${title ?? "Product"} — image ${index + 1}`}
+                      alt={`${title ?? "Product"} - image ${index + 1}`}
                       aria-hidden={!isActive}
                       className={`product-gallery-image absolute inset-0 h-full w-full object-contain ${
                         isActive ? "product-gallery-image-active" : ""

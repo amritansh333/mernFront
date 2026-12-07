@@ -150,7 +150,7 @@ function ProductImageCarousel({
         />
       ))}
 
-      {/* Progress line — matches the other product galleries */}
+      {/* Progress line - matches the other product galleries */}
       {galleryImages.length > 1 && (
         <div
           className="absolute bottom-0 left-0 right-0 z-10 flex h-1.5 gap-0.5"

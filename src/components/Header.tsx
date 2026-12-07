@@ -398,7 +398,10 @@ function getNavItems(
         { label: "Careers", href: "/careers" },
         { label: "Blogs", href: "/blog" },
         { label: "Events", href: "/events" },
-        { label: "Manufacturing Capabilities", href: "/manufacturing-capabilities" },
+        {
+          label: "Manufacturing Capabilities",
+          href: "/manufacturing-capabilities",
+        },
         { label: "Resources & Downloads", href: "/resources" },
       ],
     },
@@ -486,7 +489,7 @@ export function Header() {
     >
       <div className="container max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16 sm:h-19 lg:h-22">
-          {/* Logo — also acts as Home link */}
+          {/* Logo - also acts as Home link */}
           <Link to="/" className="flex items-center h-full shrink-0">
             <img
               src={logoImg}

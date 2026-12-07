@@ -16,7 +16,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 215 35% 13%;
 
-    /* Polyrib brand blue — matched from logo */
+    /* Polyrib brand blue - matched from logo */
     --primary: 197 68% 48%;
     --primary-foreground: 0 0% 100%;
     --primary-light: 197 68% 58%;
@@ -425,7 +425,7 @@
 }
 
 /* ==========================================
-   INDUSTRIES — SEQUENTIAL POP-IN ANIMATION
+   INDUSTRIES - SEQUENTIAL POP-IN ANIMATION
    Preserves the existing layout and dimensions
    ========================================== */
 
@@ -538,7 +538,7 @@
 }
 
 /* ==========================================
-   POLYRIB PROMISE — SEQUENTIAL BUBBLE POP
+   POLYRIB PROMISE - SEQUENTIAL BUBBLE POP
    ========================================== */
 
 /* Preserve the existing layout and dimensions. */
@@ -636,7 +636,7 @@
 }
 
 /* ==========================================
-   ISO CERTIFICATION — BUBBLE POP ANIMATION
+   ISO CERTIFICATION - BUBBLE POP ANIMATION
    ========================================== */
 
 /* Initial state */
@@ -685,7 +685,7 @@
 }
 
 /* =========================================
-   INFRASTRUCTURE — INDUSTRIAL REVEAL
+   INFRASTRUCTURE - INDUSTRIAL REVEAL
    ========================================= */
 
 .infrastructure-motion-section .infrastructure-motion-heading {
@@ -728,7 +728,7 @@
 }
 
 /* =========================================
-   MATERIALS — PRECISION REVEAL
+   MATERIALS - PRECISION REVEAL
 ========================================= */
 
 /* Intro entrance */
@@ -849,7 +849,7 @@
 }
 
 /* =========================================
-   POLYRIB CTA — TYPEWRITER ANIMATION
+   POLYRIB CTA - TYPEWRITER ANIMATION
    ========================================= */
 
 .polyrib-cta-heading,
@@ -921,7 +921,7 @@
 }
 
 /* ==========================================
-   KHANNA POLYRIB — INDUSTRIAL STATISTICS PANEL
+   KHANNA POLYRIB - INDUSTRIAL STATISTICS PANEL
    Dark-to-light blue gradient + subtle texture
    ========================================== */
 
@@ -1287,7 +1287,7 @@
 }
 
 /* ==========================================
-   STAT CARDS — SUBTLE TOP-TO-BOTTOM FADE
+   STAT CARDS - SUBTLE TOP-TO-BOTTOM FADE
    Darker top → blended middle → original bottom
    ========================================== */
 
@@ -1317,7 +1317,7 @@
 }
 
 /* ==========================================
-   POLYRIB — INDUSTRIAL MATERIAL TEXTURE
+   POLYRIB - INDUSTRIAL MATERIAL TEXTURE
 ========================================== */
 
 .polymer-lab-card {
@@ -1425,7 +1425,7 @@
 }
 
 /* ==========================================
-   POLYRIB — POLYMER LAB TYPEWRITER
+   POLYRIB - POLYMER LAB TYPEWRITER
    ========================================== */
 
 .lab-typewriter-cursor {
@@ -1449,7 +1449,7 @@
 }
 
 /* ==========================================
-   MATERIAL FAMILY CARDS — STAGGERED ENTRANCE
+   MATERIAL FAMILY CARDS - STAGGERED ENTRANCE
    ========================================== */
 
 /* Initial state before the section enters view. */
@@ -1506,7 +1506,7 @@
 }
 
 /* ==========================================
-   POLYRIB INFRASTRUCTURE — PREMIUM DARK THEME
+   POLYRIB INFRASTRUCTURE - PREMIUM DARK THEME
 ========================================== */
 
 .infrastructure-motion-section {
@@ -1582,7 +1582,7 @@
 }
 
 /* ==============================================
-   POLYRIB — INFINITE INFRASTRUCTURE MARQUEE
+   POLYRIB - INFINITE INFRASTRUCTURE MARQUEE
    Industrial Navy / Cyan / Blue
 ============================================== */
 
@@ -2055,7 +2055,7 @@
 }
 
 /* =========================================================
-   WHY POLYRIB — SKIPER16-INSPIRED SCROLL ANIMATION
+   WHY POLYRIB - SKIPER16-INSPIRED SCROLL ANIMATION
 
    DESKTOP:
    Sticky two-column layout: facility image + animated cards.
@@ -2403,37 +2403,37 @@
    WhyUsStackCard, keeping their individual colors.
    ========================================================= */
 
-/* Card 1 — Sky blue */
+/* Card 1 - Sky blue */
 .why-us-card:nth-of-type(1) {
   background-color: #279ece;
   border-color: #8bd5fa;
 }
 
-/* Card 2 — Mint green */
+/* Card 2 - Mint green */
 .why-us-card:nth-of-type(2) {
   background-color: #134f67;
   border-color: #8ce5ac;
 }
 
-/* Card 3 — Warm yellow */
+/* Card 3 - Warm yellow */
 .why-us-card:nth-of-type(3) {
   background-color: #279ece;
   border-color: #f5ce65;
 }
 
-/* Card 4 — Lavender */
+/* Card 4 - Lavender */
 .why-us-card:nth-of-type(4) {
   background-color: #134f67;
   border-color: #b9a6fa;
 }
 
-/* Card 5 — Coral pink */
+/* Card 5 - Coral pink */
 .why-us-card:nth-of-type(5) {
   background-color: #279ece;
   border-color: #f5a998;
 }
 
-/* Card 6 — Aqua */
+/* Card 6 - Aqua */
 .why-us-card:nth-of-type(6) {
   background-color: #134f67;
   border-color: #7adbd3;
@@ -2669,7 +2669,7 @@
 }
 
 /* =========================================================
-   WHY POLYRIB — SCROLL PERFORMANCE OPTIMIZATION
+   WHY POLYRIB - SCROLL PERFORMANCE OPTIMIZATION
    ========================================================= */
 
 /* Prevent unnecessary transitions during scroll animation */
@@ -3577,7 +3577,7 @@
 }
 
 /* =========================================
-   CATEGORY CARD — WAVY IMAGE BOUNDARY
+   CATEGORY CARD - WAVY IMAGE BOUNDARY
    Smooth curves between image and content
    ========================================= */
 
@@ -3620,7 +3620,7 @@
 }
 
 /* ==========================================
-   PRODUCT CATEGORY CARD — DOUBLE BLUE WAVE
+   PRODUCT CATEGORY CARD - DOUBLE BLUE WAVE
    Both strokes follow the same image boundary.
    ========================================== */
 
@@ -3724,7 +3724,7 @@
 }
 
 /* ==========================================
-   POLYRIB HERO — CYAN HIGHLIGHT SWEEP
+   POLYRIB HERO - CYAN HIGHLIGHT SWEEP
    ========================================== */
 
 .hero-cyan-heading {
@@ -3784,7 +3784,7 @@
 }
 
 /* =========================================================
-   HOMEPAGE — CONSISTENT SOFT BLUE CARD GLOW
+   HOMEPAGE - CONSISTENT SOFT BLUE CARD GLOW
    Matches the Our Brands card treatment.
    Keeps existing layouts, colors and animations unchanged.
    ========================================================= */
@@ -3925,7 +3925,7 @@
 }
 
 /* ==========================================
-   MATERIAL CARDS — PERMANENT MULTI-COLOUR GLOW
+   MATERIAL CARDS - PERMANENT MULTI-COLOUR GLOW
    Subtle glow normally, stronger on hover
 ========================================== */
 
@@ -5425,7 +5425,7 @@
 }
 
 /* =========================================================
-   CONTACT FOLDER PANEL — RESPONSIVE GRID PLACEMENT
+   CONTACT FOLDER PANEL - RESPONSIVE GRID PLACEMENT
    The panel is a direct grid item inserted immediately after
    the selected folder. Desktop keeps all four folders first.
 ========================================================= */
@@ -6256,7 +6256,7 @@
 }
 
 /* =========================================================
-   CONTACT PAGE — WHITE TO SKY-BLUE INDUSTRIAL BACKGROUND
+   CONTACT PAGE - WHITE TO SKY-BLUE INDUSTRIAL BACKGROUND
    Full-bleed backdrop behind the existing contact content.
    Uses a quiet technical dot/grid texture, not a busy motif.
 ========================================================= */
@@ -6530,7 +6530,7 @@
   padding-right: 12px;
 }
 
-/* Industry cards — sized similarly to Typical Applications */
+/* Industry cards - sized similarly to Typical Applications */
 .product-industry-card {
   position: relative;
   display: inline-flex;
@@ -7077,7 +7077,6 @@
   }
 }
 
-
 .viewer-icon {
   display: inline-flex;
   height: 36px;
@@ -7257,7 +7256,6 @@
     display: none;
   }
 }
-
 
 /* Brochure PDF loading animation */
 .brochure-loader {

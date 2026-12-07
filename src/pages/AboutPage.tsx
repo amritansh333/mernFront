@@ -13,17 +13,17 @@ const milestones = [
   {
     year: "1985",
     event:
-      "Khanna Polyrib Pvt. Ltd. founded — began manufacturing PP and HDPE sheets in Kanpur, Uttar Pradesh",
+      "Khanna Polyrib Pvt. Ltd. founded - began manufacturing PP and HDPE sheets in Kanpur, Uttar Pradesh",
   },
   {
     year: "1992",
     event:
-      "Launch of POLYRIB V (UHMW PE) product family — extreme wear resistance polymer range",
+      "Launch of POLYRIB V (UHMW PE) product family - extreme wear resistance polymer range",
   },
   {
     year: "1998",
     event:
-      "ISO 9001 Quality Management Certification achieved — first certification cycle",
+      "ISO 9001 Quality Management Certification achieved - first certification cycle",
   },
   {
     year: "2003",
@@ -43,7 +43,7 @@ const milestones = [
   {
     year: "2015",
     event:
-      "New manufacturing plant commissioned — production capacity doubled; CNC machining division launched",
+      "New manufacturing plant commissioned - production capacity doubled; CNC machining division launched",
   },
   {
     year: "2020",
@@ -98,7 +98,7 @@ const locations = [
     city: "Kanpur, Uttar Pradesh",
     type: "Manufacturing HQ",
     detail:
-      "Industrial Area, Kanpur — primary production facility with 11 RAM extrusion lines, compression moulding, and CNC workshop.",
+      "Industrial Area, Kanpur - primary production facility with 11 RAM extrusion lines, compression moulding, and CNC workshop.",
   },
   {
     city: "Delhi (NCR)",
@@ -110,13 +110,13 @@ const locations = [
     city: "Bhiwandi, Maharashtra",
     type: "Distribution Centre",
     detail:
-      "West India hub near Mumbai — serving Maharashtra, Gujarat, Goa, and export container consolidation.",
+      "West India hub near Mumbai - serving Maharashtra, Gujarat, Goa, and export container consolidation.",
   },
   {
     city: "Ahmedabad, Gujarat",
     type: "Distribution Centre",
     detail:
-      "Gujarat operations hub — serving chemical, pharmaceutical, and packaging industries across western India.",
+      "Gujarat operations hub - serving chemical, pharmaceutical, and packaging industries across western India.",
   },
 ];
 
@@ -265,7 +265,7 @@ export default function AboutPage() {
                 number: "01",
                 title: "Our Mission",
                 sub: "Material Expertise",
-                desc: "To deliver innovative, high-quality polymer solutions that empower modern infrastructure, driven by integrity, customer focus, sustainability, and continuous innovation—building lasting partnerships through reliability, performance, and responsible growth.",
+                desc: "To deliver innovative, high-quality polymer solutions that empower modern infrastructure, driven by integrity, customer focus, sustainability, and continuous innovation-building lasting partnerships through reliability, performance, and responsible growth.",
                 label: "TECHNICAL KNOW-HOW",
               },
               {

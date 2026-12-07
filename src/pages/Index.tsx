@@ -324,7 +324,7 @@ const whyPoints = [
   {
     icon: Globe,
     title: "Multi-Industry Expertise",
-    desc: "Over 20 industries served — from food processing to aerospace and oil & gas.",
+    desc: "Over 20 industries served - from food processing to aerospace and oil & gas.",
   },
   {
     icon: HeadphonesIcon,
@@ -372,7 +372,7 @@ const promise = [
   {
     icon: PackageCheck,
     title: "Build for the World",
-    desc: "Build products in India for the world — reliable, precise, globally competitive.",
+    desc: "Build products in India for the world - reliable, precise, globally competitive.",
   },
 ];
 
@@ -531,7 +531,7 @@ function StatSection() {
 }
 
 /* =========================================================
-   WHY POLYRIB — OPTIMIZED CARD STACK
+   WHY POLYRIB - OPTIMIZED CARD STACK
 
    Performance improvements:
    - GPU-friendly transforms
@@ -665,7 +665,7 @@ function WhyUsFacility() {
 
       {/* Facility details */}
       <div className="why-us-facility-content absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-black/10">
-        {/* Established year — first */}
+        {/* Established year - first */}
         <p
           className="why-us-typewriter why-us-established"
           style={{ animationDelay: "0s" }}
@@ -673,7 +673,7 @@ function WhyUsFacility() {
           Established 1985
         </p>
 
-        {/* Checklist — sequential typing */}
+        {/* Checklist - sequential typing */}
         <div className="space-y-2">
           {whyChecks.map((check, index) => (
             <div key={index} className="flex items-start gap-2">
@@ -1561,7 +1561,7 @@ function InfrastructureSection() {
           </h2>
 
           <p className="text-muted-foreground text-sm mt-3 max-w-xl mx-auto">
-            From extrusion to precision CNC machining —{" "}
+            From extrusion to precision CNC machining -{" "}
             <span className="font-semibold text-base text-primary">
               fully equipped to deliver any polymer component at any volume.
             </span>
@@ -1749,7 +1749,7 @@ function CertificationSection() {
                 {" "}
                 ISO 9001:2015 Certification
               </span>{" "}
-              — demonstrating commitment to consistent quality management,
+              - demonstrating commitment to consistent quality management,
               process control, and customer satisfaction across all product
               lines.
             </p>
@@ -1987,13 +1987,13 @@ const Index = () => {
             className="w-full h-full object-cover"
           />
 
-          {/* Overlay gradients — unchanged effect */}
+          {/* Overlay gradients - unchanged effect */}
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/30 to-transparent" />
         </div>
         <div className="relative container max-w-7xl mx-auto px-6 pb-20 pt-32">
           <div className="max-w-2xl">
-            {/* Hero Heading — Mask Reveal + Cyan Highlight Sweep */}
+            {/* Hero Heading - Mask Reveal + Cyan Highlight Sweep */}
             <h1 className="hero-cyan-heading font-heading text-[32px] sm:text-[42px] lg:text-[48px] leading-tight mb-6">
               <span className="block pt-12 sm:pt-8">Engineering</span>
               <span className="block">Thermoplastic Solutions</span>
@@ -2068,7 +2068,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ProductCategoryCard
               title="Thermoplastic Semi-Finished Products"
-              description="Extruded and Compression-moulded Sheets, Blocks, Rods, Tubes, Welding Rods and Rolls across our full brand portfolio — POLYRIB V, H, P; DIPRA, PCCLEAR, KAYLON, PAKETAL, HITECH, ARETE, POLYLIMB and more. Available ex-stock in standard dimensions — Custom Sizes on request."
+              description="Extruded and Compression-moulded Sheets, Blocks, Rods, Tubes, Welding Rods and Rolls across our full brand portfolio - POLYRIB V, H, P; DIPRA, PCCLEAR, KAYLON, PAKETAL, HITECH, ARETE, POLYLIMB and more. Available ex-stock in standard dimensions - Custom Sizes on request."
               href="/products/thermoplastics-semi-finished-products"
               images={[
                 semiFinishedImage1,
@@ -2082,7 +2082,7 @@ const Index = () => {
 
             <ProductCategoryCard
               title="Thermoplastic Engineered Products"
-              description="RIPLA cutting boards, CUTRITE chopping boards, ARETE composite liners, POLYLIMB Orthopaedic Sheets, Strips, Profiles, Vacuum Formed Parts and Precision Machined Plastic Components — all manufactured in Polyrib's proprietary grades."
+              description="RIPLA cutting boards, CUTRITE chopping boards, ARETE composite liners, POLYLIMB Orthopaedic Sheets, Strips, Profiles, Vacuum Formed Parts and Precision Machined Plastic Components - all manufactured in Polyrib's proprietary grades."
               href={machineComponents.rootPath}
               images={[
                 machineComponentsImage1,

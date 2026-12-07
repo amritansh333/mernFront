@@ -31,7 +31,10 @@ import {
   type ManufacturingMedia,
 } from "@/lib/manufacturingCapabilitiesApi";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(
+  /\/+$/,
+  "",
+);
 
 function getAssetUrl(url?: string) {
   if (!url) return "";
@@ -197,9 +200,7 @@ function MediaCard({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white">
-                {media.title ||
-                  media.associatedName ||
-                  capabilityTitle}
+                {media.title || media.associatedName || capabilityTitle}
               </p>
 
               {media.caption && (
@@ -243,11 +244,14 @@ function MediaCard({
             </div>
           )}
 
-          {(media.width || media.height || media.duration || media.fileSize) && (
+          {(media.width ||
+            media.height ||
+            media.duration ||
+            media.fileSize) && (
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-3 text-[10px] text-slate-500">
               {(media.width || media.height) && (
                 <span>
-                  {media.width || "—"} × {media.height || "—"}
+                  {media.width || "-"} × {media.height || "-"}
                 </span>
               )}
 
@@ -255,9 +259,7 @@ function MediaCard({
                 <span>{formatDuration(media.duration)}</span>
               )}
 
-              {media.fileSize && (
-                <span>{formatFileSize(media.fileSize)}</span>
-              )}
+              {media.fileSize && <span>{formatFileSize(media.fileSize)}</span>}
             </div>
           )}
         </div>
@@ -266,13 +268,7 @@ function MediaCard({
   );
 }
 
-function FAQItem({
-  question,
-  answer,
-}: {
-  question: string;
-  answer: string;
-}) {
+function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -310,8 +306,9 @@ export default function ManufacturingCapabilitiesPage() {
   const [items, setItems] = useState<ManufacturingCapability[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [activeMedia, setActiveMedia] =
-    useState<ManufacturingMedia | null>(null);
+  const [activeMedia, setActiveMedia] = useState<ManufacturingMedia | null>(
+    null,
+  );
 
   useEffect(() => {
     let active = true;
@@ -324,9 +321,7 @@ export default function ManufacturingCapabilitiesPage() {
       })
       .catch(() => {
         if (active) {
-          setError(
-            "Manufacturing capability content could not be loaded.",
-          );
+          setError("Manufacturing capability content could not be loaded.");
         }
       })
       .finally(() => {
@@ -353,10 +348,7 @@ export default function ManufacturingCapabilitiesPage() {
 
   const sortedItems = useMemo(
     () =>
-      [...items].sort(
-        (a, b) =>
-          (a.displayOrder ?? 0) - (b.displayOrder ?? 0),
-      ),
+      [...items].sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)),
     [items],
   );
 
@@ -364,40 +356,32 @@ export default function ManufacturingCapabilitiesPage() {
     () =>
       gallery
         .filter((media) => media.featured)
-        .sort(
-          (a, b) =>
-            (a.displayOrder ?? 0) - (b.displayOrder ?? 0),
-        ),
+        .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)),
     [gallery],
   );
 
   useEffect(() => {
     const previousTitle = document.title;
 
-    const previousDescription =
-      document.querySelector<HTMLMetaElement>(
-        'meta[name="description"]',
-      )?.content;
+    const previousDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    )?.content;
 
-    const previousOgTitle =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:title"]',
-      )?.content;
+    const previousOgTitle = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:title"]',
+    )?.content;
 
-    const previousOgDescription =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:description"]',
-      )?.content;
+    const previousOgDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    )?.content;
 
-    const previousOgImage =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:image"]',
-      )?.content;
+    const previousOgImage = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:image"]',
+    )?.content;
 
-    let metaDescription =
-      document.querySelector<HTMLMetaElement>(
-        'meta[name="description"]',
-      );
+    let metaDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
 
     if (!metaDescription) {
       metaDescription = document.createElement("meta");
@@ -405,10 +389,9 @@ export default function ManufacturingCapabilitiesPage() {
       document.head.appendChild(metaDescription);
     }
 
-    let canonical =
-      document.querySelector<HTMLLinkElement>(
-        'link[rel="canonical"]',
-      );
+    let canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
 
     const previousCanonical = canonical?.href;
 
@@ -418,10 +401,9 @@ export default function ManufacturingCapabilitiesPage() {
       document.head.appendChild(canonical);
     }
 
-    let ogTitle =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:title"]',
-      );
+    let ogTitle = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:title"]',
+    );
 
     if (!ogTitle) {
       ogTitle = document.createElement("meta");
@@ -429,24 +411,19 @@ export default function ManufacturingCapabilitiesPage() {
       document.head.appendChild(ogTitle);
     }
 
-    let ogDescription =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:description"]',
-      );
+    let ogDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    );
 
     if (!ogDescription) {
       ogDescription = document.createElement("meta");
-      ogDescription.setAttribute(
-        "property",
-        "og:description",
-      );
+      ogDescription.setAttribute("property", "og:description");
       document.head.appendChild(ogDescription);
     }
 
-    let ogImage =
-      document.querySelector<HTMLMetaElement>(
-        'meta[property="og:image"]',
-      );
+    let ogImage = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:image"]',
+    );
 
     if (!ogImage) {
       ogImage = document.createElement("meta");
@@ -457,8 +434,7 @@ export default function ManufacturingCapabilitiesPage() {
     const seo = items.find((item) => item.featured)?.seo;
 
     document.title =
-      seo?.title ||
-      "Manufacturing Capabilities | Khanna Polyrib";
+      seo?.title || "Manufacturing Capabilities | Khanna Polyrib";
 
     metaDescription.content =
       seo?.description ||
@@ -468,13 +444,10 @@ export default function ManufacturingCapabilitiesPage() {
       seo?.canonicalUrl ||
       "https://khanna-polyrib-v2.vercel.app/manufacturing-capabilities";
 
-    ogTitle.content =
-      seo?.ogTitle || seo?.title || document.title;
+    ogTitle.content = seo?.ogTitle || seo?.title || document.title;
 
     ogDescription.content =
-      seo?.ogDescription ||
-      seo?.description ||
-      metaDescription.content;
+      seo?.ogDescription || seo?.description || metaDescription.content;
 
     ogImage.content = getAssetUrl(seo?.ogImage);
 
@@ -518,10 +491,7 @@ export default function ManufacturingCapabilitiesPage() {
   };
 
   return (
-    <main
-      className="min-h-screen bg-white pt-16"
-      style={pageTexture}
-    >
+    <main className="min-h-screen bg-white pt-16" style={pageTexture}>
       {/* HERO */}
       <PageHeroBanner
         eyebrow="Infrastructure"
@@ -550,10 +520,9 @@ export default function ManufacturingCapabilitiesPage() {
             </div>
 
             <p className="max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
-              Explore the infrastructure and manufacturing areas
-              that support Polyrib's work. This overview is
-              maintained through the website administration
-              system and presents verified facility information
+              Explore the infrastructure and manufacturing areas that support
+              Polyrib's work. This overview is maintained through the website
+              administration system and presents verified facility information
               as it becomes available.
             </p>
           </div>
@@ -606,9 +575,7 @@ export default function ManufacturingCapabilitiesPage() {
               {sortedItems.map((item, index) => {
                 const info = item.additionalInfo;
                 const media = [...(item.media || [])].sort(
-                  (a, b) =>
-                    (a.displayOrder ?? 0) -
-                    (b.displayOrder ?? 0),
+                  (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0),
                 );
 
                 const images = media.filter(
@@ -628,9 +595,7 @@ export default function ManufacturingCapabilitiesPage() {
                     <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
                       <div className="p-6 md:p-8 lg:p-10">
                         <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                          <span>
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
+                          <span>{String(index + 1).padStart(2, "0")}</span>
 
                           {item.category && (
                             <>
@@ -659,8 +624,7 @@ export default function ManufacturingCapabilitiesPage() {
                         )}
 
                         {/* BASIC DETAILS */}
-                        {(info?.machineName ||
-                          info?.facilityName) && (
+                        {(info?.machineName || info?.facilityName) && (
                           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                             {info.machineName && (
                               <div className="rounded-lg border border-white/10 bg-white/[0.025] p-4">
@@ -703,9 +667,7 @@ export default function ManufacturingCapabilitiesPage() {
                                 }
                                 media={mediaItem}
                                 capabilityTitle={item.title}
-                                onClick={() =>
-                                  setActiveMedia(mediaItem)
-                                }
+                                onClick={() => setActiveMedia(mediaItem)}
                               />
                             ))}
                           </div>
@@ -714,9 +676,7 @@ export default function ManufacturingCapabilitiesPage() {
                             <div className="text-center">
                               <ImageIcon className="mx-auto h-8 w-8 opacity-40" />
 
-                              <p className="mt-3">
-                                No media published
-                              </p>
+                              <p className="mt-3">No media published</p>
                             </div>
                           </div>
                         )}
@@ -766,13 +726,8 @@ export default function ManufacturingCapabilitiesPage() {
 
                           {/* APPLICATIONS */}
                           {info.applications?.length > 0 && (
-                            <InfoSection
-                              icon={Package}
-                              title="Applications"
-                            >
-                              <TagList
-                                items={info.applications}
-                              />
+                            <InfoSection icon={Package} title="Applications">
+                              <TagList items={info.applications} />
                             </InfoSection>
                           )}
 
@@ -782,21 +737,14 @@ export default function ManufacturingCapabilitiesPage() {
                               icon={Settings}
                               title="Technical Details"
                             >
-                              <ContentText
-                                content={info.technicalDetails}
-                              />
+                              <ContentText content={info.technicalDetails} />
                             </InfoSection>
                           )}
 
                           {/* SPECIFICATIONS */}
                           {info.specifications && (
-                            <InfoSection
-                              icon={FileText}
-                              title="Specifications"
-                            >
-                              <ContentText
-                                content={info.specifications}
-                              />
+                            <InfoSection icon={FileText} title="Specifications">
+                              <ContentText content={info.specifications} />
                             </InfoSection>
                           )}
                         </div>
@@ -818,10 +766,7 @@ export default function ManufacturingCapabilitiesPage() {
                               {info.relatedCapabilities.map(
                                 (related, relatedIndex) => (
                                   <div
-                                    key={
-                                      related._id ||
-                                      relatedIndex
-                                    }
+                                    key={related._id || relatedIndex}
                                     className="rounded-lg border border-white/10 bg-[#101824] p-4"
                                   >
                                     <p className="font-medium text-white">
@@ -860,15 +805,13 @@ export default function ManufacturingCapabilitiesPage() {
                             </div>
 
                             <div>
-                              {info.faqs.map(
-                                (faq, faqIndex) => (
-                                  <FAQItem
-                                    key={faqIndex}
-                                    question={faq.question}
-                                    answer={faq.answer}
-                                  />
-                                ),
-                              )}
+                              {info.faqs.map((faq, faqIndex) => (
+                                <FAQItem
+                                  key={faqIndex}
+                                  question={faq.question}
+                                  answer={faq.answer}
+                                />
+                              ))}
                             </div>
                           </div>
                         )}
@@ -905,18 +848,15 @@ export default function ManufacturingCapabilitiesPage() {
                 </h2>
 
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-                  Explore selected highlights from our manufacturing
-                  facilities, processes and infrastructure.
+                  Explore selected highlights from our manufacturing facilities,
+                  processes and infrastructure.
                 </p>
               </div>
 
               <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
                 {featuredMedia.map((media) => (
                   <MediaCard
-                    key={
-                      media._id ||
-                      `${media.url}-${media.displayOrder}`
-                    }
+                    key={media._id || `${media.url}-${media.displayOrder}`}
                     media={media}
                     capabilityTitle={media._capabilityTitle}
                     onClick={() => setActiveMedia(media)}
@@ -939,26 +879,19 @@ export default function ManufacturingCapabilitiesPage() {
                 </h2>
 
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-                  A collection of photographs and videos showcasing
-                  our manufacturing infrastructure, production
-                  environment, machinery and capabilities.
+                  A collection of photographs and videos showcasing our
+                  manufacturing infrastructure, production environment,
+                  machinery and capabilities.
                 </p>
               </div>
 
               <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
                 {gallery
                   .filter((media) => !media.featured)
-                  .sort(
-                    (a, b) =>
-                      (a.displayOrder ?? 0) -
-                      (b.displayOrder ?? 0),
-                  )
+                  .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
                   .map((media) => (
                     <MediaCard
-                      key={
-                        media._id ||
-                        `${media.url}-${media.displayOrder}`
-                      }
+                      key={media._id || `${media.url}-${media.displayOrder}`}
                       media={media}
                       capabilityTitle={media._capabilityTitle}
                       onClick={() => setActiveMedia(media)}

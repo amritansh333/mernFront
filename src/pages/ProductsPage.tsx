@@ -30,7 +30,7 @@ const categories = [
     tag: "Semi-Finished Products",
     title: "Thermoplastic Semi-Finished Products",
     description:
-      "Extruded and compression-moulded sheets, blocks, rods, tubes, welding rods and rolls across our full brand portfolio — POLYRIB V, H, P, DIPRA, PCCLEAR, KAYLON, PAKETAL and more. Available ex-stock in standard dimensions — custom sizes on request.",
+      "Extruded and compression-moulded sheets, blocks, rods, tubes, welding rods and rolls across our full brand portfolio - POLYRIB V, H, P, DIPRA, PCCLEAR, KAYLON, PAKETAL and more. Available ex-stock in standard dimensions - custom sizes on request.",
     href: "/products/semi-finished",
     image: semiFinishedImage,
     brands: ["POLYRIB V", "POLYRIB H", "POLYRIB P", "PCCLEAR", "KAYLON", "PAKETAL", "DIPRA"],
@@ -39,7 +39,7 @@ const categories = [
     tag: "Machine Components",
     title: "Thermoplastic Machine Components",
     description:
-      "RIPLA cutting boards, CUTRITE chopping boards, ARETE composite liners, POLYLIMB orthopaedic sheets, strips & profiles, vacuum formed parts and precision machined plastic components — all manufactured in Polyrib's proprietary grades.",
+      "RIPLA cutting boards, CUTRITE chopping boards, ARETE composite liners, POLYLIMB orthopaedic sheets, strips & profiles, vacuum formed parts and precision machined plastic components - all manufactured in Polyrib's proprietary grades.",
     href: "",
     image: machineComponentsImage,
     brands: ["RIPLA", "CUTRITE", "ARETE", "POLYLIMB", "Strips & Profiles", "Machined Parts"],
@@ -149,7 +149,7 @@ function ProductImageCarousel({
           <img
             key={image}
             src={image}
-            alt={`${alt} — image ${index + 1}`}
+            alt={`${alt} - image ${index + 1}`}
             aria-hidden={!isActive}
             className={`product-gallery-image absolute inset-0 w-full h-full object-cover ${
               isActive ? "product-gallery-image-active" : ""

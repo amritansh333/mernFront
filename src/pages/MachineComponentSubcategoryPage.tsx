@@ -91,7 +91,7 @@ const materialUsesTable = [
   {
     material: "Ripla Cutrite",
     uses: "Cutting board for manual cuts, e.g. in Pattern Departments.",
-    cuttingMaterial: "—",
+    cuttingMaterial: "-",
   },
   {
     material: "Ripla HIH",
@@ -174,7 +174,7 @@ const technicalSpecificationsTable = {
       testMethod: "",
       unit: "",
       values: [
-        "—",
+        "-",
         "Leather",
         "Leather",
         "Leather, Cardboard, Paper, Textile",
@@ -713,7 +713,7 @@ function PCClearTechnicalDataSheet() {
                         </td>
 
                         <td className="border-r border-t border-white/40 px-5 py-2 text-sm text-white">
-                          {row.unit || "—"}
+                          {row.unit || "-"}
                         </td>
 
                         <td className="border-t border-white/40 px-5 py-2 text-sm font-medium text-white">
@@ -800,11 +800,11 @@ function TechnicalSpecificationsTable() {
                     </td>
 
                     <td className="min-w-[120px] border-r border-t border-[#D9E4EA] px-4 py-4 align-top text-sm text-[#425466]">
-                      {row.testMethod || "—"}
+                      {row.testMethod || "-"}
                     </td>
 
                     <td className="min-w-[100px] border-r border-t border-[#D9E4EA] px-4 py-4 align-top text-sm text-[#425466]">
-                      {row.unit || "—"}
+                      {row.unit || "-"}
                     </td>
 
                     {row.values.map((value, valueIndex) => (

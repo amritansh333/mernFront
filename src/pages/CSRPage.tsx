@@ -226,7 +226,7 @@ export default function CSRPage() {
                   As a manufacturer of polymer materials, we recognise our
                   responsibility to manage our{" "}
                   <strong className="text-primary">environmental impact</strong>{" "}
-                  thoughtfully — from responsible raw material sourcing to
+                  thoughtfully - from responsible raw material sourcing to
                   energy-efficient processing and end-of-life material recovery.
                 </p>
 

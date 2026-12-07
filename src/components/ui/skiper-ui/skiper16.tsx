@@ -106,7 +106,7 @@ const Skiper16 = () => {
 export { Skiper16, StickyCard_001 };
 
 /**
- * Skiper 16 StickyCard_001 — React + Framer Motion
+ * Skiper 16 StickyCard_001 - React + Framer Motion
  * We respect the original creators. This is an inspired rebuild with our own taste and does not claim any ownership.
  *
  * License & Usage:

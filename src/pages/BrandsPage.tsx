@@ -118,7 +118,7 @@ function BrandImageCarousel({
           <img
             key={src}
             src={`${API_BASE_URL}${src}`}
-            alt={`${name} — image ${index + 1}`}
+            alt={`${name} - image ${index + 1}`}
             aria-hidden={!isActive}
             className={`product-gallery-image absolute inset-0 h-full w-full object-cover ${
               isActive ? "product-gallery-image-active" : ""
@@ -134,7 +134,7 @@ function BrandImageCarousel({
         );
       })}
 
-      {/* Image Progress Line — matches SubcategoriesPage.tsx */}
+      {/* Image Progress Line - matches SubcategoriesPage.tsx */}
       {galleryImages.length > 1 && (
         <div
           className="absolute bottom-0 left-0 right-0 z-10 flex h-1.5 gap-0.5"

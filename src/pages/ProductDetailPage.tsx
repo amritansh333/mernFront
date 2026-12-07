@@ -57,7 +57,7 @@ const applicationIcons = [
   ShieldCheck,
   FlaskConical,
   Plane,
-  Sprout
+  Sprout,
 ];
 
 const propertyIcons = [ShieldCheck, Layers, Zap, Settings, CheckCircle];
@@ -279,7 +279,7 @@ export default function ProductDetailPage() {
     return () => window.clearInterval(interval);
   }, [images.length, reduceMotion]);
 
-  // Shared loading state — keep this after all Hooks.
+  // Shared loading state - keep this after all Hooks.
   if (loading) {
     return <LoadingState />;
   }
@@ -365,7 +365,7 @@ export default function ProductDetailPage() {
               </>
             ) : (
               <div>
-                {/* PRODUCT OVERVIEW — UNBOXED */}
+                {/* PRODUCT OVERVIEW - UNBOXED */}
 
                 <div className="mb-7">
                   <div className="mb-4 flex items-center gap-2">
@@ -390,7 +390,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                {/* ORIGINAL INLINE ACTION BUTTONS — KEEP IN CONTENT FLOW */}
+                {/* ORIGINAL INLINE ACTION BUTTONS - KEEP IN CONTENT FLOW */}
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     to="/contact"
@@ -459,7 +459,7 @@ export default function ProductDetailPage() {
                         <img
                           key={src}
                           src={imageUrl}
-                          alt={`${product?.name ?? "Product"} — image ${index + 1}`}
+                          alt={`${product?.name ?? "Product"} - image ${index + 1}`}
                           aria-hidden={!isActive}
                           className={`product-gallery-image absolute inset-0 h-full w-full object-contain ${
                             isActive ? "product-gallery-image-active" : ""

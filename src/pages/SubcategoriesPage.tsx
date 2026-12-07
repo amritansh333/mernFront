@@ -126,7 +126,7 @@ function SubcategoryImageCarousel({
           <img
             key={src}
             src={`${API_BASE_URL}${src}`}
-            alt={`${name} — image ${index + 1}`}
+            alt={`${name} - image ${index + 1}`}
             aria-hidden={!isActive}
             className={`product-gallery-image absolute inset-0 h-full w-full object-cover ${
               isActive ? "product-gallery-image-active" : ""
