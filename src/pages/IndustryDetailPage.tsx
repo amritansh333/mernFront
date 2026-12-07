@@ -368,40 +368,40 @@ export default function IndustryDetailPage() {
                   const productUse = getProductUse(product.use);
 
                   const productContent = (
-  <>
-    <div className="flex items-center gap-2 min-w-0 flex-1">
-      {/* Product Icon - Vertically Centered in All Responsiveness */}
-      <Package className="w-4 h-4 text-primary shrink-0" />
+                    <>
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        {/* Product Icon - Vertically Centered in All Responsiveness */}
+                        <Package className="w-4 h-4 text-primary shrink-0" />
 
-      <div className="min-w-0">
-        <div className="font-heading font-semibold text-charcoal text-sm group-hover:text-primary transition-colors duration-200">
-          {productName}
-        </div>
+                        <div className="min-w-0">
+                          <div className="font-heading font-semibold text-charcoal text-sm group-hover:text-primary transition-colors duration-200">
+                            {productName}
+                          </div>
 
-        {productUse.length > 0 && (
-          <div className="text-xs text-muted-foreground mt-0.5">
-            <div className="flex flex-wrap items-center gap-x-1">
-              {productUse.map((use, useIndex) => (
-                <React.Fragment key={`${use}-${useIndex}`}>
-                  {useIndex > 0 && (
-                    <span
-                      className="inline-block w-1 h-1 bg-primary shrink-0"
-                      aria-hidden="true"
-                    />
-                  )}
+                          {productUse.length > 0 && (
+                            <div className="text-xs text-muted-foreground mt-0.5">
+                              <div className="flex flex-wrap items-center gap-x-1">
+                                {productUse.map((use, useIndex) => (
+                                  <React.Fragment key={`${use}-${useIndex}`}>
+                                    {useIndex > 0 && (
+                                      <span
+                                        className="inline-block w-1 h-1 bg-primary shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                    )}
 
-                  <span>{use}</span>
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+                                    <span>{use}</span>
+                                  </React.Fragment>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
 
-    <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
-  </>
-);
+                      <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
+                    </>
+                  );
 
                   return product.path ? (
                     <Link

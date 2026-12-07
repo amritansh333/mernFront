@@ -103,7 +103,10 @@ function AppContent() {
         {!isBrochureViewer && <Header />}
 
         <Routes>
-          <Route path="/brochure/view/:productSlug" element={<BrochureViewerPage />} />
+          <Route
+            path="/brochure/view/:productSlug"
+            element={<BrochureViewerPage />}
+          />
           {/* Static pages */}
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<AboutPage />} />
@@ -124,7 +127,10 @@ function AppContent() {
           />
 
           <Route path="/resources" element={<ResourcesPage />} />
-          <Route path="/manufacturing-capabilities" element={<ManufacturingCapabilitiesPage />} />
+          <Route
+            path="/manufacturing-capabilities"
+            element={<ManufacturingCapabilitiesPage />}
+          />
 
           {/* PRODUCT FLOW */}
           <Route path="/products/*" element={<ProductExperienceRouter />} />

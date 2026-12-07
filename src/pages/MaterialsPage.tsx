@@ -240,24 +240,28 @@ export default function MaterialsPage() {
                             </p>
 
                             <div className="space-y-1.5">
-  {m.grades.map((grade) => (
-    <Link
-      key={grade.path || grade.name}
-      to={grade.path || "#"}
-      className={`flex items-center gap-2 text-xs text-charcoal-light transition-colors duration-200 ${
-        grade.path
-          ? "hover:text-primary group/grade"
-          : "cursor-default"
-      }`}
-    >
-      <div className="w-1.5 h-1.5 bg-primary shrink-0" />
+                              {m.grades.map((grade) => (
+                                <Link
+                                  key={grade.path || grade.name}
+                                  to={grade.path || "#"}
+                                  className={`flex items-center gap-2 text-xs text-charcoal-light transition-colors duration-200 ${
+                                    grade.path
+                                      ? "hover:text-primary group/grade"
+                                      : "cursor-default"
+                                  }`}
+                                >
+                                  <div className="w-1.5 h-1.5 bg-primary shrink-0" />
 
-      <span className={grade.path ? "hover:underline" : ""}>
-        {grade.name}
-      </span>
-    </Link>
-  ))}
-</div>
+                                  <span
+                                    className={
+                                      grade.path ? "hover:underline" : ""
+                                    }
+                                  >
+                                    {grade.name}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
                           </div>
 
                           <div>

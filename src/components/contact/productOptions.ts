@@ -1,4 +1,5 @@
-﻿export type ProductOptionType = "category" | "subcategory" | "brand" | "product";
+﻿export type ProductOptionType =
+  "category" | "subcategory" | "brand" | "product";
 
 export interface ProductOption {
   name: string;
@@ -687,5 +688,3 @@ const flattenProductOptions = (
     ];
   });
 };
-
-

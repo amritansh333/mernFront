@@ -126,9 +126,7 @@ function PdfCanvas({
         canvasContext: context,
         viewport,
         transform:
-          pixelRatio === 1
-            ? undefined
-            : [pixelRatio, 0, 0, pixelRatio, 0, 0],
+          pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0],
       });
 
       renderTaskRef.current = task;
@@ -166,9 +164,7 @@ function PdfCanvas({
       <canvas
         ref={canvasRef}
         className={`mx-auto block max-w-full ${
-          active
-            ? "ring-2 ring-[#279ECE]"
-            : "ring-1 ring-[#D6E2EA]"
+          active ? "ring-2 ring-[#279ECE]" : "ring-1 ring-[#D6E2EA]"
         }`}
       />
     );
@@ -185,12 +181,7 @@ function PdfCanvas({
       }}
     >
       <canvas ref={canvasRef} className="pointer-events-none block" />
-      {!isThumbnail && (
-        <div
-          ref={textLayerRef}
-          className="textLayer"
-        />
-      )}
+      {!isThumbnail && <div ref={textLayerRef} className="textLayer" />}
     </div>
   );
 }
@@ -218,9 +209,7 @@ export default function PdfViewerOverlay({
       return false;
     }
 
-    const saved = window.sessionStorage.getItem(
-      "brochure-thumbnail-sidebar",
-    );
+    const saved = window.sessionStorage.getItem("brochure-thumbnail-sidebar");
 
     return saved !== "false";
   });
@@ -230,7 +219,7 @@ export default function PdfViewerOverlay({
   const [searchMatches, setSearchMatches] = useState<SearchMatch[]>([]);
   const [matchIndex, setMatchIndex] = useState(0);
 
-  const [loading, setLoading] = useState(true);  
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [isMobile, setIsMobile] = useState(false);
@@ -274,7 +263,7 @@ export default function PdfViewerOverlay({
     );
   }, [sidebarOpen, isMobile]);
 
-    // Load the authorized PDF progressively using PDF.js range requests.
+  // Load the authorized PDF progressively using PDF.js range requests.
   useEffect(() => {
     let cancelled = false;
 
@@ -340,46 +329,27 @@ export default function PdfViewerOverlay({
           ) {
             onUnauthorized();
           } else {
-            console.error(
-              "Unable to record brochure view",
-              trackingError,
-            );
+            console.error("Unable to record brochure view", trackingError);
           }
         });
       } catch (loadError) {
         if (cancelled) return;
 
-        console.error(
-          "Brochure PDF loading failed",
-          loadError,
-        );
+        console.error("Brochure PDF loading failed", loadError);
 
-        const errorName = (
-          loadError as { name?: string }
-        )?.name;
+        const errorName = (loadError as { name?: string })?.name;
 
-        const errorMessage = (
-          loadError as { message?: string }
-        )?.message || "";
+        const errorMessage = (loadError as { message?: string })?.message || "";
 
         if (
           errorName === "MissingPDFException" ||
-          errorName === "ResponseException" &&
-            errorMessage.includes("404")
+          (errorName === "ResponseException" && errorMessage.includes("404"))
         ) {
           setError("The brochure is not available.");
-        } else if (
-          errorName === "InvalidPDFException"
-        ) {
-          setError(
-            "The brochure file could not be opened.",
-          );
-        } else if (
-          errorName === "AbortException"
-        ) {
-          setError(
-            "Brochure loading was interrupted. Please try again.",
-          );
+        } else if (errorName === "InvalidPDFException") {
+          setError("The brochure file could not be opened.");
+        } else if (errorName === "AbortException") {
+          setError("Brochure loading was interrupted. Please try again.");
         } else {
           setError("Unable to open this brochure.");
         }
@@ -416,15 +386,9 @@ export default function PdfViewerOverlay({
     const horizontalPadding = isMobile ? 16 : 32;
     const verticalPadding = isMobile ? 16 : 32;
 
-    const availableWidth = Math.max(
-      100,
-      width - horizontalPadding,
-    );
+    const availableWidth = Math.max(100, width - horizontalPadding);
 
-    const availableHeight = Math.max(
-      100,
-      height - verticalPadding,
-    );
+    const availableHeight = Math.max(100, height - verticalPadding);
 
     const widthScale = Math.min(
       3,
@@ -459,10 +423,7 @@ export default function PdfViewerOverlay({
 
   const goToPage = useCallback(
     (pageNumber: number) => {
-      const next = Math.max(
-        1,
-        Math.min(pageCount, pageNumber),
-      );
+      const next = Math.max(1, Math.min(pageCount, pageNumber));
 
       setCurrentPage(next);
 
@@ -488,15 +449,10 @@ export default function PdfViewerOverlay({
       (entries) => {
         const visibleEntries = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio,
-          );
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         const pageNumber = Number(
-          visibleEntries[0]?.target.getAttribute(
-            "data-page-number",
-          ),
+          visibleEntries[0]?.target.getAttribute("data-page-number"),
         );
 
         if (pageNumber) {
@@ -544,11 +500,7 @@ export default function PdfViewerOverlay({
   const handlePrint = async () => {
     if (!pdf || printing) return;
 
-    const printWindow = window.open(
-      "",
-      "_blank",
-      "width=1000,height=800",
-    );
+    const printWindow = window.open("", "_blank", "width=1000,height=800");
 
     if (!printWindow) {
       setError(
@@ -564,11 +516,7 @@ export default function PdfViewerOverlay({
       const images: string[] = [];
 
       // Render each PDF page sequentially to avoid excessive memory usage.
-      for (
-        let pageNumber = 1;
-        pageNumber <= pdf.numPages;
-        pageNumber += 1
-      ) {
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
 
         const viewport = page.getViewport({
@@ -579,9 +527,7 @@ export default function PdfViewerOverlay({
         const context = canvas.getContext("2d");
 
         if (!context) {
-          throw new Error(
-            "Unable to prepare PDF pages for printing.",
-          );
+          throw new Error("Unable to prepare PDF pages for printing.");
         }
 
         canvas.width = Math.ceil(viewport.width);
@@ -688,9 +634,7 @@ export default function PdfViewerOverlay({
 
       printWindow.document.close();
 
-      const printImages = Array.from(
-        printWindow.document.images,
-      );
+      const printImages = Array.from(printWindow.document.images);
 
       await Promise.all(
         printImages.map((image) => {
@@ -759,11 +703,7 @@ export default function PdfViewerOverlay({
 
     const matches: SearchMatch[] = [];
 
-    for (
-      let pageNumber = 1;
-      pageNumber <= pageCount;
-      pageNumber += 1
-    ) {
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);
       const textContent = await page.getTextContent();
 
@@ -791,8 +731,7 @@ export default function PdfViewerOverlay({
     if (!searchMatches.length) return;
 
     const next =
-      (matchIndex + direction + searchMatches.length) %
-      searchMatches.length;
+      (matchIndex + direction + searchMatches.length) % searchMatches.length;
 
     setMatchIndex(next);
     goToPage(searchMatches[next].pageNumber);
@@ -806,18 +745,12 @@ export default function PdfViewerOverlay({
         await document.exitFullscreen?.();
       }
     } catch {
-      setError(
-        "Fullscreen is not supported by this browser.",
-      );
+      setError("Fullscreen is not supported by this browser.");
     }
   };
 
   const pageNumbers = useMemo(
-    () =>
-      Array.from(
-        { length: pageCount },
-        (_, index) => index + 1,
-      ),
+    () => Array.from({ length: pageCount }, (_, index) => index + 1),
     [pageCount],
   );
 
@@ -849,15 +782,11 @@ export default function PdfViewerOverlay({
           min={1}
           max={pageCount || 1}
           value={currentPage}
-          onChange={(event) =>
-            goToPage(Number(event.target.value))
-          }
+          onChange={(event) => goToPage(Number(event.target.value))}
           className="h-8 w-11 border border-[#C7D9E6] text-center"
         />
 
-        <span className="whitespace-nowrap">
-          / {pageCount || "-"}
-        </span>
+        <span className="whitespace-nowrap">/ {pageCount || "-"}</span>
       </div>
 
       <button
@@ -942,62 +871,60 @@ export default function PdfViewerOverlay({
       aria-label={`${productName} PDF viewer`}
     >
       {/* Sticky top toolbar */}
-<header className="relative z-40 grid h-14 min-h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center border-b border-[#D7E3EA] bg-white px-2 sm:px-4">
+      <header className="relative z-40 grid h-14 min-h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center border-b border-[#D7E3EA] bg-white px-2 sm:px-4">
+        {/* Website logo - left */}
+        <a
+          href={publicLandingUrl || "/"}
+          aria-label="Visit Polyrib website"
+          title="Visit Polyrib website"
+          className="flex shrink-0 items-center"
+        >
+          <img
+            src="/polyrib-logo.png"
+            alt="Polyrib"
+            className="block h-auto w-[76px] object-contain sm:w-[90px] md:w-[105px]"
+          />
+        </a>
 
-  {/* Website logo - left */}
-  <a
-    href={publicLandingUrl || "/"}
-    aria-label="Visit Polyrib website"
-    title="Visit Polyrib website"
-    className="flex shrink-0 items-center"
-  >
-    <img
-      src="/polyrib-logo.png"
-      alt="Polyrib"
-      className="block h-auto w-[76px] object-contain sm:w-[90px] md:w-[105px]"
-    />
-  </a>
+        {/* Desktop/tablet controls - horizontally centered */}
+        {!isMobile && (
+          <div className="flex min-w-0 items-center justify-center gap-1 overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((open) => !open)}
+              className="viewer-icon"
+              title="Thumbnails"
+              aria-label="Toggle thumbnails"
+            >
+              {sidebarOpen ? (
+                <PanelLeftClose className="h-4 w-4" />
+              ) : (
+                <PanelLeftOpen className="h-4 w-4" />
+              )}
+            </button>
 
-  {/* Desktop/tablet controls - horizontally centered */}
-  {!isMobile && (
-    <div className="flex min-w-0 items-center justify-center gap-1 overflow-x-auto">
-      <button
-        type="button"
-        onClick={() => setSidebarOpen((open) => !open)}
-        className="viewer-icon"
-        title="Thumbnails"
-        aria-label="Toggle thumbnails"
-      >
-        {sidebarOpen ? (
-          <PanelLeftClose className="h-4 w-4" />
-        ) : (
-          <PanelLeftOpen className="h-4 w-4" />
+            {pageControls}
+            {zoomControls}
+            {documentActions}
+          </div>
         )}
-      </button>
 
-      {pageControls}
-      {zoomControls}
-      {documentActions}
-    </div>
-  )}
+        {/* Brochure name - right */}
+        <div className="min-w-0 max-w-[180px] justify-self-end text-right sm:max-w-[260px] lg:max-w-[320px]">
+          <p className="truncate text-sm font-bold text-[#0F2A3D] sm:text-base">
+            {productName}
+          </p>
+        </div>
+      </header>
 
-  {/* Brochure name - right */}
-  <div className="min-w-0 max-w-[180px] justify-self-end text-right sm:max-w-[260px] lg:max-w-[320px]">
-    <p className="truncate text-sm font-bold text-[#0F2A3D] sm:text-base">
-      {productName}
-    </p>
-  </div>
-</header>
-
-{/* Mobile controls - separate row */}
-{isMobile && (
-  <div className="viewer-mobile-toolbar">
-    {pageControls}
-    {zoomControls}
-    {documentActions}
-  </div>
-)}
-
+      {/* Mobile controls - separate row */}
+      {isMobile && (
+        <div className="viewer-mobile-toolbar">
+          {pageControls}
+          {zoomControls}
+          {documentActions}
+        </div>
+      )}
 
       {/* Search panel */}
       {searchOpen && (
@@ -1006,9 +933,7 @@ export default function PdfViewerOverlay({
 
           <input
             value={searchText}
-            onChange={(event) =>
-              void runSearch(event.target.value)
-            }
+            onChange={(event) => void runSearch(event.target.value)}
             placeholder="Search in document"
             className="h-9 min-w-0 flex-1 px-2 text-sm outline-none"
           />
@@ -1086,32 +1011,28 @@ export default function PdfViewerOverlay({
           }`}
         >
           {loading && (
-  <div className="absolute inset-0 z-30 grid place-items-center bg-[#EEF3F6]">
-    <div className="flex flex-col items-center justify-center px-5 text-center">
+            <div className="absolute inset-0 z-30 grid place-items-center bg-[#EEF3F6]">
+              <div className="flex flex-col items-center justify-center px-5 text-center">
+                {/* Continuously rotating loader */}
+                <div className="brochure-loader mb-6">
+                  <div className="brochure-loader-ring" />
+                  <div className="brochure-loader-center" />
+                </div>
 
-      {/* Continuously rotating loader */}
-      <div className="brochure-loader mb-6">
-        <div className="brochure-loader-ring" />
-        <div className="brochure-loader-center" />
-      </div>
+                <p className="text-sm font-semibold tracking-wide text-[#276A96] sm:text-base">
+                  Loading {productName} Brochure...
+                </p>
 
-      <p className="text-sm font-semibold tracking-wide text-[#276A96] sm:text-base">
-        Loading {productName} Brochure...
-      </p>
-
-      <p className="mt-2 text-xs text-[#8296A5]">
-        Please wait while we prepare your document.
-      </p>
-
-    </div>
-  </div>
-)}
+                <p className="mt-2 text-xs text-[#8296A5]">
+                  Please wait while we prepare your document.
+                </p>
+              </div>
+            </div>
+          )}
 
           {error && (
             <div className="mx-auto mt-20 max-w-md border border-red-200 bg-white p-6 text-center">
-              <p className="text-sm font-semibold text-red-700">
-                {error}
-              </p>
+              <p className="text-sm font-semibold text-red-700">{error}</p>
 
               {(error.includes("expired") ||
                 error.includes("authorization")) && (

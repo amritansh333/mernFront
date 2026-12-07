@@ -38,13 +38,11 @@ export default function BrochureModal({
   const [submittedPayload, setSubmittedPayload] =
     useState<BrochureSubmissionPayload | null>(null);
 
-  const [otpRequest, setOtpRequest] =
-    useState<BrochureOtpRequest | null>(null);
+  const [otpRequest, setOtpRequest] = useState<BrochureOtpRequest | null>(null);
 
   const [step, setStep] = useState<BrochureStep>("form");
 
-  const [sessionError, setSessionError] =
-    useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
@@ -65,9 +63,7 @@ export default function BrochureModal({
       const productSlug = productContext.productSlug?.trim();
 
       if (!productSlug) {
-        returnToForm(
-          "Brochure access is not available for this product.",
-        );
+        returnToForm("Brochure access is not available for this product.");
         return;
       }
 
@@ -105,11 +101,7 @@ export default function BrochureModal({
           `${window.location.origin}/brochure/view/` +
           encodeURIComponent(productSlug);
 
-        window.open(
-          viewerUrl,
-          "_blank",
-          "noopener,noreferrer",
-        );
+        window.open(viewerUrl, "_blank", "noopener,noreferrer");
 
         onOpenChange(false);
       } catch (error) {
@@ -121,10 +113,7 @@ export default function BrochureModal({
         }
 
         returnToForm(
-          getBrochureErrorMessage(
-            error,
-            "Network error. Please try again.",
-          ),
+          getBrochureErrorMessage(error, "Network error. Please try again."),
         );
       }
     };
@@ -135,10 +124,7 @@ export default function BrochureModal({
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
 
-      document.body.setAttribute(
-        "data-brochure-modal-open",
-        "true",
-      );
+      document.body.setAttribute("data-brochure-modal-open", "true");
 
       void authorizeExistingSession();
     } else {
@@ -148,9 +134,7 @@ export default function BrochureModal({
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
 
-      document.body.removeAttribute(
-        "data-brochure-modal-open",
-      );
+      document.body.removeAttribute("data-brochure-modal-open");
     }
 
     return () => {
@@ -159,17 +143,12 @@ export default function BrochureModal({
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
 
-      document.body.removeAttribute(
-        "data-brochure-modal-open",
-      );
+      document.body.removeAttribute("data-brochure-modal-open");
     };
   }, [open, productContext.productSlug, onOpenChange]);
 
   return (
-    <Dialog.Root
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
         {open && (
           <Dialog.Portal forceMount>
@@ -245,10 +224,7 @@ export default function BrochureModal({
                       focus:ring-offset-2
                     "
                   >
-                    <X
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </Dialog.Close>
 
                   <div
@@ -272,10 +248,7 @@ export default function BrochureModal({
                           sm:flex
                         "
                       >
-                        <LogIn
-                          className="h-5 w-5"
-                          aria-hidden="true"
-                        />
+                        <LogIn className="h-5 w-5" aria-hidden="true" />
                       </div>
 
                       <div>
@@ -318,8 +291,8 @@ export default function BrochureModal({
                             text-[#5C7696] sm:text-base
                           "
                         >
-                          Verify your details to access the
-                          complete technical brochure.
+                          Verify your details to access the complete technical
+                          brochure.
                         </Dialog.Description>
                       </div>
                     </div>
@@ -337,12 +310,8 @@ export default function BrochureModal({
                       </div>
                     ) : step === "otp" && otpRequest ? (
                       <BrochureOtp
-                        mobileNumber={
-                          otpRequest.payload.mobileNumber
-                        }
-                        otpSessionId={
-                          otpRequest.otpSessionId
-                        }
+                        mobileNumber={otpRequest.payload.mobileNumber}
+                        otpSessionId={otpRequest.otpSessionId}
                         productSlug={
                           otpRequest.payload.product.slug ||
                           productContext.productSlug ||
@@ -369,8 +338,7 @@ export default function BrochureModal({
                             encodeURIComponent(slug);
 
                           if (viewerWindow) {
-                            viewerWindow.location.href =
-                              viewerUrl;
+                            viewerWindow.location.href = viewerUrl;
                           } else {
                             window.open(
                               viewerUrl,
