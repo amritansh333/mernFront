@@ -13,6 +13,7 @@ import {
   Phone,
   Plus,
   Upload,
+  FileUp,
   Users,
 } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
@@ -111,8 +112,7 @@ export default function ContactPage() {
                 How can we help you?
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
-                Request a quote for standard products or send us your
-                engineering drawing for custom-machined components. Our team is
+                Request a Quote or Send us your Engineering Drawing. Our team is
                 ready to assist you.
               </p>
             </div>
@@ -133,7 +133,7 @@ export default function ContactPage() {
                 aria-pressed={activeTab === "drawing"}
                 className={`${tabButtonBase} ${activeTab === "drawing" ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20" : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"}`}
               >
-                <Upload className="w-4 h-4" />
+                <FileUp className="w-4 h-4" />
                 <span>Send Your Drawing</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -142,7 +142,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="container max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-16">
+      <div className="container max-w-7xl mx-auto px-5 sm:px-6 py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-stretch mb-10 sm:mb-14">
           <div className="order-1 lg:order-2 lg:col-span-2 min-w-0">
             {activeTab === "quote" ? (

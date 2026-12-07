@@ -395,13 +395,17 @@
 ========================================= */
 
 .floating-cta__option--whatsapp {
-  background: rgba(22, 163, 74, 0.07);
+  background-color: #ffffff;
 
   text-decoration: none;
 }
 
 .floating-cta__option--whatsapp .floating-cta__option-icon {
-  background: rgba(22, 163, 74, 0.09);
+  background: transparent;
+
+  border: 1px solid rgba(37, 211, 102, 0.35);
+
+  overflow: hidden;
 
   color: #16a34a;
 }
@@ -415,13 +419,9 @@
 }
 
 .floating-cta__option--whatsapp:hover {
-  background: rgba(22, 163, 74, 0.12);
+  background-color: rgba(37, 211, 102, 0.08);
 
-  border-color: transparent;
-}
-
-.floating-cta__option--whatsapp:hover .floating-cta__option-icon {
-  background: rgba(22, 163, 74, 0.14);
+  border-color: rgba(37, 211, 102, 0.3);
 }
 
 .floating-cta__option--whatsapp:hover .floating-cta__option-arrow {

@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./FloatingCTA.css";
+import whatsappBg from "@/assets/whatsapp-bg.png";
+import whatsappLogo from "@/assets/whatsapp-logo.svg";
 
 const WHATSAPP_NUMBER = "919936794816";
 
@@ -134,7 +136,15 @@ export default function FloatingCTA() {
             const optionContent = (
               <>
                 <span className="floating-cta__option-icon">
-                  <Icon size={19} strokeWidth={1.8} />
+                  {option.type === "whatsapp" ? (
+                    <img
+                      src={whatsappLogo}
+                      alt="WhatsApp"
+                      className="w-full h-full object-cover block"
+                    />
+                  ) : (
+                    <Icon size={19} strokeWidth={1.8} />
+                  )}
                 </span>
 
                 <span className="floating-cta__option-content">
@@ -162,6 +172,12 @@ export default function FloatingCTA() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="floating-cta__option floating-cta__option--whatsapp"
+                  style={{
+                    backgroundImage: `url(${whatsappBg})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                  }}
                   onClick={closePanel}
                 >
                   {optionContent}

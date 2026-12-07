@@ -267,7 +267,7 @@ export default function QuoteRequestForm() {
                   [key]: event.target.value,
                 }))
               }
-              className="w-full min-w-0 border border-border bg-background px-3 py-2.5 text-sm text-primary outline-none focus:border-primary rounded-xl"
+              className="w-full min-w-0 border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary rounded-xl"
               placeholder={placeholder}
             />
           </div>
@@ -303,7 +303,7 @@ export default function QuoteRequestForm() {
               }}
               onBlur={() => setTimeout(() => setShowProductOptions(false), 150)}
               placeholder="Search products, brands or categories..."
-              className="w-full min-w-0 border border-border bg-background pl-10 pr-11 py-2.5 text-sm text-primary-light outline-none focus:border-primary transition-colors rounded-xl"
+              className="w-full min-w-0 border border-border bg-background pl-10 pr-11 py-2.5 text-sm outline-none focus:border-primary transition-colors rounded-xl"
             />
             <button
               type="button"
@@ -418,7 +418,7 @@ export default function QuoteRequestForm() {
               requirement: event.target.value,
             }))
           }
-          className="w-full min-w-0 border border-border bg-background px-3 py-2.5 text-sm text-primary outline-none focus:border-primary transition-colors resize-none rounded-xl"
+          className="w-full min-w-0 border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary transition-colors resize-none rounded-xl"
           placeholder="Please describe your requirement: material grade, dimensions (diameter, length, thickness), quantity, delivery location, and any specific standards or certifications required..."
         />
       </div>

@@ -4616,9 +4616,9 @@
 
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.85);
+  background: #e9f5fa;
 
-  color: #64748b;
+  color: #279ece;
 
   font-size: 10px;
 
@@ -4640,11 +4640,11 @@
 }
 
 .contact-folder-close:hover {
-  color: #279ece;
+  color: #0f5d7c;
 
   border-color: rgba(39, 158, 206, 0.4);
 
-  background: #ffffff;
+  background: #dbedf5;
 }
 
 .contact-folder-close:active {

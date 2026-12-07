@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   FileText,
   Send,
+  FileUp,
   Upload,
   X,
 } from "lucide-react";
@@ -249,11 +250,11 @@ export default function DrawingRequestForm() {
     >
       <div className="flex items-start gap-3 mb-2">
         <div className="w-10 h-10 bg-primary/10 flex items-center justify-center rounded-full">
-          <Send className="w-5 h-5 text-primary" />
+          <FileUp className="w-5 h-5 text-primary" />
         </div>
         <div className="min-w-0">
           <h2 className="font-heading text-xl text-charcoal">
-            Send Your Engineering Drawing
+            Send Your Drawing
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Upload your drawing, sample sketch, or technical specification for a
