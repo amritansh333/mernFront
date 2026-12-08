@@ -9,11 +9,13 @@ import type {
   MachineComponentValue,
   MachineSidebarNode,
 } from "@/types/machineComponent";
+import type { ProductInterestContext } from "@/types/product";
 
 interface ProductRendererProps {
   product?: MachineComponentProduct;
   products?: Record<string, MachineComponentProduct>;
   sidebar?: MachineSidebarNode[];
+  quoteState?: { productInterest: ProductInterestContext };
 }
 
 function normalizeTextList(value?: string | string[]) {
@@ -50,6 +52,7 @@ export default function ProductRenderer({
   product,
   products,
   sidebar,
+  quoteState,
 }: ProductRendererProps) {
   const description = normalizeTextList(product?.description);
 
@@ -164,6 +167,8 @@ export default function ProductRenderer({
         features={normalizeStringList(product?.keyFeatures)}
         downloads={downloads}
         materials={product.materials ?? []}
+        showActionButtons
+        quoteState={quoteState}
       />
 
       <SpecificationsSection specifications={specifications} />

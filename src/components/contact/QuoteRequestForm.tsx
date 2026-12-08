@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -9,6 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { PRODUCT_OPTIONS, type ProductOption } from "./productOptions";
+import type { ProductInterestContext } from "@/types/product";
 
 interface FlatProductOption {
   name: string;
@@ -65,7 +66,13 @@ async function getSubmissionError(
   return fallback;
 }
 
-export default function QuoteRequestForm() {
+interface QuoteRequestFormProps {
+  productInterest?: ProductInterestContext;
+}
+
+export default function QuoteRequestForm({
+  productInterest,
+}: QuoteRequestFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -73,7 +80,17 @@ export default function QuoteRequestForm() {
     phone: "",
     requirement: "",
   });
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const preselectedProductPath = [
+    productInterest?.category,
+    productInterest?.subcategory,
+    productInterest?.brand,
+    productInterest?.product,
+  ]
+    .filter((level): level is string => Boolean(level?.trim()))
+    .join(" > ");
+  const [selectedProducts, setSelectedProducts] = useState<string[]>(() =>
+    preselectedProductPath ? [preselectedProductPath] : [],
+  );
   const [productSearch, setProductSearch] = useState("");
   const [showProductOptions, setShowProductOptions] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -81,6 +98,10 @@ export default function QuoteRequestForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const submittingRef = useRef(false);
+
+  useEffect(() => {
+    setSelectedProducts(preselectedProductPath ? [preselectedProductPath] : []);
+  }, [preselectedProductPath]);
 
   const allOptions = useMemo(() => flatten(PRODUCT_OPTIONS), []);
   const filteredProducts = allOptions.filter((product) =>
@@ -191,7 +212,7 @@ export default function QuoteRequestForm() {
 
   if (submitted) {
     return (
-      <div className="text-center py-20 border border-border px-5">
+      <div className="text-center py-20 border border-border px-5 rounded-3xl bg-white">
         <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-5" />
         <h3 className="font-heading text-2xl text-charcoal mb-2">
           Enquiry Received
@@ -213,7 +234,7 @@ export default function QuoteRequestForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-border p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
+      className="border border-primary/40 p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
     >
       <div className="flex items-start gap-3 mb-2">
         <div className="w-10 h-10 bg-primary/10 flex items-center justify-center shrink-0 rounded-full">
@@ -286,11 +307,13 @@ export default function QuoteRequestForm() {
                 showProductOptions
                   ? productSearch
                   : selectedProducts
-                      .map(
-                        (path) =>
+                      .map((path) => {
+                        if (path === preselectedProductPath) return path;
+                        return (
                           allOptions.find((option) => option.path === path)
-                            ?.name ?? path,
-                      )
+                            ?.name ?? path
+                        );
+                      })
                       .join(", ")
               }
               onFocus={() => {
@@ -303,7 +326,7 @@ export default function QuoteRequestForm() {
               }}
               onBlur={() => setTimeout(() => setShowProductOptions(false), 150)}
               placeholder="Search products, brands or categories..."
-              className="w-full min-w-0 border border-border bg-background pl-10 pr-11 py-2.5 text-sm outline-none focus:border-primary transition-colors rounded-xl"
+              className="w-full min-w-0 border border-border bg-background text-primary pl-10 pr-11 py-2.5 text-sm outline-none focus:border-primary transition-colors rounded-xl"
             />
             <button
               type="button"
@@ -391,8 +414,13 @@ export default function QuoteRequestForm() {
         </div>
         {selectedProducts.length > 0 && (
           <div className="mt-2 flex gap-2">
-            <p className="text-xs text-muted-foreground">
+            <p className="min-w-0 flex-1 text-xs text-muted-foreground">
               {selectedProducts.length} items selected
+              {selectedProducts.includes(preselectedProductPath) && (
+                <span className="mt-1 block break-words text-charcoal">
+                  {preselectedProductPath}
+                </span>
+              )}
             </p>
             <button
               type="button"

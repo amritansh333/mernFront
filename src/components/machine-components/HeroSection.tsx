@@ -18,6 +18,7 @@ import type {
   MachineComponentDownload,
   MachineComponentMaterial,
 } from "@/types/machineComponent";
+import type { ProductInterestContext } from "@/types/product";
 interface HeroSectionProps {
   title?: string;
   description: string[];
@@ -27,6 +28,7 @@ interface HeroSectionProps {
   downloads: MachineComponentDownload[];
   materials?: MachineComponentMaterial[];
   showActionButtons?: boolean;
+  quoteState?: { productInterest: ProductInterestContext };
 }
 const AUTOPLAY_INTERVAL = 1500;
 const MAX_IMAGE_COUNT = 1000;
@@ -39,6 +41,7 @@ export default function HeroSection({
   downloads,
   materials = [],
   showActionButtons = false,
+  quoteState,
 }: HeroSectionProps) {
   const imageUrl = resolveApiAssetUrl(image);
   const pdf = downloads[0];
@@ -321,25 +324,28 @@ export default function HeroSection({
                   </div>
                 ))}
               </div>
-              {showActionButtons && (
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link
-                    to="/contact?tab=quote"
-                    className="inline-flex h-9 items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] hover:shadow-md hover:shadow-[#279ECE]/20 rounded-xl"
-                  >
-                    <PenLine className="h-3.5 w-3.5" />
-                    <span>Request a Quote</span>
-                  </Link>
-                  <Link
-                    to="/contact?tab=drawing"
-                    className="inline-flex h-9 items-center justify-center gap-2 border border-[#C7D9E6] bg-white px-5 text-[13px] font-semibold text-[#279ECE] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#279ECE] hover:bg-[#F5FBFE] hover:text-[#279ECE] rounded-xl"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>Send Your Drawing</span>
-                  </Link>
-                </div>
-              )}
             </>
+          )}
+          {showActionButtons && (
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                to="/contact?tab=quote"
+                state={quoteState}
+                className="inline-flex h-9 items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] hover:shadow-md hover:shadow-[#279ECE]/20 rounded-xl"
+              >
+                <PenLine className="h-3.5 w-3.5" />
+                <span>Request a Quote</span>
+              </Link>
+              {!!features.length && (
+                <Link
+                  to="/contact?tab=drawing"
+                  className="inline-flex h-9 items-center justify-center gap-2 border border-[#C7D9E6] bg-white px-5 text-[13px] font-semibold text-[#279ECE] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#279ECE] hover:bg-[#F5FBFE] hover:text-[#279ECE] rounded-xl"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Send Your Drawing</span>
+                </Link>
+              )}
+            </div>
           )}
         </div>
         {/* Product Image Gallery */}

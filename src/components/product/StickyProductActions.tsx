@@ -2,6 +2,7 @@ import { Download, PenLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { MouseEvent } from "react";
 import useFooterAwareSticky from "@/hooks/useFooterAwareSticky";
+import type { ProductInterestContext } from "@/types/product";
 import whatsappBg from "@/assets/whatsapp-bg.png";
 import whatsappLogo from "@/assets/whatsapp-logo.svg";
 
@@ -9,6 +10,7 @@ interface StickyProductActionsProps {
   productType: "semi-finished" | "machine-components";
   productPdfUrl?: string;
   quoteUrl?: string;
+  quoteState?: { productInterest: ProductInterestContext };
   whatsAppUrl: string;
   downloadTarget?: "pdf" | "downloads";
   layout?: "full" | "sidebar";
@@ -19,6 +21,7 @@ export default function StickyProductActions({
   productType,
   productPdfUrl,
   quoteUrl = "/contact",
+  quoteState,
   whatsAppUrl,
   downloadTarget = productType === "machine-components" ? "downloads" : "pdf",
   layout = "full",
@@ -54,6 +57,7 @@ export default function StickyProductActions({
       <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-2 sm:gap-4">
         <Link
           to={quoteUrl}
+          state={quoteState}
           className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-1 text-center text-[10px] font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/20 active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
         >
           <span>Request a Quote</span>
@@ -91,7 +95,7 @@ export default function StickyProductActions({
           className="group inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#25D366]/70 bg-white px-1 text-center text-[10px] font-bold text-[#15803d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25D366]/30 hover:bg-[rgba(37,211,102,0.08)] hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-2 sm:px-2 sm:text-sm"
           style={{
             backgroundImage: `url(${whatsappBg})`,
-            backgroundSize: "cover",
+            backgroundSize: "180%",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}

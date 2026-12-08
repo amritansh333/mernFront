@@ -27,6 +27,8 @@ import PCClearBasePlateLouversSection from "@/components/machine-components/PCCl
 
 import { resolveApiAssetUrl } from "@/lib/assetUrl";
 import StickyProductActions from "@/components/product/StickyProductActions";
+import { getMachineComponentsRootPath } from "@/lib/product-experience/machineComponentRoutes";
+import { normalizeProductPath } from "@/lib/product-experience/paths";
 
 const MACHINE_COMPONENTS_WHATSAPP_MESSAGE =
   "Hello Polyrib Team, I would like to know more about your products and services.";
@@ -42,6 +44,28 @@ export default function MachineComponentsPage() {
     error,
   } = useMachineComponents();
   const location = useLocation();
+  const isOverviewPage =
+    normalizeProductPath(location.pathname) ===
+    getMachineComponentsRootPath(machineData);
+  const productInterest = selectedProduct
+    ? {
+        category: selectedProduct.hierarchy?.category?.name,
+        ...(isOverviewPage
+          ? {}
+          : {
+              subcategory: selectedProduct.hierarchy?.subCategory?.name,
+              brand: selectedProduct.hierarchy?.brand?.name,
+              product: selectedProduct.name,
+            }),
+      }
+    : undefined;
+  const quoteState =
+    productInterest &&
+    Object.values(productInterest).some(
+      (value) => typeof value === "string" && value.trim(),
+    )
+      ? { productInterest }
+      : undefined;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   // Brochure modal state for Ripla direct-route handling
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
@@ -310,6 +334,7 @@ export default function MachineComponentsPage() {
         <StickyProductActions
           productType="machine-components"
           quoteUrl="/contact"
+          quoteState={quoteState}
           whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
           downloadTarget="downloads"
           layout="sidebar"
@@ -571,6 +596,7 @@ export default function MachineComponentsPage() {
               product={selectedProduct}
               products={machineData?.products}
               sidebar={machineData?.sidebar}
+              quoteState={quoteState}
             />
 
             {/* ============================================================
@@ -604,6 +630,7 @@ export default function MachineComponentsPage() {
       <StickyProductActions
         productType="machine-components"
         quoteUrl="/contact"
+        quoteState={quoteState}
         whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
         downloadTarget="downloads"
         layout="sidebar"

@@ -46,8 +46,8 @@ import {
   Plane,
   Sprout,
 } from "lucide-react";
-import type { Product } from "@/types/product";
-import type { Brand } from "@/types/catalog";
+import type { Product, ProductInterestContext } from "@/types/product";
+import type { Brand, Category, SubCategory } from "@/types/catalog";
 import api from "@/lib/api";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
@@ -114,6 +114,8 @@ export default function ProductDetailPage() {
 
   const [brand, setBrand] = useState<Brand | null>(null);
   const [product, setProduct] = useState<Product | null>(null);
+  const [category, setCategory] = useState<Category | null>(null);
+  const [subcategory, setSubcategory] = useState<SubCategory | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
   const [discoveredImages, setDiscoveredImages] = useState<string[]>([]);
@@ -146,12 +148,42 @@ export default function ProductDetailPage() {
     setLoading(true);
     setProduct(null);
     setBrand(null);
+    setCategory(null);
+    setSubcategory(null);
     const fetchProduct = async () => {
       try {
-        const res = await api.get(`/products/${productSlug}`);
+        const [res, categoryData, subcategories] = await Promise.all([
+          api.get<{ brand: Brand; product: Product }>(
+            `/products/${productSlug}`,
+          ),
+          categorySlug
+            ? api
+                .get<Category>(`/categories/${categorySlug}`)
+                .then((response) => response.data)
+                .catch((err) => {
+                  console.error("Failed to load product category:", err);
+                  return null;
+                })
+            : Promise.resolve(null),
+          categorySlug && subcategorySlug
+            ? api
+                .get<SubCategory[]>(
+                  `/subcategories/by-category/${categorySlug}`,
+                )
+                .then((response) => response.data)
+                .catch((err) => {
+                  console.error("Failed to load product subcategory:", err);
+                  return null;
+                })
+            : Promise.resolve(null),
+        ]);
         if (cancelled) return;
         setBrand(res.data.brand);
         setProduct(res.data.product);
+        setCategory(categoryData);
+        setSubcategory(
+          subcategories?.find((item) => item.slug === subcategorySlug) ?? null,
+        );
       } catch (err) {
         if (cancelled) return;
         console.error(err);
@@ -165,7 +197,7 @@ export default function ProductDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [productSlug]);
+  }, [categorySlug, productSlug, subcategorySlug]);
 
   const images = useMemo(() => {
     const additionalImages =
@@ -234,6 +266,16 @@ export default function ProductDetailPage() {
   const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     WHATSAPP_MESSAGE,
   )}`;
+
+  const productInterest: ProductInterestContext | undefined = product
+    ? {
+        category: category?.name,
+        subcategory: subcategory?.name,
+        brand: brand?.name,
+        product: product.name,
+      }
+    : undefined;
+  const quoteState = productInterest ? { productInterest } : undefined;
 
   useEffect(() => {
     setCurrentImage(0);
@@ -634,6 +676,7 @@ export default function ProductDetailPage() {
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     to="/contact"
+                    state={quoteState}
                     className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-2 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/15 active:translate-y-0"
                   >
                     <span>Request a Quote</span>
@@ -1437,6 +1480,7 @@ export default function ProductDetailPage() {
           product.pdfUrl ? `${BASE_URL}${product.pdfUrl}` : undefined
         }
         quoteUrl="/contact"
+        quoteState={quoteState}
         whatsAppUrl={WHATSAPP_URL}
         downloadTarget="pdf"
         layout="full"

@@ -246,7 +246,7 @@ export default function DrawingRequestForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-border p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
+      className="border border-primary/40 p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
     >
       <div className="flex items-start gap-3 mb-2">
         <div className="w-10 h-10 bg-primary/10 flex items-center justify-center shrink-0 rounded-full">

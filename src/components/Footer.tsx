@@ -360,25 +360,24 @@ export function Footer() {
         </div>
 
         {/* CONTACT INFO */}
-        <div className="mt-3 pt-3 border-t border-white/10 space-y-3">
-          {/* ADDRESS */}
-          <div className="flex items-start gap-2.5">
-            <MapPin className="w-4 h-4 text-primary-light shrink-0 mt-0.5" />
+        <div className="mt-3 pt-3 border-t border-white/10">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 lg:items-center">
+            {/* ADDRESS */}
+            <div className="col-span-2 lg:col-span-1 flex items-center gap-2.5 min-w-0">
+              <MapPin className="w-4 h-4 text-primary-light shrink-0" />
 
-            <span className="text-white text-xs sm:text-sm leading-relaxed hover:text-primary-light">
-              24/168 Birhana Road, Kanpur-208001, India
-            </span>
-          </div>
+              <span className="text-white text-xs sm:text-sm leading-relaxed hover:text-primary-light">
+                24/168 Birhana Road, Kanpur-208001, India
+              </span>
+            </div>
 
-          {/* PHONE + EMAIL */}
-          <div className="grid grid-cols-2 gap-3">
             {/* PHONE */}
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="col-span-1 flex items-center gap-2 min-w-0 lg:justify-center">
               <Phone className="w-4 h-4 text-primary-light shrink-0" />
 
               <a
                 href="tel:05124056299"
-                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors truncate"
+                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors whitespace-nowrap"
                 aria-label="Call 0512-4056299"
               >
                 0512-4056299
@@ -386,12 +385,12 @@ export function Footer() {
             </div>
 
             {/* EMAIL */}
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="col-span-1 flex items-center gap-2 min-w-0 lg:justify-end">
               <Mail className="w-4 h-4 text-primary-light shrink-0" />
 
               <a
                 href="mailto:info@polyrib.com"
-                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors truncate"
+                className="text-white/95 text-xs sm:text-sm hover:text-primary-light transition-colors whitespace-nowrap"
               >
                 info@polyrib.com
               </a>
@@ -400,45 +399,44 @@ export function Footer() {
         </div>
 
         {/* BOTTOM BAR */}
-        <div className="mt-3 pt-4 border-t border-white/10 space-y-2">
-          {/* DESIGN + COPYRIGHT */}
-          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2">
-            {/* COPYRIGHT */}
-            <p className="text-white/95 text-[10px] sm:text-xs text-center sm:text-left">
+        <div className="mt-3 pt-4 border-t border-white/10">
+          <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
+            {/* COPYRIGHT - LEFT */}
+            <p className="text-white/95 text-[10px] sm:text-xs text-center lg:text-left lg:justify-self-start whitespace-nowrap">
               © {new Date().getFullYear()} Khanna Polyrib Pvt. Ltd. All rights
               reserved.
             </p>
 
-            {/* DESIGN CREDIT */}
+            {/* POLICY LINKS - CENTRE */}
+            <div className="flex items-center justify-center gap-4 text-[10px] sm:text-xs text-white/95 lg:justify-self-center whitespace-nowrap">
+              <Link
+                to="/privacy-policy"
+                className="hover:text-primary-light transition-colors"
+              >
+                Privacy Policy
+              </Link>
+
+              <span className="h-3 w-px bg-white/20" />
+
+              <Link
+                to="/terms-and-conditions"
+                className="hover:text-primary-light transition-colors"
+              >
+                Terms & Conditions
+              </Link>
+            </div>
+
+            {/* DESIGN CREDIT - RIGHT */}
             <a
               href="https://www.vigyapanam.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 text-white/95 hover:text-primary-light transition-colors duration-200 text-[10px] sm:text-xs hover:underline"
+              className="inline-flex items-center justify-center gap-1 text-white/95 hover:text-primary-light transition-colors duration-200 text-[10px] sm:text-xs hover:underline lg:justify-self-end whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5 text-primary-light shrink-0" />
               Designed & Developed by Vigyapanam Digi Solutions
               <ArrowRight className="w-3 h-3 text-primary-light shrink-0" />
             </a>
-          </div>
-
-          {/* POLICY LINKS */}
-          <div className="flex items-center justify-center gap-4 text-[10px] sm:text-xs text-white/95">
-            <Link
-              to="/privacy-policy"
-              className="hover:text-primary-light transition-colors"
-            >
-              Privacy Policy
-            </Link>
-
-            <span className="h-3 w-px bg-white/20" />
-
-            <Link
-              to="/terms-and-conditions"
-              className="hover:text-primary-light transition-colors"
-            >
-              Terms & Conditions
-            </Link>
           </div>
         </div>
       </div>

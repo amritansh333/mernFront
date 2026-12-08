@@ -14,6 +14,7 @@ export interface MachineComponentHierarchy {
   experience?: MachineComponentHierarchyNode;
   category?: MachineComponentHierarchyNode;
   subCategory?: MachineComponentHierarchyNode;
+  brand?: MachineComponentHierarchyNode;
   product?: MachineComponentHierarchyNode;
 }
 

@@ -24,3 +24,10 @@ export interface Product {
   pdfUrl?: string;
   image?: string;
 }
+
+export interface ProductInterestContext {
+  category?: string;
+  subcategory?: string;
+  brand?: string;
+  product?: string;
+}

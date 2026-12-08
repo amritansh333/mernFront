@@ -33,9 +33,11 @@ import { getMachineComponentSubcategory } from "@/lib/machineComponentApi";
 
 import type {
   MachineComponentDownload,
+  MachineComponentHierarchy,
   MachineComponentMaterial,
   MachineComponentValue,
 } from "@/types/machineComponent";
+import type { ProductInterestContext } from "@/types/product";
 
 const WHATSAPP_NUMBER = "919936794816";
 
@@ -75,6 +77,7 @@ interface SubcategoryPageData {
   downloads: MachineComponentDownload[];
 
   products: SubcategoryProduct[];
+  hierarchy?: MachineComponentHierarchy;
   materials?: MachineComponentMaterial[];
 }
 
@@ -943,6 +946,16 @@ export default function MachineComponentSubcategoryPage() {
   const materialNames = (subcategoryData.materials ?? [])
     .map((material) => material.name?.trim() ?? "")
     .filter(Boolean);
+  const productInterest: ProductInterestContext = {
+    category: subcategoryData.hierarchy?.category?.name,
+    subcategory:
+      subcategoryData.hierarchy?.subCategory?.name ?? subcategoryData.name,
+  };
+  const quoteState = Object.values(productInterest).some(
+    (value) => typeof value === "string" && value.trim(),
+  )
+    ? { productInterest }
+    : undefined;
 
   const pageTexture = {
     backgroundColor: "#FFFFFF",
@@ -1230,6 +1243,7 @@ export default function MachineComponentSubcategoryPage() {
               downloads={subcategoryData.downloads}
               materials={subcategoryData.materials ?? []}
               showActionButtons
+              quoteState={quoteState}
             />
           </div>
 
@@ -1336,6 +1350,7 @@ export default function MachineComponentSubcategoryPage() {
       <StickyProductActions
         productType="machine-components"
         quoteUrl="/contact"
+        quoteState={quoteState}
         whatsAppUrl={WHATSAPP_URL}
         downloadTarget="downloads"
         layout="sidebar"

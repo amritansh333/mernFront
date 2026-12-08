@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import {
+  useLocation,
+  useNavigate,
+  useNavigationType,
+  useSearchParams,
+} from "react-router-dom";
 import {
   ArrowRight,
   Building2,
@@ -20,8 +25,37 @@ import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import ContactUsImage from "@/assets/contact-us.jpeg";
 import QuoteRequestForm from "@/components/contact/QuoteRequestForm";
 import DrawingRequestForm from "@/components/contact/DrawingRequestForm";
+import type { ProductInterestContext } from "@/types/product";
 
 type Tab = "quote" | "drawing";
+
+function getProductInterest(
+  state: unknown,
+): ProductInterestContext | undefined {
+  if (
+    !state ||
+    typeof state !== "object" ||
+    !("productInterest" in state) ||
+    !state.productInterest ||
+    typeof state.productInterest !== "object"
+  ) {
+    return undefined;
+  }
+
+  const interest = state.productInterest;
+  const context: ProductInterestContext = {};
+  for (const level of [
+    "category",
+    "subcategory",
+    "brand",
+    "product",
+  ] as const) {
+    const value = interest[level];
+    if (typeof value === "string" && value.trim()) context[level] = value;
+  }
+
+  return Object.values(context).some(Boolean) ? context : undefined;
+}
 
 const folders = [
   {
@@ -59,8 +93,12 @@ export default function ContactPage() {
   const [activeContactFolder, setActiveContactFolder] = useState<string | null>(
     null,
   );
+  const location = useLocation();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const [searchParams] = useSearchParams();
+  const productInterest =
+    navigationType === "PUSH" ? getProductInterest(location.state) : undefined;
 
   useEffect(() => {
     const tab = searchParams.get("tab");
@@ -155,7 +193,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-stretch mb-10 sm:mb-14">
           <div className="order-1 lg:order-2 lg:col-span-2 min-w-0">
             {activeTab === "quote" ? (
-              <QuoteRequestForm />
+              <QuoteRequestForm productInterest={productInterest} />
             ) : (
               <DrawingRequestForm />
             )}
