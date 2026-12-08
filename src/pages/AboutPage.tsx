@@ -194,7 +194,7 @@ export default function AboutPage() {
               </div>
 
               {/* Video container */}
-              <div className="relative border border-primary/90 overflow-hidden rounded-xl shadow-sm">
+              <div className="relative border border-primary/90 overflow-hidden rounded-3xl shadow-sm">
                 <video
                   ref={videoRef}
                   src={aboutVideo}
@@ -285,7 +285,7 @@ export default function AboutPage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group relative flex flex-col h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-xl"
+                className="group relative flex flex-col h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-3xl"
               >
                 {/* Subtle technical background pattern */}
                 <div
@@ -371,7 +371,7 @@ export default function AboutPage() {
             {groupCompanies.map((co) => (
               <div
                 key={co.name}
-                className="group relative flex flex-col h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-xl"
+                className="group relative flex flex-col h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-3xl"
               >
                 {/* Top accent */}
                 <div className="absolute top-0 left-0 w-12 h-[3px] bg-primary transition-all duration-300 group-hover:w-full" />
@@ -430,7 +430,7 @@ export default function AboutPage() {
             {locations.map((loc) => (
               <div
                 key={loc.city}
-                className="group relative flex h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-xl"
+                className="group relative flex h-full overflow-hidden border border-primary/50 bg-card transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:bg-primary/3 hover:shadow-[0_8px_24px_rgba(39,158,206,0.08)] rounded-3xl"
               >
                 {/* Top accent */}
                 <div className="absolute top-0 left-0 w-12 h-[3px] bg-primary transition-all duration-300 group-hover:w-full" />

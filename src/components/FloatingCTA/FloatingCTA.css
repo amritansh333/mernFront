@@ -206,7 +206,7 @@
   padding: 17px;
 
   border: 1px solid hsl(var(--primary) / 0.8);
-  border-radius: 18px;
+  border-radius: 28px;
 
   background: #ffffff;
 
@@ -290,7 +290,7 @@
   padding: 10px 7px;
 
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 18px;
 
   background: hsl(var(--primary) / 0.07);
 
@@ -492,7 +492,7 @@
 
     padding: 14px;
 
-    border-radius: 16px;
+    border-radius: 28px;
   }
 
   .floating-cta__heading {

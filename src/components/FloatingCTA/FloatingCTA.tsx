@@ -174,7 +174,7 @@ export default function FloatingCTA() {
                   className="floating-cta__option floating-cta__option--whatsapp"
                   style={{
                     backgroundImage: `url(${whatsappBg})`,
-                    backgroundSize: "160%",
+                    backgroundSize: "240%",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
                   }}

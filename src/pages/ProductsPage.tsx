@@ -24,28 +24,6 @@ import machineComponentsImage5 from "@/assets/machine-components_5.jpeg";
 import { useScrollFade } from "@/hooks/useScrollFade";
 import { useMachineComponentRouting } from "@/lib/product-experience/useMachineComponentRouting";
 
-/*
-const categories = [
-  {
-    tag: "Semi-Finished Products",
-    title: "Thermoplastic Semi-Finished Products",
-    description:
-      "Extruded and compression-moulded sheets, blocks, rods, tubes, welding rods and rolls across our full brand portfolio - POLYRIB V, H, P, DIPRA, PCCLEAR, KAYLON, PAKETAL and more. Available ex-stock in standard dimensions - custom sizes on request.",
-    href: "/products/semi-finished",
-    image: semiFinishedImage,
-    brands: ["POLYRIB V", "POLYRIB H", "POLYRIB P", "PCCLEAR", "KAYLON", "PAKETAL", "DIPRA"],
-  },
-  {
-    tag: "Machine Components",
-    title: "Thermoplastic Machine Components",
-    description:
-      "RIPLA cutting boards, CUTRITE chopping boards, ARETE composite liners, POLYLIMB orthopaedic sheets, strips & profiles, vacuum formed parts and precision machined plastic components - all manufactured in Polyrib's proprietary grades.",
-    href: "",
-    image: machineComponentsImage,
-    brands: ["RIPLA", "CUTRITE", "ARETE", "POLYLIMB", "Strips & Profiles", "Machined Parts"],
-  },
-];
-*/
 const BRAND_QUICK_LINKS = [
   {
     name: "POLYRIB V",
@@ -302,35 +280,6 @@ export default function ProductsPage() {
                 </div>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-14 border-t border-divider">
-        <div className="container max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="font-heading text-xl text-charcoal mb-1">
-              Need a custom specification?
-            </h3>
-            <p className="text-muted-foreground text-sm">
-              Our technical team can advise on material selection and provide
-              custom machined solutions.
-            </p>
-          </div>
-          <div className="flex gap-3 shrink-0">
-            <Link
-              to="/contact"
-              className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-dark transition-colors duration-200 inline-flex items-center gap-2 rounded-lg"
-            >
-              Request Quote <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/tools/material-selector"
-              className="px-5 py-2.5 border border-primary text-charcoal-light text-sm font-semibold hover:border-primary hover:text-primary transition-colors duration-200 rounded-lg"
-            >
-              Material Selector
-            </Link>
           </div>
         </div>
       </section>

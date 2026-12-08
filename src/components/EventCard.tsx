@@ -58,7 +58,7 @@ export default function EventCard({ item }: EventCardProps) {
     <article
       className="
         group relative flex h-full flex-col overflow-hidden
-        rounded-xl border border-border bg-card
+        rounded-3xl border border-border bg-card
         shadow-sm
         transition-all duration-500 ease-out
         hover:-translate-y-1

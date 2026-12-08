@@ -599,7 +599,7 @@ export default function CareersPage() {
             {/* OPEN APPLICATIONS */}
 
             <div
-              className="relative overflow-hidden border p-6 sm:p-8 rounded-2xl"
+              className="relative overflow-hidden border p-6 sm:p-8 rounded-3xl"
               style={{
                 backgroundImage: `url(${whatsappBg})`,
                 backgroundSize: "cover",
@@ -688,7 +688,7 @@ export default function CareersPage() {
               <div
                 key={role.title}
 
-                className="bg-card border border-border p-5 sm:p-6 hover:border-primary/70 transition-all duration-200 group rounded-2xl"
+                className="bg-card border border-border p-5 sm:p-6 hover:border-primary/70 transition-all duration-200 group rounded-3xl"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
                   <div className="flex-1 min-w-0">
@@ -741,7 +741,7 @@ export default function CareersPage() {
 
                     onClick={() => openApplicationForm(role.title)}
 
-                    className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#279ECE] text-white text-sm font-semibold hover:bg-[#279ECE] hover:bg-opacity-80 active:scale-[0.98] transition-all duration-200 rounded-xl shadow-sm"
+                    className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#279ECE] text-white text-sm font-semibold hover:bg-[#279ECE] hover:bg-opacity-80 active:scale-[0.98] transition-all duration-200 rounded-2xl shadow-sm"
                   >
                     Apply Now
                     <ArrowRight className="w-4 h-4" />

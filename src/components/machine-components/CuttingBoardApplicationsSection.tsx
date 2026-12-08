@@ -79,7 +79,7 @@ function ApplicationBox({ title, icon: Icon }: ApplicationBoxProps) {
         transition-all duration-300
         hover:-translate-y-1
         hover:shadow-xl
-        rounded-xl
+        rounded-2xl
       "
     >
       <div className="relative z-10 flex items-center gap-2">
@@ -91,7 +91,7 @@ function ApplicationBox({ title, icon: Icon }: ApplicationBoxProps) {
             bg-[#279ECE]/10
             transition-colors duration-300
             group-hover:bg-[#279ECE]
-            rounded-xl
+            rounded-2xl
           "
         >
           <Icon
@@ -152,7 +152,7 @@ export default function CuttingBoardApplicationsSection() {
           BADGE
           ====================================================== */}
 
-      <div className="mb-3 inline-flex items-center gap-2 rounded-xl border border-[#279ECE]/20 bg-[#279ECE]/10 px-3 py-1.5">
+      <div className="mb-3 inline-flex items-center gap-2 rounded-3xl border border-[#279ECE]/20 bg-[#279ECE]/10 px-3 py-1.5">
         <FileUser className="h-3.5 w-3.5 text-[#276A96]" />
 
         <span className="text-[10px] font-bold uppercase tracking-widest text-[#276A96]">

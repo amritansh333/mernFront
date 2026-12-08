@@ -216,7 +216,7 @@ export default function IndustriesPage() {
                   <Link
                     key={ind._id}
                     to={`/industries/${ind.slug}`}
-                    className="category-card group !grid !grid-rows-[auto_minmax(0,1fr)] h-full min-w-0 overflow-hidden rounded-xl sm:rounded-2xl border border-primary/70 bg-white !p-0 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                    className="category-card group !grid !grid-rows-[auto_minmax(0,1fr)] h-full min-w-0 overflow-hidden rounded-3xl sm:rounded-3xl border border-primary/70 bg-white !p-0 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                   >
                     {/* Industry Image - Edge to Edge, No White Gaps */}
                     <div className="w-full shrink-0 overflow-hidden bg-white p-0 m-0 leading-[0]">
@@ -314,7 +314,7 @@ export default function IndustriesPage() {
                 <Link
                   key={ind._id}
                   to={`/industries/${ind.slug}`}
-                  className="group flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 border border-primary bg-card text-xs sm:text-sm font-medium text-charcoal-light transition-all duration-200 rounded-xl hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 border border-primary bg-card text-xs sm:text-sm font-medium text-charcoal-light transition-all duration-200 rounded-3xl hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   style={{ animationDelay: `${index * 35}ms` }}
                 >
                   <Icon

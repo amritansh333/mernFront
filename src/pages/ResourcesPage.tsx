@@ -184,7 +184,7 @@ export default function ResourcesPage() {
             {CATALOGS.map((doc) => (
               <div
                 key={doc.id}
-                className="product-card flex flex-col group border border-border hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover rounded-xl"
+                className="product-card flex flex-col group border border-border hover:border-primary/40 transition-all duration-300 hover:shadow-card-hover rounded-3xl"
               >
                 {/* Top stripe */}
                 <div className="h-1 w-full bg-primary" />
@@ -226,7 +226,7 @@ export default function ResourcesPage() {
                       setSelectedCatalog(doc);
                       setOpen(true);
                     }}
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-surface-subtle text-charcoal text-xs font-bold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary rounded-xl transition-all duration-200 group/btn"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-surface-subtle text-charcoal text-xs font-bold border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary rounded-2xl transition-all duration-200 group/btn"
                   >
                     <Download className="w-3.5 h-3.5 group-hover/btn:translate-y-0.5 transition-transform duration-200" />
                     Download Now
@@ -253,13 +253,13 @@ export default function ResourcesPage() {
           <div className="flex gap-3 shrink-0">
             <Link
               to="/contact"
-              className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-dark transition-colors duration-200 inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-dark transition-colors duration-200 inline-flex items-center gap-2 rounded-2xl"
             >
               Request a Quote
             </Link>
             <Link
               to="/contact?tab=drawing"
-              className="px-5 py-2.5 border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition-colors duration-200"
+              className="px-5 py-2.5 border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition-colors duration-200 rounded-2xl"
             >
               Send Your Drawing
             </Link>

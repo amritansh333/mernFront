@@ -711,10 +711,10 @@ export default function ProductDetailPage() {
             ) : (
               images.length > 0 && (
                 <>
-                  <div className="relative aspect-[4/3] w-full rounded-2xl border border-[#279ECE]/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(27,95,124,0.12)]">
+                  <div className="relative aspect-[4/3] w-full rounded-3xl border border-[#279ECE]/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(27,95,124,0.12)]">
                     <div
                       ref={galleryRef}
-                      className="product-gallery absolute inset-1.5 overflow-hidden rounded-[0.9rem] border border-[#D8EAF2] bg-[#FBFDFF]"
+                      className="product-gallery absolute inset-1.5 overflow-hidden rounded-3xl border border-[#D8EAF2] bg-[#FBFDFF]"
                       onWheel={handleImageWheel}
                       onPointerDown={handleImagePointerDown}
                       onPointerMove={handleImagePointerMove}

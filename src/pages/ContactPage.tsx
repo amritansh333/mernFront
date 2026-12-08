@@ -114,7 +114,7 @@ export default function ContactPage() {
     (folder) => folder.id === activeContactFolder,
   );
   const tabButtonBase =
-    "inline-flex w-fit items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border transition-all duration-200 rounded-xl whitespace-nowrap";
+    "inline-flex w-fit items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border transition-all duration-200 rounded-2xl whitespace-nowrap";
 
   const pageTexture = {
     backgroundColor: "#FFFFFF",

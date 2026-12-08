@@ -80,7 +80,7 @@ export default function ApplicationsSection({
           return (
             <div
               key={`${application}-${index}`}
-              className="group relative overflow-hidden border border-[#276A96]/10 border-l-4 border-l-[#279ECE] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl rounded-xl bg-white"
+              className="group relative overflow-hidden border border-[#276A96]/10 border-l-4 border-l-[#279ECE] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl rounded-2xl bg-white"
             >
               <div className="relative z-10 flex items-center gap-2">
                 {/* Icon */}

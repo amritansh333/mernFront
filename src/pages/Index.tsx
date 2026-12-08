@@ -783,7 +783,7 @@ function WhyUsSection() {
           </div>
 
           {/* Facility + Animated Cards */}
-          <div className="why-us-layout grid rounded-2xl">
+          <div className="why-us-layout grid rounded-3xl">
             <WhyUsFacility />
 
             <WhyUsCardPanel progress={smoothProgress} />
@@ -954,10 +954,7 @@ function MaterialsSection() {
   const isMobile = columns === 2;
 
   return (
-    <section
-      ref={ref}
-      className="brand-portfolio-section border-y border-divider"
-    >
+    <section ref={ref} className="brand-portfolio-section ">
       <div className="container max-w-7xl mx-auto px-6">
         {/* Keep the heading and link together. */}
         <div className="brand-portfolio-heading flex flex-col md:flex-row md:items-center md:justify-between">
@@ -1280,9 +1277,9 @@ function PolymersSection() {
             </div>
 
             {/* Polymer Compounding Lab */}
-            <div className="polymer-lab-card w-full p-4 sm:p-5 rounded-xl overflow-hidden">
+            <div className="polymer-lab-card w-full p-4 sm:p-5 rounded-3xl overflow-hidden">
               {/* Polymer image */}
-              <div className="w-full overflow-hidden rounded-lg border border-slate-700/60">
+              <div className="w-full overflow-hidden rounded-3xl border border-slate-700/60">
                 <img
                   src={polymerImg}
                   alt="Polymer materials in different colours"
@@ -1379,7 +1376,7 @@ function PolymersSection() {
               <Link
                 key={m.slug}
                 to={`/materials/${m.slug}`}
-                className={`group block text-left p-5 border ${m.cardBorder} ${m.cardHoverBorder} bg-card rounded-xl transition-colors duration-200 ${
+                className={`group block text-left p-5 border ${m.cardBorder} ${m.cardHoverBorder} bg-card rounded-3xl transition-colors duration-200 ${
                   isVisible ? "material-family-card-visible" : ""
                 }`}
                 style={
@@ -1481,7 +1478,7 @@ function IndustriesSection() {
               <Link
                 key={ind.abbr}
                 to={`/industries/${ind.slug}`}
-                className="industries-motion-card group flex items-center gap-2.5 px-4 py-2.5 border border-primary bg-card hover:border-primary hover:text-primary text-sm font-medium text-charcoal-light transition-all duration-200 rounded-xl"
+                className="industries-motion-card group flex items-center gap-2.5 px-4 py-2.5 border border-primary bg-card hover:border-primary hover:text-primary text-sm font-medium text-charcoal-light transition-all duration-200 rounded-2xl"
                 style={
                   {
                     "--industry-index": index,
@@ -1865,7 +1862,7 @@ function PolyribPromiseSection() {
           {promise.map(({ icon: Icon, title, desc }, index) => (
             <div
               key={title}
-              className="promise-bubble-card bg-card border border-primary p-8 text-center group rounded-2xl"
+              className="promise-bubble-card bg-card border border-primary p-8 text-center group rounded-3xl"
               style={
                 {
                   "--promise-delay": `${index * 500}ms`,

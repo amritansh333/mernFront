@@ -64,7 +64,7 @@ export default function SpecificationsSection({
       </h2>
 
       {/* Table */}
-      <div className="overflow-hidden border border-[#276A96]/15 shadow-sm rounded-xl">
+      <div className="overflow-hidden border border-[#276A96]/15 shadow-sm rounded-3xl">
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="bg-gradient-to-r from-[#276A96] to-[#1f5a80]">

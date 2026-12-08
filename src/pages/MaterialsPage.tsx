@@ -168,7 +168,7 @@ export default function MaterialsPage() {
                 {/* CARD */}
                 <button
                   onClick={() => setSelected(isSelected ? null : m.slug)}
-                  className={`group text-left p-5 border-2 transition-all duration-200 rounded-xl ${
+                  className={`group text-left p-5 border-2 transition-all duration-200 rounded-3xl ${
                     isSelected
                       ? "border-primary bg-primary/5 shadow-card"
                       : "border-border bg-card hover:border-primary/40 active:border-primary/60"
@@ -176,7 +176,7 @@ export default function MaterialsPage() {
                 >
                   <div className="flex items-start justify-between mb-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 text-[10px] px-2.5 py-1 font-bold border rounded-2xl ${m.colour}`}
+                      className={`inline-flex items-center gap-1.5 text-[10px] px-2.5 py-1 font-bold border rounded-3xl ${m.colour}`}
                     >
                       <Package className="w-3 h-3 shrink-0" />
                       {m.brand}
@@ -213,7 +213,7 @@ export default function MaterialsPage() {
 
                 {/* INLINE EXPANDED SECTION */}
                 {isSelected && (
-                  <div className="col-span-1 sm:col-span-2 lg:col-span-3 border border border-primary p-8 animate-fade-in rounded-xl bg-white">
+                  <div className="col-span-1 sm:col-span-2 lg:col-span-3 border border border-primary p-8 animate-fade-in rounded-3xl bg-white">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                       <div className="lg:col-span-2">
                         <div className="flex flex-wrap items-start gap-3 mb-4">
@@ -285,7 +285,7 @@ export default function MaterialsPage() {
                       </div>
 
                       <div className="space-y-4">
-                        <div className="bg-card border border-border p-4 rounded-xl">
+                        <div className="bg-card border border-border p-4 rounded-3xl">
                           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                             Temperature Range
                           </p>
@@ -311,7 +311,7 @@ export default function MaterialsPage() {
                           </div>
                         </div>
 
-                        <div className="bg-card border border-border p-4 rounded-xl">
+                        <div className="bg-card border border-border p-4 rounded-3xl">
                           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                             Industries
                           </p>
@@ -332,7 +332,7 @@ export default function MaterialsPage() {
                         <div className="flex flex-col gap-2">
                           <Link
                             to="/contact"
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-dark transition-colors duration-200 rounded-xl"
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-dark transition-colors duration-200 rounded-2xl"
                           >
                             Request Quote for {m.brand}{" "}
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export default function MaterialsPage() {
 
                           <Link
                             to="/resources"
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-border text-xs font-semibold text-charcoal-light hover:border-primary hover:text-primary transition-colors duration-200 rounded-xl"
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-border text-xs font-semibold text-charcoal-light hover:border-primary hover:text-primary transition-colors duration-200 rounded-2xl"
                           >
                             Get Product Brochure
                           </Link>
@@ -355,7 +355,7 @@ export default function MaterialsPage() {
         </div>
 
         {/* CTA */}
-        <div className="mt-12 border border-border p-6 flex flex-col md:flex-row items-center justify-between gap-5 bg-white rounded-xl">
+        <div className="mt-12 border border-border p-6 flex flex-col md:flex-row items-center justify-between gap-5 bg-white rounded-3xl">
           <div>
             <h3 className="font-heading font-semibold text-charcoal mb-1">
               Not sure which grade to specify?
@@ -369,14 +369,14 @@ export default function MaterialsPage() {
           <div className="flex gap-3 shrink-0">
             <Link
               to="/tools/material-selector"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-dark transition-colors duration-200 rounded-xl"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-dark transition-colors duration-200 rounded-2xl"
             >
               Material Selector <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
               to="/contact?tab=quote"
-              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-charcoal-light text-sm font-semibold hover:border-primary hover:text-primary transition-colors duration-200 rounded-xl"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-charcoal-light text-sm font-semibold hover:border-primary hover:text-primary transition-colors duration-200 rounded-2xl"
             >
               Technical Enquiry
             </Link>

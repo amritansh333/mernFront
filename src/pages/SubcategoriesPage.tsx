@@ -296,7 +296,7 @@ export default function SubcategoriesPage() {
               <Link
                 key={sub._id}
                 to={`/products/${categorySlug}/${sub.slug}`}
-                className="product-card block group rounded-xl overflow-hidden"
+                className="product-card block group rounded-3xl overflow-hidden"
               >
                 <SubcategoryImageCarousel
                   image={sub.image}

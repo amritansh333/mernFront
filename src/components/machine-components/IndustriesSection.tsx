@@ -88,7 +88,7 @@ export default function IndustriesSection({
                 transition-all duration-300
                 hover:-translate-y-1
                 hover:shadow-xl
-                rounded-xl
+                rounded-2xl
               "
             >
               <div className="relative z-10 flex items-center gap-2">

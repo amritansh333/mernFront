@@ -932,7 +932,7 @@ export default function MaterialSelectorPage() {
                       <button
                         key={t.id}
                         onClick={() => setTempId(t.id)}
-                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-xl ${
+                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-3xl ${
                           tempId === t.id
                             ? "border-primary bg-primary/5"
                             : "border-border bg-card hover:border-primary/40"
@@ -1002,7 +1002,7 @@ export default function MaterialSelectorPage() {
                       <button
                         key={c.id}
                         onClick={() => toggleChem(c.id)}
-                        className={`text-left p-4 min-w-0 border-2 transition-all duration-200 rounded-xl ${
+                        className={`text-left p-4 min-w-0 border-2 transition-all duration-200 rounded-3xl ${
                           isSelected
                             ? "border-primary bg-primary/5"
                             : "border-border bg-card hover:border-primary/40"
@@ -1067,7 +1067,7 @@ export default function MaterialSelectorPage() {
                       <button
                         key={l.id}
                         onClick={() => setLoadId(l.id)}
-                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-xl ${
+                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-3xl ${
                           isSelected
                             ? "border-primary bg-primary/5"
                             : "border-border bg-card hover:border-primary/40"
@@ -1134,7 +1134,7 @@ export default function MaterialSelectorPage() {
                       <button
                         key={industry.slug}
                         onClick={() => setIndustryId(industry.slug)}
-                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-xl ${
+                        className={`text-left p-4 sm:p-5 min-w-0 border-2 transition-all duration-200 rounded-3xl ${
                           isSelected
                             ? "border-primary bg-primary/5"
                             : "border-border bg-card hover:border-primary/40"
@@ -1240,7 +1240,7 @@ export default function MaterialSelectorPage() {
           <div className="animate-fade-in">
             {/* Summary bar */}
 
-            <div className="bg-primary/5 border border-primary/20 p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-xl">
+            <div className="bg-primary/5 border border-primary/20 p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-3xl">
               <div className="flex flex-wrap gap-3 text-xs min-w-0">
                 <span className="flex items-center gap-1.5 text-charcoal-light">
                   <Thermometer className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -1300,7 +1300,7 @@ export default function MaterialSelectorPage() {
                   return (
                     <div
                       key={mat.id}
-                      className={`border p-4 sm:p-6 transition-all duration-200 hover:shadow-card rounded-xl ${
+                      className={`border p-4 sm:p-6 transition-all duration-200 hover:shadow-card rounded-3xl ${
                         i === 0
                           ? "border-primary/40 bg-primary/3"
                           : "border-border bg-card"
@@ -1471,7 +1471,7 @@ export default function MaterialSelectorPage() {
 
             {/* Disclaimer */}
 
-            <div className="mt-8 sm:mt-10 p-4 sm:p-5 bg-surface-subtle border border-divider rounded-xl">
+            <div className="mt-8 sm:mt-10 p-4 sm:p-5 bg-surface-subtle border border-divider rounded-3xl">
               <p className="text-xs text-muted-foreground leading-relaxed">
                 <strong className="text-charcoal">Disclaimer:</strong> This tool
                 provides general material guidance based on typical property

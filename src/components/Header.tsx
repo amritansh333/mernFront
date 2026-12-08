@@ -531,7 +531,7 @@ export function Header() {
                     )
                   }
                   aria-expanded={openDropdown === item.label}
-                  className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-primary rounded-xl ${
+                  className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-primary rounded-3xl ${
                     openDropdown === item.label
                       ? "text-primary"
                       : location.pathname.startsWith(item.href || "__") ||
@@ -571,7 +571,7 @@ export function Header() {
 
                 {/* Standard Dropdown */}
                 {item.children && openDropdown === item.label && (
-                  <div className="absolute top-full left-0 mt-1 w-64 max-h-[75vh] overflow-y-auto bg-card border border-border shadow-card-hover z-50 rounded-xl">
+                  <div className="absolute top-full left-0 mt-1 w-64 max-h-[75vh] overflow-y-auto bg-card border border-border shadow-card-hover z-50 rounded-3xl">
                     {item.children.map((child, index) => {
                       const isLast = index === item.children!.length - 1;
 
@@ -605,7 +605,7 @@ export function Header() {
                 {/* Desktop Products Mega Menu */}
                 {item.megaMenu && openDropdown === item.label && (
                   <div
-                    className="absolute top-full left-0 mt-1 w-[min(520px,calc(100vw-2rem))] max-h-[80vh] overflow-y-auto bg-card border border-border shadow-card-hover z-50 rounded-xl"
+                    className="absolute top-full left-0 mt-1 w-[min(520px,calc(100vw-2rem))] max-h-[80vh] overflow-y-auto bg-card border border-border shadow-card-hover z-50 rounded-3xl"
                     onMouseLeave={() => setOpenProductSubmenu(null)}
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-divider">
@@ -645,7 +645,7 @@ export function Header() {
                                     );
                                   }}
                                 >
-                                  <div className="flex items-center rounded-xl hover:bg-surface-subtle transition-colors duration-150">
+                                  <div className="flex items-center rounded-3xl hover:bg-surface-subtle transition-colors duration-150">
                                     <Link
                                       to={sub.href}
                                       onClick={() => {
@@ -683,7 +683,7 @@ export function Header() {
 
                                   {/* Nested submenu: positioned within the mega menu */}
                                   {hasChildren && isSubmenuOpen && (
-                                    <div className="mt-1 mb-2 ml-2 border-l-2 border-primary/20 bg-surface-subtle rounded-xl">
+                                    <div className="mt-1 mb-2 ml-2 border-l-2 border-primary/20 bg-surface-subtle rounded-3xl">
                                       <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-primary border-b border-divider">
                                         {sub.label}
                                       </div>
@@ -734,7 +734,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               to="/contact?tab=quote"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+              className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
             >
               <PenLine className="h-4 w-4" />
 
@@ -836,7 +836,7 @@ export function Header() {
 
                 {/* Mobile Products Mega Menu */}
                 {item.megaMenu && mobileExpanded === item.label && (
-                  <div className="bg-white rounded-xl">
+                  <div className="bg-white rounded-3xl">
                     {item.columns?.map((column) => (
                       <div key={column.heading}>
                         <Link
@@ -925,7 +925,7 @@ export function Header() {
             <div className="pt-4 flex justify-center">
               <Link
                 to="/contact"
-                className="group inline-flex w-fit items-center justify-center gap-2 rounded-xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#279ECE]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+                className="group inline-flex w-fit items-center justify-center gap-2 rounded-2xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#279ECE]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
               >
                 <PenLine className="h-4 w-4" />
 

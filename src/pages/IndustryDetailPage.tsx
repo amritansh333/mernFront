@@ -407,7 +407,7 @@ export default function IndustryDetailPage() {
                     <Link
                       key={`${productName}-${index}`}
                       to={product.path}
-                      className="flex items-center justify-between gap-4 p-4 bg-card border border-primary hover:border-primary/40 hover:shadow-card transition-all duration-200 group rounded-xl"
+                      className="flex items-center justify-between gap-4 p-4 bg-card border border-primary hover:border-primary/40 hover:shadow-card transition-all duration-200 group rounded-3xl"
                     >
                       {productContent}
                     </Link>
@@ -458,7 +458,7 @@ export default function IndustryDetailPage() {
                   type="button"
                   onClick={() => setActiveImage(imageUrl)}
                   aria-label={`Zoom ${data.title || data.name} image ${index + 1}`}
-                  className="group relative block w-full overflow-hidden bg-surface-subtle border border-border text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl border border-primary"
+                  className="group relative block w-full overflow-hidden bg-surface-subtle border border-border text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl border border-primary"
                 >
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
@@ -501,7 +501,7 @@ export default function IndustryDetailPage() {
                   key={ind._id}
                   to={`/industries/${ind.slug}`}
                   aria-current={isCurrentIndustry ? "page" : undefined}
-                  className={`group flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 border bg-card text-xs sm:text-sm font-medium transition-all duration-200 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`group flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 border bg-card text-xs sm:text-sm font-medium transition-all duration-200 rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isCurrentIndustry
                       ? "border-primary text-primary bg-primary/5"
                       : "border-border text-charcoal-light hover:border-primary hover:text-primary"

@@ -214,7 +214,7 @@
   overflow: hidden;
 
   border: 1px solid #9bcde4;
-  border-radius: 14px;
+  border-radius: 28px;
 
   background: #fff;
   box-shadow: none;
@@ -477,9 +477,9 @@
   }
 
   .polyrib-brand-stack .category-card {
-    height: 285px;
-    min-height: 285px;
-    border-radius: 12px;
+    height: 245px;
+    min-height: 245px;
+    border-radius: 28px;
   }
 
   .polyrib-brand-stack .polyrib-brand-image {
@@ -541,8 +541,8 @@
   }
 
   .polyrib-brand-stack .category-card {
-    height: 270px;
-    min-height: 270px;
+    height: 225px;
+    min-height: 225px;
   }
 
   .polyrib-brand-stack .polyrib-brand-image {

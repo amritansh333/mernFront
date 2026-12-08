@@ -246,7 +246,7 @@ function MaterialUsesTable() {
 
         {/* Horizontal scrolling is intentional on small screens so the
             complete table remains readable without shrinking the text. */}
-        <div className="overflow-hidden rounded-xl border border-[#D9E4EA] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-[#D9E4EA] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] border-collapse text-left">
               <thead>
@@ -763,7 +763,7 @@ function TechnicalSpecificationsTable() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-[#D9E4EA] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-[#D9E4EA] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1250px] border-collapse text-left">
               <thead>

@@ -337,7 +337,7 @@ export default function BlogDetailPage() {
 
             {/* Hero image */}
 
-            <div className="overflow-hidden border border-primary bg-card shadow-sm rounded-xl">
+            <div className="overflow-hidden border border-primary bg-card shadow-sm rounded-3xl">
               <div className="aspect-[16/9] sm:aspect-[16/8] overflow-hidden">
                 <img
                   src={post.image}
@@ -380,7 +380,7 @@ export default function BlogDetailPage() {
 
             {/* Key takeaways */}
 
-            <section className="mt-8 sm:mt-10 border border-primary/20 bg-primary/[0.045] p-5 sm:p-7 rounded-xl">
+            <section className="mt-8 sm:mt-10 border border-primary/20 bg-primary/[0.045] p-5 sm:p-7 rounded-3xl">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary text-white rounded-full">
                   <CheckCircle2 className="h-4.5 w-4.5" />
@@ -399,7 +399,7 @@ export default function BlogDetailPage() {
                 {post.keyTakeaways.map((takeaway) => (
                   <div
                     key={takeaway}
-                    className="flex min-w-0 gap-3 border border-border bg-card p-4 rounded-xl"
+                    className="flex min-w-0 gap-3 border border-border bg-card p-4 rounded-3xl"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
 
@@ -505,7 +505,7 @@ export default function BlogDetailPage() {
             <div className="space-y-5">
               {/* Article information */}
 
-              <div className="border border-border bg-card rounded-xl">
+              <div className="border border-border bg-card rounded-3xl">
                 <div className="border-b border-divider px-5 py-4">
                   <p className="section-label">Article Information</p>
 
@@ -561,7 +561,7 @@ export default function BlogDetailPage() {
 
               {/* On this page */}
 
-              <div className="hidden lg:block border border-border bg-card rounded-xl">
+              <div className="hidden lg:block border border-border bg-card rounded-3xl">
                 <div className="border-b border-divider px-5 py-4">
                   <p className="section-label">On This Page</p>
                 </div>
@@ -588,7 +588,7 @@ export default function BlogDetailPage() {
 
               {/* Technical enquiry CTA */}
 
-              <div className="relative overflow-hidden border border-primary/20 bg-[#edf9fd] p-5 sm:p-6 rounded-xl">
+              <div className="relative overflow-hidden border border-primary/20 bg-[#edf9fd] p-5 sm:p-6 rounded-3xl">
                 <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-primary/10" />
 
                 <div className="relative">
@@ -613,7 +613,7 @@ export default function BlogDetailPage() {
 
                   <Link
                     to="/contact?tab=quote"
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark rounded-xl"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark rounded-2xl"
                   >
                     Technical Enquiry
                     <ArrowRight className="h-4 w-4" />
@@ -652,7 +652,7 @@ export default function BlogDetailPage() {
                 <Link
                   key={related.slug}
                   to={`/blog/${related.slug}`}
-                  className="product-card group flex min-w-0 flex-col rounded-xl"
+                  className="product-card group flex min-w-0 flex-col rounded-3xl"
                 >
                   <div className="aspect-video overflow-hidden">
                     <img

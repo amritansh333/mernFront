@@ -137,7 +137,7 @@ export default function BlogPage() {
                 type="button"
                 onClick={() => setActiveFilter(filter)}
                 disabled={loading}
-                className={`px-4 py-1.5 text-sm font-semibold border transition-all duration-200 rounded-xl ${
+                className={`px-4 py-1.5 text-sm font-semibold border transition-all duration-200 rounded-3xl ${
                   activeFilter === filter
                     ? "border-primary bg-primary text-white"
                     : "border-border bg-card text-charcoal-light hover:border-primary hover:text-primary"
@@ -242,7 +242,7 @@ export default function BlogPage() {
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="product-card flex flex-col group rounded-xl"
+                className="product-card flex flex-col group rounded-3xl"
               >
                 {/* =================================================
                     IMAGE

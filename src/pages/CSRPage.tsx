@@ -259,7 +259,7 @@ export default function CSRPage() {
 
               {/* SLIDER */}
 
-              <div className="relative h-[380px] overflow-hidden shadow-xl rounded-2xl csr-slider">
+              <div className="relative h-[380px] overflow-hidden shadow-xl rounded-3xl csr-slider">
                 {csrImages.map((img, index) => {
                   const offset = index - current;
                   const isActive = index === current;
@@ -273,7 +273,7 @@ export default function CSRPage() {
                         absolute inset-0
                         w-full h-full
                         object-cover
-                        rounded-2xl
+                        rounded-3xl
                         border border-primary
                         transition-transform
                         duration-1000
@@ -377,7 +377,7 @@ export default function CSRPage() {
                   overflow-hidden
                   bg-white
                   border border-primary/20
-                  rounded-2xl
+                  rounded-3xl
                   p-6 md:p-7
                   shadow-sm
                   transition-all duration-300 ease-out
@@ -541,7 +541,7 @@ export default function CSRPage() {
                   shadow-sm
                   p-6
                   text-center
-                  rounded-xl
+                  rounded-3xl
                   transition-all duration-300
                   hover:-translate-y-1
                   hover:shadow-lg
@@ -616,14 +616,14 @@ export default function CSRPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-gray-100 transition-colors duration-200 rounded-xl"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-gray-100 transition-colors duration-200 rounded-2xl"
             >
               Download Report <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-primary-foreground text-sm font-semibold hover:bg-white/10 transition-colors duration-200 rounded-xl"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-primary-foreground text-sm font-semibold hover:bg-white/10 transition-colors duration-200 rounded-2xl"
             >
               Contact Us
             </Link>

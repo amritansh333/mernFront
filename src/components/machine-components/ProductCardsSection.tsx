@@ -234,7 +234,7 @@ function ProductCardItem({
       : "/placeholder-product.jpg";
 
   const wrapperClassName =
-    "group flex flex-col overflow-hidden rounded-sm border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#2BA6D9] hover:shadow-[0_5px_10px_rgba(39,158,206,0.22)] rounded-xl";
+    "group flex flex-col overflow-hidden border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#2BA6D9] hover:shadow-[0_5px_10px_rgba(39,158,206,0.22)] rounded-3xl";
 
   const handleCustomClick = () => {
     onCardClick?.(product);

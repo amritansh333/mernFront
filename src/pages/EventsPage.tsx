@@ -231,7 +231,7 @@ export default function EventsPage() {
         <div
           className="
       flex w-full items-center gap-2
-      rounded-xl border border-border
+      rounded-3xl border border-border
       bg-card p-2 shadow-sm
     "
         >
@@ -255,7 +255,7 @@ export default function EventsPage() {
               aria-label="Search events"
               className="
           h-11 w-full min-w-0
-          rounded-xl border border-transparent
+          rounded-3xl border border-transparent
           bg-surface-subtle
           pl-9 pr-2
           text-xs sm:text-sm
@@ -277,7 +277,7 @@ export default function EventsPage() {
               aria-label="Filter events by year"
               className="
       h-11 w-full appearance-none
-      rounded-xl border border-border
+      rounded-3xl border border-border
       bg-background
       pl-2.5 pr-7
       text-[11px] sm:text-sm

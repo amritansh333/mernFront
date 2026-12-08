@@ -429,7 +429,7 @@ export default function EventDetailPage() {
             {hasEventDetails && (
               <div className="mb-10 grid gap-4 sm:grid-cols-2">
                 {longStartDate && (
-                  <div className="rounded-xl border border-border bg-card p-5">
+                  <div className="rounded-3xl border border-border bg-card p-5">
                     <div className="flex items-start gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <CalendarDays className="h-5 w-5" />
@@ -449,7 +449,7 @@ export default function EventDetailPage() {
                 )}
 
                 {location && (
-                  <div className="rounded-xl border border-border bg-card p-5">
+                  <div className="rounded-3xl border border-border bg-card p-5">
                     <div className="flex items-start gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <MapPin className="h-5 w-5" />
@@ -523,7 +523,7 @@ export default function EventDetailPage() {
                       key={`${image.url}-${index}`}
                       type="button"
                       onClick={() => setActiveImage(index)}
-                      className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-muted text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary border border-primary"
+                      className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary border border-primary"
                       aria-label={`View image ${index + 1}`}
                     >
                       <img
@@ -645,7 +645,7 @@ export default function EventDetailPage() {
           <aside className="min-w-0 lg:sticky lg:top-24">
             {/* Event Details Card */}
 
-            <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_8px_30px_rgba(15,35,55,0.06)]">
+            <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_8px_30px_rgba(15,35,55,0.06)]">
               {/* Header */}
               <div className="relative border-b border-border/70 bg-gradient-to-r from-primary/5 via-surface-subtle to-primary/5 px-5 py-4">
                 <div className="absolute left-0 top-0 h-full w-1 bg-primary" />
@@ -769,7 +769,7 @@ export default function EventDetailPage() {
 
             {/* Meet Khanna Polyrib CTA */}
 
-            <div className="group relative mt-5 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-primary/5 to-card p-5 shadow-[0_4px_20px_rgba(15,35,55,0.04)] transition-all duration-300 hover:border-primary/30 hover:shadow-[0_8px_30px_rgba(39,158,206,0.12)]">
+            <div className="group relative mt-5 overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-primary/5 to-card p-5 shadow-[0_4px_20px_rgba(15,35,55,0.04)] transition-all duration-300 hover:border-primary/30 hover:shadow-[0_8px_30px_rgba(39,158,206,0.12)]">
               {/* Decorative element */}
               <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-all duration-500 group-hover:bg-primary/20" />
 
@@ -836,7 +836,7 @@ export default function EventDetailPage() {
                 <Link
                   key={related.id}
                   to={`/events/${related.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   {related.coverImage && (
                     <div className="aspect-video overflow-hidden rounded-t-xl">

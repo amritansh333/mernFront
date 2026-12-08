@@ -58,7 +58,7 @@ export default function StickyProductActions({
         <Link
           to={quoteUrl}
           state={quoteState}
-          className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-1 text-center text-[10px] font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/20 active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
+          className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-1 text-center text-[10px] font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/20 active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
         >
           <span>Request a Quote</span>
           <PenLine className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
@@ -68,7 +68,7 @@ export default function StickyProductActions({
           <a
             href="#downloads"
             onClick={scrollToDownloads}
-            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
+            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
           >
             <span>Get Product Brochure</span>
             <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
@@ -78,7 +78,7 @@ export default function StickyProductActions({
             href={productPdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
+            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
           >
             <span>Get Product Brochure</span>
             <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
@@ -95,7 +95,7 @@ export default function StickyProductActions({
           className="group inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#25D366]/70 bg-white px-1 text-center text-[10px] font-bold text-[#15803d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25D366]/30 hover:bg-[rgba(37,211,102,0.08)] hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-2 sm:px-2 sm:text-sm"
           style={{
             backgroundImage: `url(${whatsappBg})`,
-            backgroundSize: "180%",
+            backgroundSize: "240%",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}

@@ -267,7 +267,7 @@ export default function BrandsPage() {
               <Link
                 key={brand._id}
                 to={`/products/${categorySlug}/${subcategorySlug}/${brand.slug}`}
-                className="product-card block group rounded-xl overflow-hidden"
+                className="product-card block group rounded-3xl overflow-hidden"
               >
                 <BrandImageCarousel
                   image={brand.image}
