@@ -1,30 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
-import { useLocation } from "react-router-dom";
 
 const ScrollToTopButton: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [visible, setVisible] = useState<boolean>(false);
-
-  const location = useLocation();
-
-  // Product detail pages:
-  // /products/category/subcategory/brand/product-slug
-  const isProductDetail = /^\/products\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/.test(
-    location.pathname,
-  );
-
-  // Machine component subcategory pages:
-  // /products/thermoplastics-machine-components/strips
-  // /products/thermoplastics-machine-components/profiles
-  // /products/thermoplastics-machine-components/cutting-board
-  const isMachineComponentSubcategory =
-    /^\/products\/thermoplastics-machine-components\/[^/]+$/.test(
-      location.pathname,
-    );
-
-  // Raise the Scroll-to-Top button on pages that have sticky CTAs
-  const hasStickyProductCTAs = isProductDetail || isMachineComponentSubcategory;
+  const [productActionsBottomOffset, setProductActionsBottomOffset] = useState<
+    number | null
+  >(null);
 
   useEffect(() => {
     const handleScroll = (): void => {
@@ -47,6 +29,60 @@ const ScrollToTopButton: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useLayoutEffect(() => {
+    let rafId = 0;
+    let observedActions: HTMLElement | null = null;
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+    const updatePosition = () => {
+      const actions = document.querySelector<HTMLElement>(
+        '[aria-label="Product actions"]',
+      );
+
+      if (actions !== observedActions) {
+        resizeObserver.disconnect();
+        observedActions = actions;
+        if (actions) resizeObserver.observe(actions);
+      }
+
+      if (!actions) {
+        setProductActionsBottomOffset(null);
+        return;
+      }
+
+      const actionsRect = actions.getBoundingClientRect();
+      const gap = 14;
+      const bottomOffset = Math.max(
+        24,
+        window.innerHeight - actionsRect.top + gap,
+      );
+      setProductActionsBottomOffset(bottomOffset);
+    };
+
+    function scheduleUpdate() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updatePosition);
+    }
+
+    updatePosition();
+
+    const mutationObserver = new MutationObserver(scheduleUpdate);
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("orientationchange", scheduleUpdate);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      mutationObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("orientationchange", scheduleUpdate);
+    };
+  }, []);
+
   const scrollToTop = (): void => {
     window.scrollTo({
       top: 0,
@@ -57,19 +93,13 @@ const ScrollToTopButton: React.FC = () => {
   const radius = 22;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (scrollProgress / 100) * circumference;
-
   return (
     <button
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
       className={`
-        fixed z-[50]
-        ${
-          hasStickyProductCTAs
-            ? "bottom-[calc(8.25rem+env(safe-area-inset-bottom))] right-6"
-            : "bottom-6 right-6"
-        }
+        fixed bottom-6 right-6 z-[50]
         w-14 h-14 rounded-full
         flex items-center justify-center
         bg-primary text-white
@@ -78,6 +108,11 @@ const ScrollToTopButton: React.FC = () => {
         hover:scale-110 hover:shadow-xl
         ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}
       `}
+      style={
+        productActionsBottomOffset === null
+          ? undefined
+          : { bottom: `${productActionsBottomOffset}px`, right: "1.5rem" }
+      }
     >
       {/* SVG Progress Ring */}
       <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 56 56">

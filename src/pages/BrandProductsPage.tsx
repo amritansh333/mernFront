@@ -29,7 +29,8 @@ const getNextNumberedImageCandidates = (image: string) => {
   const filename = imagePath.slice(lastSlash + 1);
   const extensionIndex = filename.lastIndexOf(".");
   const extension = extensionIndex > 0 ? filename.slice(extensionIndex) : "";
-  const stem = extensionIndex > 0 ? filename.slice(0, extensionIndex) : filename;
+  const stem =
+    extensionIndex > 0 ? filename.slice(0, extensionIndex) : filename;
   const numberedSuffix = stem.match(/([_-])(\d+)$/);
   const baseName = numberedSuffix
     ? stem.slice(0, -numberedSuffix[0].length)
@@ -49,10 +50,7 @@ const getImageUrl = (src: string) =>
     ? `${window.location.protocol}${src}`
     : resolveApiAssetUrl(src);
 
-function ProductImageCarousel({
-  image,
-  name,
-}: ProductImageCarouselProps) {
+function ProductImageCarousel({ image, name }: ProductImageCarouselProps) {
   const [galleryImages, setGalleryImages] = useState<string[]>(() =>
     image ? [image] : [],
   );
@@ -142,7 +140,9 @@ function ProductImageCarousel({
           aria-hidden={index !== activeIndex}
           loading={index === 0 ? "eager" : "lazy"}
           onError={() => {
-            setGalleryImages((current) => current.filter((item) => item !== src));
+            setGalleryImages((current) =>
+              current.filter((item) => item !== src),
+            );
             setActiveIndex((current) =>
               index < current
                 ? current - 1

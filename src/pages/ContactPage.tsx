@@ -121,21 +121,30 @@ export default function ContactPage() {
                 type="button"
                 onClick={() => handleTabChange("quote")}
                 aria-pressed={activeTab === "quote"}
-                className={`${tabButtonBase} ${activeTab === "quote" ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20" : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"}`}
+                className={`group ${tabButtonBase} transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
+                  activeTab === "quote"
+                    ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20"
+                    : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+                }`}
               >
                 <PenLine className="w-4 h-4" />
                 <span>Request a Quote</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
               </button>
+
               <button
                 type="button"
                 onClick={() => handleTabChange("drawing")}
                 aria-pressed={activeTab === "drawing"}
-                className={`${tabButtonBase} ${activeTab === "drawing" ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20" : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"}`}
+                className={`group ${tabButtonBase} transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
+                  activeTab === "drawing"
+                    ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20"
+                    : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+                }`}
               >
                 <FileUp className="w-4 h-4" />
                 <span>Send Your Drawing</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
               </button>
             </div>
           </div>

@@ -26,6 +26,11 @@ import { buildMachineComponentBreadcrumbs } from "@/lib/machineComponentBreadcru
 import PCClearBasePlateLouversSection from "@/components/machine-components/PCClearBasePlateLouversSection";
 
 import { resolveApiAssetUrl } from "@/lib/assetUrl";
+import StickyProductActions from "@/components/product/StickyProductActions";
+
+const MACHINE_COMPONENTS_WHATSAPP_MESSAGE =
+  "Hello Polyrib Team, I would like to know more about your products and services.";
+const MACHINE_COMPONENTS_WHATSAPP_URL = `https://wa.me/919936794816?text=${encodeURIComponent(MACHINE_COMPONENTS_WHATSAPP_MESSAGE)}`;
 
 export default function MachineComponentsPage() {
   const {
@@ -302,6 +307,13 @@ export default function MachineComponentsPage() {
             </div>
           </section>
         </div>
+        <StickyProductActions
+          productType="machine-components"
+          quoteUrl="/contact"
+          whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
+          downloadTarget="downloads"
+          layout="sidebar"
+        />
       </main>
     );
   }
@@ -574,7 +586,10 @@ export default function MachineComponentsPage() {
             )}
 
             {selectedProduct?.slug !== "thermoplastics-machine-components" && (
-              <div className="mx-auto max-w-7xl px-5 pb-6 lg:px-10">
+              <div
+                id="downloads"
+                className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-6 lg:px-10"
+              >
                 <DocumentationCTA
                   title={selectedProduct?.name}
                   productId={selectedProduct?._id}
@@ -586,6 +601,13 @@ export default function MachineComponentsPage() {
           </div>
         </section>
       </div>
+      <StickyProductActions
+        productType="machine-components"
+        quoteUrl="/contact"
+        whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
+        downloadTarget="downloads"
+        layout="sidebar"
+      />
     </main>
   );
 }
