@@ -296,77 +296,77 @@ export default function ResourcesPage() {
               className="relative w-full max-w-md rounded-2xl bg-white p-6"
               onClick={(event) => event.stopPropagation()}
             >
-            {/* Close */}
-            <button
-              onClick={() => setOpen(false)}
-              className="absolute top-3 right-3 text-gray-500"
-              aria-label="Close catalogue request modal"
-            >
-              ✕
-            </button>
-
-            {/* Title */}
-            <h2
-              id="catalogue-modal-title"
-              className="text-xl font-semibold text-center mb-2"
-            >
-              Get Catalogue
-            </h2>
-            <p className="text-sm text-center text-primary mb-6">
-              Fill in your details to access the catalog
-            </p>
-
-            {/* FORM */}
-            <form onSubmit={handleDownload} className="space-y-4">
-              <input
-                type="text"
-                placeholder="Enter your full name"
-                required
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                className="w-full border p-3  text-primary rounded-lg"
-              />
-
-              <input
-                type="text"
-                placeholder="+91 XXXXX XXXXX"
-                required
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-                className="w-full border p-3 text-primary rounded-lg"
-              />
-
-              <input
-                type="email"
-                placeholder="you@company.com"
-                required
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                className="w-full border p-3 text-primary  rounded-lg"
-              />
-
-              <textarea
-                placeholder="Any specific requirements?"
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                className="w-full border p-3 text-primary  rounded-lg"
-              />
-
+              {/* Close */}
               <button
-                type="submit"
-                className="w-full bg-primary text-white py-3 rounded-lg font-semibold"
+                onClick={() => setOpen(false)}
+                className="absolute top-3 right-3 text-gray-500"
+                aria-label="Close catalogue request modal"
               >
-                Get Catalog Download
+                ✕
               </button>
-            </form>
+
+              {/* Title */}
+              <h2
+                id="catalogue-modal-title"
+                className="text-xl font-semibold text-center mb-2"
+              >
+                Get Catalogue
+              </h2>
+              <p className="text-sm text-center text-primary mb-6">
+                Fill in your details to access the catalog
+              </p>
+
+              {/* FORM */}
+              <form onSubmit={handleDownload} className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  required
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                  className="w-full border p-3  text-primary rounded-lg"
+                />
+
+                <input
+                  type="text"
+                  placeholder="+91 XXXXX XXXXX"
+                  required
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
+                  className="w-full border p-3 text-primary rounded-lg"
+                />
+
+                <input
+                  type="email"
+                  placeholder="you@company.com"
+                  required
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  className="w-full border p-3 text-primary  rounded-lg"
+                />
+
+                <textarea
+                  placeholder="Any specific requirements?"
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className="w-full border p-3 text-primary  rounded-lg"
+                />
+
+                <button
+                  type="submit"
+                  className="w-full bg-primary text-white py-3 rounded-lg font-semibold"
+                >
+                  Get Catalog Download
+                </button>
+              </form>
             </div>
           </div>
         </OverlayPortal>

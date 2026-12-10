@@ -896,37 +896,37 @@ export default function EventDetailPage() {
               <X className="h-5 w-5" />
             </button>
 
-          {gallery.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
 
-                  setActiveImage(
-                    (activeImage - 1 + gallery.length) % gallery.length,
-                  );
-                }}
-                className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:left-6"
-                aria-label="Previous image"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </button>
+                    setActiveImage(
+                      (activeImage - 1 + gallery.length) % gallery.length,
+                    );
+                  }}
+                  className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:left-6"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
 
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
 
-                  setActiveImage((activeImage + 1) % gallery.length);
-                }}
-                className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:right-6"
-                aria-label="Next image"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </button>
-            </>
-          )}
+                    setActiveImage((activeImage + 1) % gallery.length);
+                  }}
+                  className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:right-6"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </>
+            )}
 
             <div
               className="flex max-h-[90vh] max-w-[92vw] flex-col"
@@ -942,17 +942,17 @@ export default function EventDetailPage() {
                 className="max-h-[78vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
               />
 
-            {(currentGalleryItem.caption || gallery.length > 1) && (
-              <div className="mt-4 flex items-center justify-between gap-4 text-white">
-                <p className="text-sm text-white/80">
-                  {currentGalleryItem.caption}
-                </p>
+              {(currentGalleryItem.caption || gallery.length > 1) && (
+                <div className="mt-4 flex items-center justify-between gap-4 text-white">
+                  <p className="text-sm text-white/80">
+                    {currentGalleryItem.caption}
+                  </p>
 
-                <span className="shrink-0 text-xs text-white/60">
-                  {activeImage + 1} / {gallery.length}
-                </span>
-              </div>
-            )}
+                  <span className="shrink-0 text-xs text-white/60">
+                    {activeImage + 1} / {gallery.length}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </OverlayPortal>

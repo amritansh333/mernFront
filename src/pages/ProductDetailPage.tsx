@@ -1343,139 +1343,139 @@ export default function ProductDetailPage() {
               className="flex min-h-0 flex-1 flex-col"
               onClick={(event) => event.stopPropagation()}
             >
-            <header className="flex shrink-0 items-center justify-between gap-4 pb-3">
-              <p className="min-w-0 truncate text-sm font-medium text-white/85">
-                {product.name}
-                {galleryImages.length > 1 &&
-                  ` · ${currentImage + 1} of ${galleryImages.length}`}
-              </p>
-              <button
-                ref={lightboxCloseRef}
-                type="button"
-                onClick={() => setIsLightboxOpen(false)}
-                aria-label="Close image viewer"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg transition hover:scale-105 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#69C4E8]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </header>
+              <header className="flex shrink-0 items-center justify-between gap-4 pb-3">
+                <p className="min-w-0 truncate text-sm font-medium text-white/85">
+                  {product.name}
+                  {galleryImages.length > 1 &&
+                    ` · ${currentImage + 1} of ${galleryImages.length}`}
+                </p>
+                <button
+                  ref={lightboxCloseRef}
+                  type="button"
+                  onClick={() => setIsLightboxOpen(false)}
+                  aria-label="Close image viewer"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg transition hover:scale-105 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#69C4E8]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </header>
 
-            <div
-              className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl"
-              onWheel={handleImageWheel}
-              onPointerDown={handleImagePointerDown}
-              onPointerMove={handleImagePointerMove}
-              onPointerUp={handleImagePointerEnd}
-              onPointerCancel={handleImagePointerEnd}
-              style={{
-                touchAction:
-                  zoomScale > 1 || isImagePointerActive ? "none" : "pan-y",
-              }}
-            >
-              <img
-                key={activeImage}
-                src={activeImageUrl}
-                alt={`${product.name} - image ${currentImage + 1}`}
-                className="max-h-full max-w-full object-contain"
+              <div
+                className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl"
+                onWheel={handleImageWheel}
+                onPointerDown={handleImagePointerDown}
+                onPointerMove={handleImagePointerMove}
+                onPointerUp={handleImagePointerEnd}
+                onPointerCancel={handleImagePointerEnd}
                 style={{
-                  transform: `scale(${zoomScale})`,
-                  transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                  transition: reduceMotion
-                    ? "none"
-                    : "transform 180ms ease-out",
+                  touchAction:
+                    zoomScale > 1 || isImagePointerActive ? "none" : "pan-y",
                 }}
-                loading="eager"
-                decoding="async"
-                onError={() => {
-                  if (activeImage) {
-                    setFailedImages((current) =>
-                      new Set(current).add(activeImage),
-                    );
-                  }
-                }}
-              />
+              >
+                <img
+                  key={activeImage}
+                  src={activeImageUrl}
+                  alt={`${product.name} - image ${currentImage + 1}`}
+                  className="max-h-full max-w-full object-contain"
+                  style={{
+                    transform: `scale(${zoomScale})`,
+                    transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                    transition: reduceMotion
+                      ? "none"
+                      : "transform 180ms ease-out",
+                  }}
+                  loading="eager"
+                  decoding="async"
+                  onError={() => {
+                    if (activeImage) {
+                      setFailedImages((current) =>
+                        new Set(current).add(activeImage),
+                      );
+                    }
+                  }}
+                />
+
+                {galleryImages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={prevImage}
+                      aria-label="Previous product image"
+                      className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:left-4 sm:h-12 sm:w-12"
+                    >
+                      <ChevronLeft className="h-6 w-6" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextImage}
+                      aria-label="Next product image"
+                      className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:right-4 sm:h-12 sm:w-12"
+                    >
+                      <ChevronRight className="h-6 w-6" />
+                    </button>
+                  </>
+                )}
+
+                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-xl border border-white/15 bg-slate-900/70 p-1 shadow-lg backdrop-blur-md">
+                  <button
+                    type="button"
+                    onClick={() => updateZoom(0.5)}
+                    aria-label="Zoom in"
+                    disabled={zoomScale >= 3}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                  >
+                    <ZoomIn className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateZoom(-0.5)}
+                    aria-label="Zoom out"
+                    disabled={zoomScale <= 1}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                  >
+                    <ZoomOut className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setZoomScale(1);
+                      setZoomOrigin({ x: 50, y: 50 });
+                    }}
+                    aria-label="Reset image zoom"
+                    disabled={zoomScale === 1}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
 
               {galleryImages.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={prevImage}
-                    aria-label="Previous product image"
-                    className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:left-4 sm:h-12 sm:w-12"
-                  >
-                    <ChevronLeft className="h-6 w-6" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextImage}
-                    aria-label="Next product image"
-                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white/25 sm:right-4 sm:h-12 sm:w-12"
-                  >
-                    <ChevronRight className="h-6 w-6" />
-                  </button>
-                </>
-              )}
-
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-xl border border-white/15 bg-slate-900/70 p-1 shadow-lg backdrop-blur-md">
-                <button
-                  type="button"
-                  onClick={() => updateZoom(0.5)}
-                  aria-label="Zoom in"
-                  disabled={zoomScale >= 3}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
-                >
-                  <ZoomIn className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => updateZoom(-0.5)}
-                  aria-label="Zoom out"
-                  disabled={zoomScale <= 1}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
-                >
-                  <ZoomOut className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setZoomScale(1);
-                    setZoomOrigin({ x: 50, y: 50 });
-                  }}
-                  aria-label="Reset image zoom"
-                  disabled={zoomScale === 1}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 disabled:opacity-40"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {galleryImages.length > 1 && (
-              <div className="mx-auto mt-3 w-full max-w-[360px] shrink-0 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <div className="mx-auto flex w-max gap-2">
-                  {galleryImages.map((src, index) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => selectImage(index)}
-                      aria-label={`Show product image ${index + 1} of ${galleryImages.length}`}
-                      aria-pressed={index === currentImage}
-                      className={`h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 bg-white/10 p-0.5 transition-all duration-200 sm:h-14 sm:w-14 ${
-                        index === currentImage
-                          ? "border-[#279ECE] shadow-[0_0_0_2px_rgba(39,158,206,0.28)]"
-                          : "border-white/30 hover:border-white/70"
-                      }`}
-                    >
-                      <img
-                        src={resolveProductImageUrl(src)}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-full w-full rounded-md object-contain"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
+                <div className="mx-auto mt-3 w-full max-w-[360px] shrink-0 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="mx-auto flex w-max gap-2">
+                    {galleryImages.map((src, index) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => selectImage(index)}
+                        aria-label={`Show product image ${index + 1} of ${galleryImages.length}`}
+                        aria-pressed={index === currentImage}
+                        className={`h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 bg-white/10 p-0.5 transition-all duration-200 sm:h-14 sm:w-14 ${
+                          index === currentImage
+                            ? "border-[#279ECE] shadow-[0_0_0_2px_rgba(39,158,206,0.28)]"
+                            : "border-white/30 hover:border-white/70"
+                        }`}
+                      >
+                        <img
+                          src={resolveProductImageUrl(src)}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-full w-full rounded-md object-contain"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}

@@ -1349,8 +1349,6 @@ export default function MachineComponentSubcategoryPage() {
           }
         </section>
       </div>
-
-      
     </main>
   );
 }

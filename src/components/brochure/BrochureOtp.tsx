@@ -5,6 +5,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 import {
   getBrochureErrorMessage,
   resendOtp,
@@ -204,7 +205,7 @@ export default function BrochureOtp({
               errorMessage ? "brochure-otp-error" : "brochure-otp-help"
             }
             inputMode="numeric"
-            pattern="[0-9]{6}"
+            pattern={REGEXP_ONLY_DIGITS}
           >
             <InputOTPGroup className="w-full justify-between gap-2">
               {Array.from({ length: 6 }).map((_, index) => (
