@@ -234,6 +234,7 @@ export default function QuoteRequestForm({
   return (
     <form
       onSubmit={handleSubmit}
+      autoComplete="on"
       className="border border-primary/40 p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
     >
       <div className="flex items-start gap-3 mb-2">
@@ -251,6 +252,7 @@ export default function QuoteRequestForm({
         </div>
       </div>
       <input
+        id="quote-honeypot"
         type="text"
         name="faxNumber"
         value={honeypot}
@@ -268,18 +270,34 @@ export default function QuoteRequestForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {(
           [
-            ["name", "Full Name", "text", "Full name"],
-            ["company", "Company", "text", "Company name"],
-            ["email", "Email", "email", "Email address"],
-            ["phone", "Phone", "tel", "Mobile / Landline"],
+            ["name", "Full Name", "text", "name", "Full name"],
+            ["company", "Company", "text", "organization", "Company name"],
+            ["email", "Email", "email", "email", "Email address"],
+            ["phone", "Phone", "tel", "tel", "Mobile / Landline"],
           ] as const
-        ).map(([key, label, type, placeholder]) => (
+        ).map(([key, label, type, autoComplete, placeholder]) => (
           <div key={key}>
-            <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+            <label
+              htmlFor={`quote-${key}`}
+              className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+            >
               {label} *
             </label>
             <input
+              id={`quote-${key}`}
+              name={autoComplete}
               type={type}
+              autoComplete={autoComplete}
+              inputMode={type === "tel" ? "tel" : undefined}
+              autoCapitalize={
+                type === "email"
+                  ? "none"
+                  : type === "text"
+                    ? "words"
+                    : undefined
+              }
+              autoCorrect={type === "email" ? "off" : undefined}
+              spellCheck={type !== "email"}
               required
               value={formData[key]}
               onChange={(event) =>
@@ -295,13 +313,18 @@ export default function QuoteRequestForm({
         ))}
       </div>
       <div>
-        <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+        <label
+          htmlFor="quote-product-interest"
+          className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+        >
           Product / Brand of Interest
         </label>
         <div className="relative">
           <div className="relative flex items-center">
             <Search className="absolute left-3 w-4 h-4 text-primary pointer-events-none" />
             <input
+              id="quote-product-interest"
+              name="productInterest"
               type="text"
               value={
                 showProductOptions
@@ -433,10 +456,15 @@ export default function QuoteRequestForm({
         )}
       </div>
       <div>
-        <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+        <label
+          htmlFor="quote-requirement"
+          className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+        >
           Your Requirement *
         </label>
         <textarea
+          id="quote-requirement"
+          name="requirement"
           required
           rows={5}
           value={formData.requirement}

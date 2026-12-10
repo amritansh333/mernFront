@@ -246,6 +246,7 @@ export default function DrawingRequestForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      autoComplete="on"
       className="border border-primary/40 p-5 sm:p-8 space-y-6 rounded-3xl bg-white"
     >
       <div className="flex items-start gap-3 mb-2">
@@ -263,6 +264,7 @@ export default function DrawingRequestForm() {
         </div>
       </div>
       <input
+        id="drawing-honeypot"
         type="text"
         name="faxNumber"
         value={honeypot}
@@ -289,18 +291,34 @@ export default function DrawingRequestForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {(
           [
-            ["name", "Full Name", "text", "Full name"],
-            ["company", "Company", "text", "Company name"],
-            ["email", "Email", "email", "Email address"],
-            ["phone", "Phone", "tel", "Mobile / Landline"],
+            ["name", "Full Name", "text", "name", "Full name"],
+            ["company", "Company", "text", "organization", "Company name"],
+            ["email", "Email", "email", "email", "Email address"],
+            ["phone", "Phone", "tel", "tel", "Mobile / Landline"],
           ] as const
-        ).map(([key, label, type, placeholder]) => (
+        ).map(([key, label, type, autoComplete, placeholder]) => (
           <div key={key}>
-            <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+            <label
+              htmlFor={`drawing-${key}`}
+              className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+            >
               {label} *
             </label>
             <input
+              id={`drawing-${key}`}
+              name={autoComplete}
               type={type}
+              autoComplete={autoComplete}
+              inputMode={type === "tel" ? "tel" : undefined}
+              autoCapitalize={
+                type === "email"
+                  ? "none"
+                  : type === "text"
+                    ? "words"
+                    : undefined
+              }
+              autoCorrect={type === "email" ? "off" : undefined}
+              spellCheck={type !== "email"}
               required
               value={formData[key]}
               onChange={(event) =>
@@ -316,7 +334,10 @@ export default function DrawingRequestForm() {
         ))}
       </div>
       <div>
-        <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+        <label
+          htmlFor="drawing-file"
+          className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+        >
           Upload Drawing / File *{" "}
           <span className="font-normal normal-case text-muted-foreground">
             (PDF, DOCX, PNG, JPG, JPEG — max 10 MB each, up to 5 files)
@@ -340,6 +361,8 @@ export default function DrawingRequestForm() {
           </p>
           <input
             ref={fileRef}
+            id="drawing-file"
+            name="drawings"
             type="file"
             multiple
             accept=".pdf,.docx,.png,.jpg,.jpeg"
@@ -387,10 +410,15 @@ export default function DrawingRequestForm() {
         </div>
       )}
       <div>
-        <label className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider">
+        <label
+          htmlFor="drawing-notes"
+          className="block text-xs font-semibold text-charcoal mb-1.5 uppercase tracking-wider"
+        >
           Additional Notes
         </label>
         <textarea
+          id="drawing-notes"
+          name="notes"
           rows={4}
           value={formData.notes}
           onChange={(event) =>

@@ -132,7 +132,11 @@ export default function BrochureForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-3 space-y-5">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      autoComplete="on"
+      className="mt-3 space-y-5"
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <label htmlFor="brochure-first-name" className={labelClassName}>
@@ -145,8 +149,11 @@ export default function BrochureForm({
             />
             <input
               id="brochure-first-name"
+              name="firstName"
               type="text"
               autoComplete="given-name"
+              autoCapitalize="words"
+              spellCheck={false}
               aria-invalid={Boolean(errors.firstName)}
               aria-describedby={
                 errors.firstName ? "brochure-first-name-error" : undefined
@@ -174,8 +181,11 @@ export default function BrochureForm({
             />
             <input
               id="brochure-last-name"
+              name="lastName"
               type="text"
               autoComplete="family-name"
+              autoCapitalize="words"
+              spellCheck={false}
               aria-invalid={Boolean(errors.lastName)}
               aria-describedby={
                 errors.lastName ? "brochure-last-name-error" : undefined
@@ -199,8 +209,11 @@ export default function BrochureForm({
         </label>
         <input
           id="brochure-company-name"
+          name="organization"
           type="text"
           autoComplete="organization"
+          autoCapitalize="words"
+          spellCheck={false}
           aria-invalid={Boolean(errors.companyName)}
           aria-describedby={
             errors.companyName ? "brochure-company-name-error" : undefined
@@ -227,8 +240,12 @@ export default function BrochureForm({
           />
           <input
             id="brochure-email"
+            name="email"
             type="email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "brochure-email-error" : undefined}
             className={`${fieldClassName} pl-10`}
@@ -244,7 +261,9 @@ export default function BrochureForm({
       </div>
 
       <div>
-        <label className={labelClassName}>Mobile Number</label>
+        <label htmlFor="brochure-mobile-number" className={labelClassName}>
+          Mobile Number
+        </label>
 
         <div className="mt-2">
           <Controller
@@ -257,8 +276,18 @@ export default function BrochureForm({
                 value={field.value}
                 onChange={field.onChange}
                 inputProps={{
+                  id: "brochure-mobile-number",
                   name: field.name,
+                  type: "tel",
                   autoComplete: "tel",
+                  inputMode: "tel",
+                  autoCapitalize: "none",
+                  autoCorrect: "off",
+                  spellCheck: false,
+                  "aria-invalid": Boolean(errors.mobileNumber),
+                  "aria-describedby": errors.mobileNumber
+                    ? "brochure-mobile-number-error"
+                    : undefined,
                 }}
                 containerClass="brochure-phone-container"
                 inputClass="brochure-phone-input"
@@ -271,7 +300,9 @@ export default function BrochureForm({
         </div>
 
         {errors.mobileNumber && (
-          <p className={errorClassName}>{errors.mobileNumber.message}</p>
+          <p id="brochure-mobile-number-error" className={errorClassName}>
+            {errors.mobileNumber.message}
+          </p>
         )}
       </div>
 

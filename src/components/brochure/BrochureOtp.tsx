@@ -187,6 +187,7 @@ export default function BrochureOtp({
         <div ref={otpContainerRef} className="mt-2">
           <InputOTP
             id="brochure-otp"
+            name="otp"
             maxLength={6}
             value={otp}
             onChange={(value) => {
@@ -194,12 +195,16 @@ export default function BrochureOtp({
               setErrorMessage(null);
             }}
             disabled={isVerifying || isResending}
+            autoComplete="one-time-code"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             aria-invalid={Boolean(errorMessage)}
             aria-describedby={
               errorMessage ? "brochure-otp-error" : "brochure-otp-help"
             }
             inputMode="numeric"
-            pattern="[0-9]*"
+            pattern="[0-9]{6}"
           >
             <InputOTPGroup className="w-full justify-between gap-2">
               {Array.from({ length: 6 }).map((_, index) => (
