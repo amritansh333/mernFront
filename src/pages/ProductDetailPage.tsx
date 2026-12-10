@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useLocation, useParams, Navigate } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -53,6 +53,7 @@ import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
 import StickyProductActions from "@/components/product/StickyProductActions";
+import { BrochureModal } from "@/components/brochure";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 const MAX_ADDITIONAL_IMAGES = 12;
@@ -111,6 +112,7 @@ const getIndustryIcon = (slug: string) => {
 
 export default function ProductDetailPage() {
   const { categorySlug, subcategorySlug, brandSlug, productSlug } = useParams();
+  const location = useLocation();
 
   const [brand, setBrand] = useState<Brand | null>(null);
   const [product, setProduct] = useState<Product | null>(null);
@@ -130,6 +132,7 @@ export default function ProductDetailPage() {
   const [isInteractingWithThumbnails, setIsInteractingWithThumbnails] =
     useState(false);
   const [isImagePointerActive, setIsImagePointerActive] = useState(false);
+  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
@@ -276,6 +279,11 @@ export default function ProductDetailPage() {
       }
     : undefined;
   const quoteState = productInterest ? { productInterest } : undefined;
+  const currentRoute = `${location.pathname}${location.search}${location.hash}`;
+  const handleOpenBrochure = useCallback(() => {
+    if (!product?._id || !product.slug) return;
+    setIsBrochureOpen(true);
+  }, [product]);
 
   useEffect(() => {
     setCurrentImage(0);
@@ -677,22 +685,21 @@ export default function ProductDetailPage() {
                   <Link
                     to="/contact"
                     state={quoteState}
-                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-2 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/15 active:translate-y-0"
+                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#279ECE] bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-2 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#279ECE]/15 active:translate-y-0"
                   >
                     <span>Request a Quote</span>
                     <PenLine className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg]" />
                   </Link>
 
                   {product.pdfUrl ? (
-                    <a
-                      href={`${BASE_URL}${product.pdfUrl}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#279ECE] bg-white px-2 text-center text-sm font-semibold text-[#1F7FA8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3FAFD] hover:shadow-sm active:translate-y-0"
+                    <button
+                      type="button"
+                      onClick={handleOpenBrochure}
+                      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#279ECE] bg-white px-2 text-center text-sm font-semibold text-[#1F7FA8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3FAFD] hover:shadow-sm active:translate-y-0"
                     >
                       <span>Get Product Brochure</span>
                       <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
-                    </a>
+                    </button>
                   ) : (
                     <div aria-hidden="true" />
                   )}
@@ -1022,7 +1029,7 @@ export default function ProductDetailPage() {
                     return (
                       <div
                         key={i}
-                        className="group flex min-h-[54px] w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[#279ECE] bg-white px-2 py-3 text-center transition-all duration-200 hover:border-[#1688B9] hover:bg-[#F3FAFD] active:scale-[0.98]"
+                        className="group flex min-h-[54px] w-full min-w-0 items-center justify-center gap-2 rounded-3xl border border-[#279ECE] bg-white px-2 py-3 text-center transition-all duration-200 hover:border-[#1688B9] hover:bg-[#F3FAFD] active:scale-[0.98]"
                       >
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 group-hover:bg-[#DDF2FA] sm:h-10 sm:w-10">
                           <Icon className="h-4 w-4 text-[#279ECE] sm:h-5 sm:w-5" />
@@ -1078,7 +1085,7 @@ export default function ProductDetailPage() {
                   </p>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-primary bg-white">
+                <div className="overflow-hidden rounded-3xl border border-primary bg-white">
                   {Object.entries(product.specifications).map(
                     ([key, value]: [string, string | string[]], index) => {
                       const colorMap: Record<string, string> = {
@@ -1474,11 +1481,22 @@ export default function ProductDetailPage() {
         </div>
       )}
 
+      {product && (
+        <BrochureModal
+          open={isBrochureOpen}
+          onOpenChange={setIsBrochureOpen}
+          productContext={{
+            productId: product._id,
+            productSlug: product.slug,
+            productName: product.name,
+            currentRoute,
+          }}
+        />
+      )}
+
       <StickyProductActions
         productType="semi-finished"
-        productPdfUrl={
-          product.pdfUrl ? `${BASE_URL}${product.pdfUrl}` : undefined
-        }
+        onBrochureClick={product?.pdfUrl ? handleOpenBrochure : undefined}
         quoteUrl="/contact"
         quoteState={quoteState}
         whatsAppUrl={WHATSAPP_URL}

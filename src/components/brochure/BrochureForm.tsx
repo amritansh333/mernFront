@@ -22,6 +22,7 @@ interface BrochureFormProps {
     payload: BrochureSubmissionPayload;
     expiresAt?: string;
     message?: string;
+    otpSessionId?: string;
   }) => void;
 }
 

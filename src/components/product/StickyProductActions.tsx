@@ -8,7 +8,7 @@ import whatsappLogo from "@/assets/whatsapp-logo.svg";
 
 interface StickyProductActionsProps {
   productType: "semi-finished" | "machine-components";
-  productPdfUrl?: string;
+  onBrochureClick?: () => void;
   quoteUrl?: string;
   quoteState?: { productInterest: ProductInterestContext };
   whatsAppUrl: string;
@@ -19,7 +19,7 @@ interface StickyProductActionsProps {
 
 export default function StickyProductActions({
   productType,
-  productPdfUrl,
+  onBrochureClick,
   quoteUrl = "/contact",
   quoteState,
   whatsAppUrl,
@@ -73,16 +73,15 @@ export default function StickyProductActions({
             <span>Get Product Brochure</span>
             <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
           </a>
-        ) : productPdfUrl ? (
-          <a
-            href={productPdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+        ) : onBrochureClick ? (
+          <button
+            type="button"
+            onClick={onBrochureClick}
             className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
           >
             <span>Get Product Brochure</span>
             <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-          </a>
+          </button>
         ) : (
           <div aria-hidden="true" />
         )}
@@ -95,7 +94,7 @@ export default function StickyProductActions({
           className="group inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#25D366]/70 bg-white px-1 text-center text-[10px] font-bold text-[#15803d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#25D366]/30 hover:bg-[rgba(37,211,102,0.08)] hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-2 sm:px-2 sm:text-sm"
           style={{
             backgroundImage: `url(${whatsappBg})`,
-            backgroundSize: "240%",
+            backgroundSize: "200%",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}

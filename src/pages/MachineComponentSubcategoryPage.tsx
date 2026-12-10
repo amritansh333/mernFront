@@ -1347,14 +1347,7 @@ export default function MachineComponentSubcategoryPage() {
         </section>
       </div>
 
-      <StickyProductActions
-        productType="machine-components"
-        quoteUrl="/contact"
-        quoteState={quoteState}
-        whatsAppUrl={WHATSAPP_URL}
-        downloadTarget="downloads"
-        layout="sidebar"
-      />
+      
     </main>
   );
 }

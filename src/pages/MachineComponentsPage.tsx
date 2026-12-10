@@ -627,14 +627,16 @@ export default function MachineComponentsPage() {
           </div>
         </section>
       </div>
-      <StickyProductActions
-        productType="machine-components"
-        quoteUrl="/contact"
-        quoteState={quoteState}
-        whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
-        downloadTarget="downloads"
-        layout="sidebar"
-      />
+      {!isOverviewPage && (
+  <StickyProductActions
+    productType="machine-components"
+    quoteUrl="/contact"
+    quoteState={quoteState}
+    whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
+    downloadTarget="downloads"
+    layout="sidebar"
+  />
+)}
     </main>
   );
 }
