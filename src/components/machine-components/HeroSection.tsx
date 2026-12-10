@@ -19,6 +19,8 @@ import type {
   MachineComponentMaterial,
 } from "@/types/machineComponent";
 import type { ProductInterestContext } from "@/types/product";
+import OverlayPortal from "@/components/overlay/OverlayPortal";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 interface HeroSectionProps {
   title?: string;
   description: string[];
@@ -75,6 +77,8 @@ export default function HeroSection({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+
+  useOverlayLifecycle(isZoomed);
   const galleryImages = useMemo(() => {
     const images = discoveredImages.length
       ? discoveredImages
@@ -196,8 +200,6 @@ export default function HeroSection({
   // Support Escape and arrow-key navigation in the zoomed view.
   useEffect(() => {
     if (!isZoomed) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeZoom();
@@ -210,7 +212,6 @@ export default function HeroSection({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
     };
   }, [isZoomed, closeZoom, showPrevious, showNext]);
   if (!title && !imageUrl) return null;
@@ -473,21 +474,22 @@ export default function HeroSection({
       </div>
       {/* Full-Screen Image Viewer */}
       {isZoomed && activeImage && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title ?? "Product"} image viewer`}
-          onClick={closeZoom}
-        >
-          <button
-            type="button"
+        <OverlayPortal>
+          <div
+            className="fixed inset-0 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title ?? "Product"} image viewer`}
             onClick={closeZoom}
-            aria-label="Close image viewer"
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <X className="h-6 w-6" />
-          </button>
+            <button
+              type="button"
+              onClick={closeZoom}
+              aria-label="Close image viewer"
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X className="h-6 w-6" />
+            </button>
           {galleryImages.length > 1 && (
             <>
               <button
@@ -514,19 +516,20 @@ export default function HeroSection({
               </button>
             </>
           )}
-          <img
-            src={activeImage}
-            alt={`${title ?? "Product"} - enlarged image ${activeIndex + 1}`}
-            onClick={(event) => event.stopPropagation()}
-            className="max-h-[90vh] max-w-full animate-in fade-in zoom-in-95 object-contain duration-200"
-          />
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-4 py-2 text-sm text-white">
-            {activeIndex + 1} / {galleryImages.length}
-            <span className="ml-3 hidden text-white/60 sm:inline">
-              Press ESC to close
-            </span>
+            <img
+              src={activeImage}
+              alt={`${title ?? "Product"} - enlarged image ${activeIndex + 1}`}
+              onClick={(event) => event.stopPropagation()}
+              className="max-h-[90vh] max-w-full animate-in fade-in zoom-in-95 object-contain duration-200"
+            />
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-4 py-2 text-sm text-white">
+              {activeIndex + 1} / {galleryImages.length}
+              <span className="ml-3 hidden text-white/60 sm:inline">
+                Press ESC to close
+              </span>
+            </div>
           </div>
-        </div>
+        </OverlayPortal>
       )}
     </section>
   );

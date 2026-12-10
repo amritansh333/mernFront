@@ -38,6 +38,7 @@ import type {
   MachineComponentValue,
 } from "@/types/machineComponent";
 import type { ProductInterestContext } from "@/types/product";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 const WHATSAPP_NUMBER = "919936794816";
 
@@ -884,6 +885,8 @@ export default function MachineComponentSubcategoryPage() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
+
+  useOverlayLifecycle(isDrawerOpen || isSearchOpen);
 
   const filteredCount = Object.values(machineData?.products ?? {}).filter(
     (product) => product.name.toLowerCase().includes(search.toLowerCase()),

@@ -27,6 +27,8 @@ import {
   fetchNewsEventBySlug,
   type NewsEventDetail,
 } from "@/lib/newsEventsApi";
+import OverlayPortal from "@/components/overlay/OverlayPortal";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 import { resolveApiAssetUrl } from "@/lib/assetUrl";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
@@ -164,6 +166,8 @@ export default function EventDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeImage, setActiveImage] = useState<number | null>(null);
+
+  useOverlayLifecycle(activeImage !== null);
 
   /* =========================================================
      FETCH EVENT
@@ -875,21 +879,22 @@ export default function EventDetailPage() {
       ========================================================= */}
 
       {currentGalleryItem && activeImage !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-          onClick={() => setActiveImage(null)}
-        >
-          <button
-            type="button"
+        <OverlayPortal>
+          <div
+            className="fixed inset-0 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image viewer"
             onClick={() => setActiveImage(null)}
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20"
-            aria-label="Close image viewer"
           >
-            <X className="h-5 w-5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveImage(null)}
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+              aria-label="Close image viewer"
+            >
+              <X className="h-5 w-5" />
+            </button>
 
           {gallery.length > 1 && (
             <>
@@ -923,19 +928,19 @@ export default function EventDetailPage() {
             </>
           )}
 
-          <div
-            className="flex max-h-[90vh] max-w-[92vw] flex-col"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={currentGalleryItem.url}
-              alt={
-                currentGalleryItem.alt ||
-                currentGalleryItem.caption ||
-                item.title
-              }
-              className="max-h-[78vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
-            />
+            <div
+              className="flex max-h-[90vh] max-w-[92vw] flex-col"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <img
+                src={currentGalleryItem.url}
+                alt={
+                  currentGalleryItem.alt ||
+                  currentGalleryItem.caption ||
+                  item.title
+                }
+                className="max-h-[78vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
+              />
 
             {(currentGalleryItem.caption || gallery.length > 1) && (
               <div className="mt-4 flex items-center justify-between gap-4 text-white">
@@ -948,8 +953,9 @@ export default function EventDetailPage() {
                 </span>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </OverlayPortal>
       )}
     </main>
   );

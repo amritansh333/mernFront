@@ -29,6 +29,7 @@ import { resolveApiAssetUrl } from "@/lib/assetUrl";
 import StickyProductActions from "@/components/product/StickyProductActions";
 import { getMachineComponentsRootPath } from "@/lib/product-experience/machineComponentRoutes";
 import { normalizeProductPath } from "@/lib/product-experience/paths";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 const MACHINE_COMPONENTS_WHATSAPP_MESSAGE =
   "Hello Polyrib Team, I would like to know more about your products and services.";
@@ -73,6 +74,8 @@ export default function MachineComponentsPage() {
     useState<BrochureProductContext | null>(null);
   const [search, setSearch] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  useOverlayLifecycle(isDrawerOpen || isSearchOpen);
   const filteredCount = Object.values(machineData?.products ?? {}).filter(
     (product) => product.name.toLowerCase().includes(search.toLowerCase()),
   ).length;

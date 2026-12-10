@@ -45,6 +45,7 @@ export default function StickyProductActions({
 
   return (
     <div
+      data-product-actions
       className={`fixed bottom-0 z-[60] border-t border-white/30 px-3 pb-[calc(env(safe-area-inset-bottom)+0.65rem)] pt-3 shadow-[0_-8px_28px_rgba(31,127,168,0.12)] backdrop-blur-md ${widthClasses}`}
       style={
         sidebarOffset && layout === "sidebar"

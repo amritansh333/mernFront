@@ -27,7 +27,7 @@ interface BrochureFormProps {
 }
 
 const fieldClassName =
-  "h-10 w-full border border-[#C7D9E6] bg-white/85 px-3 text-sm text-[#0F2A3D] shadow-sm outline-none transition-all placeholder:text-[#8CA4B8] focus:border-[#279ECE] focus:bg-white focus:ring-2 focus:ring-[#279ECE]/20";
+  "h-10 w-full border border-[#C7D9E6] bg-white/85 px-3 text-sm text-[#0F2A3D] shadow-sm outline-none transition-all placeholder:text-[#8CA4B8] focus:border-[#279ECE] focus:bg-white focus:ring-2 focus:ring-[#279ECE]/20 rounded-3xl";
 
 const labelClassName = "text-sm font-semibold text-[#0F2A3D]";
 const errorClassName = "mt-1.5 text-xs font-medium text-red-600";
@@ -309,7 +309,7 @@ export default function BrochureForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Get{" "}

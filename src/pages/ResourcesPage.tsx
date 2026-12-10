@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Download, FileText, Package } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import resourcesHeroImage from "@/assets/resources-hero-banner.jpeg";
+import OverlayPortal from "@/components/overlay/OverlayPortal";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 /* ─── Catalog / Brochure cards ────────────────────────── */
 const CATALOGS = [
@@ -98,6 +100,21 @@ export default function ResourcesPage() {
     email: "",
     message: "",
   });
+
+  useOverlayLifecycle(open);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const handleDownload = async (e) => {
     e.preventDefault();
@@ -267,18 +284,32 @@ export default function ResourcesPage() {
         </div>
       </section>
       {open && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 relative">
+        <OverlayPortal>
+          <div
+            className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="catalogue-modal-title"
+            onClick={() => setOpen(false)}
+          >
+            <div
+              className="relative w-full max-w-md rounded-2xl bg-white p-6"
+              onClick={(event) => event.stopPropagation()}
+            >
             {/* Close */}
             <button
               onClick={() => setOpen(false)}
               className="absolute top-3 right-3 text-gray-500"
+              aria-label="Close catalogue request modal"
             >
               ✕
             </button>
 
             {/* Title */}
-            <h2 className="text-xl font-semibold text-center mb-2">
+            <h2
+              id="catalogue-modal-title"
+              className="text-xl font-semibold text-center mb-2"
+            >
               Get Catalogue
             </h2>
             <p className="text-sm text-center text-primary mb-6">
@@ -336,8 +367,9 @@ export default function ResourcesPage() {
                 Get Catalog Download
               </button>
             </form>
+            </div>
           </div>
-        </div>
+        </OverlayPortal>
       )}
     </div>
   );

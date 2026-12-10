@@ -59,6 +59,29 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  :root {
+    --overlay-z-index: 1000;
+    --overlay-content-z-index: 1001;
+    --global-ui-z-index: 60;
+  }
+
+  .overlay-root {
+    position: fixed;
+    inset: 0;
+    z-index: var(--overlay-z-index);
+    pointer-events: none;
+  }
+
+  .overlay-root > * {
+    pointer-events: auto;
+  }
+
+  body[data-overlay-open="true"] .scroll-progress-track,
+  body[data-overlay-open="true"] .floating-cta,
+  body[data-overlay-open="true"] [data-product-actions] {
+    visibility: hidden;
+  }
 }
 
 @layer base {
@@ -3252,7 +3275,7 @@
   left: 0;
   width: 100%;
   height: 4px;
-  z-index: 99999;
+  z-index: var(--global-ui-z-index);
 
   background: rgba(22, 31, 45, 0.12);
 

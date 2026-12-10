@@ -7,6 +7,8 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Link } from "react-router-dom";
+import OverlayPortal from "@/components/overlay/OverlayPortal";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 import {
   ArrowRight,
   ChevronRight,
@@ -1698,6 +1700,21 @@ function CertificationSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [open, setOpen] = useState(false);
 
+  useOverlayLifecycle(open);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -1777,36 +1794,42 @@ function CertificationSection() {
 
       {/* Certificate Modal */}
       {open && (
-        <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center"
-          role="dialog"
-          aria-modal="true"
-          aria-label="ISO 9001:2015 certificate preview"
-        >
-          <button
-            type="button"
-            aria-label="Close certificate preview"
-            className="absolute inset-0 bg-black/40 backdrop-blur-md cursor-default"
+        <OverlayPortal>
+          <div
+            className="fixed inset-0 flex items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label="ISO 9001:2015 certificate preview"
             onClick={() => setOpen(false)}
-          />
-
-          <div className="relative z-[10000] flex justify-center items-center w-full h-full px-4">
+          >
             <button
               type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close certificate"
-              className="absolute top-6 right-6 bg-white rounded-full p-2 shadow-md hover:bg-blue-200 transition-colors"
-            >
-              <X className="w-5 h-5 text-black" />
-            </button>
-
-            <img
-              src={certImg}
-              alt="ISO 9001:2015 certificate"
-              className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-xl"
+              aria-label="Close certificate preview"
+              className="absolute inset-0 bg-black/40 backdrop-blur-md cursor-default"
+              tabIndex={-1}
             />
+
+            <div
+              className="relative z-[var(--overlay-content-z-index)] flex h-full w-full items-center justify-center px-4"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close certificate"
+                className="absolute top-6 right-6 bg-white rounded-full p-2 shadow-md hover:bg-blue-200 transition-colors"
+              >
+                <X className="w-5 h-5 text-black" />
+              </button>
+
+              <img
+                src={certImg}
+                alt="ISO 9001:2015 certificate"
+                className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-xl"
+              />
+            </div>
           </div>
-        </div>
+        </OverlayPortal>
       )}
     </>
   );

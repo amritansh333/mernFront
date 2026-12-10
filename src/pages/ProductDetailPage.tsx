@@ -54,6 +54,8 @@ import LoadingState from "@/components/machine-components/LoadingState";
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
 import StickyProductActions from "@/components/product/StickyProductActions";
 import { BrochureModal } from "@/components/brochure";
+import OverlayPortal from "@/components/overlay/OverlayPortal";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 const MAX_ADDITIONAL_IMAGES = 12;
@@ -139,6 +141,8 @@ export default function ProductDetailPage() {
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const imagePointersRef = useRef(new Map<number, { x: number; y: number }>());
   const previousPinchDistanceRef = useRef<number | null>(null);
+
+  useOverlayLifecycle(isLightboxOpen);
 
   const formatText = (slug?: string) => {
     if (!slug) return "";
@@ -431,8 +435,6 @@ export default function ProductDetailPage() {
   useEffect(() => {
     if (!isLightboxOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     lightboxCloseRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -475,7 +477,6 @@ export default function ProductDetailPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
       previousFocusRef.current?.focus();
     };
   }, [isLightboxOpen]);
@@ -1322,25 +1323,26 @@ export default function ProductDetailPage() {
       )}
 
       {isLightboxOpen && activeImageUrl && (
-        <div
-          ref={lightboxRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${product.name} image viewer`}
-          tabIndex={-1}
-          className="fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-slate-950/95 text-white backdrop-blur-sm"
-          style={{
-            paddingTop: "calc(env(safe-area-inset-top) + 1rem)",
-            paddingRight: "calc(env(safe-area-inset-right) + 1rem)",
-            paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
-            paddingLeft: "calc(env(safe-area-inset-left) + 1rem)",
-          }}
-          onClick={() => setIsLightboxOpen(false)}
-        >
+        <OverlayPortal>
           <div
-            className="flex min-h-0 flex-1 flex-col"
-            onClick={(event) => event.stopPropagation()}
+            ref={lightboxRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${product.name} image viewer`}
+            tabIndex={-1}
+            className="fixed inset-0 flex h-[100dvh] flex-col bg-slate-950/95 text-white backdrop-blur-sm"
+            style={{
+              paddingTop: "calc(env(safe-area-inset-top) + 1rem)",
+              paddingRight: "calc(env(safe-area-inset-right) + 1rem)",
+              paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
+              paddingLeft: "calc(env(safe-area-inset-left) + 1rem)",
+            }}
+            onClick={() => setIsLightboxOpen(false)}
           >
+            <div
+              className="flex min-h-0 flex-1 flex-col"
+              onClick={(event) => event.stopPropagation()}
+            >
             <header className="flex shrink-0 items-center justify-between gap-4 pb-3">
               <p className="min-w-0 truncate text-sm font-medium text-white/85">
                 {product.name}
@@ -1474,11 +1476,12 @@ export default function ProductDetailPage() {
                       />
                     </button>
                   ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
-        </div>
+        </OverlayPortal>
       )}
 
       {product && (

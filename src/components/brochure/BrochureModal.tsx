@@ -14,6 +14,7 @@ import type {
   BrochureProductContext,
   BrochureSubmissionPayload,
 } from "./types";
+import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 interface BrochureModalProps {
   open: boolean;
@@ -43,6 +44,8 @@ export default function BrochureModal({
   const [step, setStep] = useState<BrochureStep>("form");
 
   const [sessionError, setSessionError] = useState<string | null>(null);
+
+  useOverlayLifecycle(open);
 
   useEffect(() => {
     let isCurrent = true;
@@ -121,9 +124,6 @@ export default function BrochureModal({
     if (open) {
       resetBrochureState();
 
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-
       document.body.setAttribute("data-brochure-modal-open", "true");
 
       void authorizeExistingSession();
@@ -131,17 +131,11 @@ export default function BrochureModal({
       setStep("form");
       resetBrochureState();
 
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-
       document.body.removeAttribute("data-brochure-modal-open");
     }
 
     return () => {
       isCurrent = false;
-
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
 
       document.body.removeAttribute("data-brochure-modal-open");
     };
@@ -154,7 +148,7 @@ export default function BrochureModal({
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-50 bg-[#06131D]/55 backdrop-blur-md"
+                className="fixed inset-0 z-[var(--overlay-z-index)] bg-[#06131D]/55 backdrop-blur-md"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -168,7 +162,7 @@ export default function BrochureModal({
             <Dialog.Content asChild forceMount>
               <motion.div
                 className="
-                  fixed inset-0 z-50
+                  fixed inset-0 z-[var(--overlay-content-z-index)]
                   flex items-center justify-center
                   px-5 py-4 sm:px-6 md:p-8
                 "
@@ -201,7 +195,7 @@ export default function BrochureModal({
                     md:max-w-xl lg:max-w-2xl
                     max-h-[92dvh]
                     flex-col overflow-hidden
-                    rounded-none border border-white/45
+                    rounded-3xl border border-white/45
                     bg-white/80
                     shadow-[0_32px_90px_rgba(6,19,29,0.35)]
                     backdrop-blur-2xl
@@ -222,6 +216,7 @@ export default function BrochureModal({
                       focus:outline-none
                       focus:ring-2 focus:ring-[#279ECE]
                       focus:ring-offset-2
+                      rounded-full
                     "
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -245,6 +240,7 @@ export default function BrochureModal({
                           border border-[#279ECE]/25
                           bg-white/75 text-[#279ECE]
                           shadow-lg shadow-[#279ECE]/10
+                          rounded-full
                           sm:flex
                         "
                       >
@@ -260,6 +256,7 @@ export default function BrochureModal({
                             text-[10px] font-bold
                             uppercase tracking-widest
                             text-[#276A96]
+                            rounded-3xl
                           "
                         >
                           <ShieldCheck

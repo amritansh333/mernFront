@@ -24,9 +24,9 @@ interface BrochureOtpProps {
 const labelClassName = "text-sm font-semibold text-[#0F2A3D]";
 const errorClassName = "mt-1.5 text-xs font-medium text-red-600";
 const buttonClassName =
-  "inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl";
 const secondaryButtonClassName =
-  "inline-flex h-11 w-full items-center justify-center gap-2 border border-[#279ECE] bg-white/75 px-5 text-sm font-semibold text-[#279ECE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex h-11 w-full items-center justify-center gap-2 border border-[#279ECE] bg-white/75 px-5 text-sm font-semibold text-[#279ECE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl";
 
 function getInitialCountdown(expiresAt?: string) {
   if (!expiresAt) {
@@ -211,7 +211,7 @@ export default function BrochureOtp({
                 <InputOTPSlot
                   key={index}
                   index={index}
-                  className="h-10 w-10 border border-[#C7D9E6] bg-white/85 text-sm text-[#0F2A3D] shadow-sm first:rounded-none last:rounded-none focus:border-[#279ECE]"
+                  className="h-10 w-10 border border-[#C7D9E6] bg-white/85 text-sm text-[#0F2A3D] shadow-sm rounded-xl first:rounded-xl last:rounded-xl focus:border-[#279ECE]"
                 />
               ))}
             </InputOTPGroup>

@@ -11,7 +11,7 @@
 
   transform: translateY(-50%);
 
-  z-index: 9998;
+  z-index: var(--global-ui-z-index);
 
   display: flex;
   align-items: center;
