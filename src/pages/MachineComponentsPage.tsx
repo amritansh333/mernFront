@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Menu, Search, ArrowRight, Boxes } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import MachineSidebar from "@/components/machine-components/MachineSidebar";
 import type { MachineSidebarNode } from "@/types/machineComponent";
 import ProductRenderer from "@/components/machine-components/ProductRenderer";
 import DocumentationCTA from "@/components/machine-components/DocumentationCTA";
-import { BrochureModal } from "@/components/brochure";
+import { BrochureModal, BrochureUnavailablePopup } from "@/components/brochure";
 import type { BrochureProductContext } from "@/components/brochure/types";
 import LoadingState from "@/components/machine-components/LoadingState";
 import EmptyState from "@/components/machine-components/EmptyState";
@@ -72,6 +72,8 @@ export default function MachineComponentsPage() {
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const [brochureProductContext, setBrochureProductContext] =
     useState<BrochureProductContext | null>(null);
+  const [isBrochureUnavailableOpen, setIsBrochureUnavailableOpen] =
+    useState(false);
   const [search, setSearch] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -228,6 +230,9 @@ export default function MachineComponentsPage() {
 
     setIsDrawerOpen(false);
     setIsSearchOpen(false);
+    setIsBrochureOpen(false);
+    setIsBrochureUnavailableOpen(false);
+    setBrochureProductContext(null);
   }, [selectedSlug]);
 
   // When routed directly to a Ripla product URL, ensure brochure modal opens
@@ -245,37 +250,77 @@ export default function MachineComponentsPage() {
       subCategorySlug === "pop" ||
       subCategorySlug === "pads");
 
-  useEffect(() => {
-    if (!isRiplaBrochureProduct) return;
+  const canonicalSelectedProduct =
+    machineData?.products?.[selectedProduct?.slug || ""];
+  const assignedBrochureId =
+    typeof canonicalSelectedProduct?.brochureId === "string"
+      ? canonicalSelectedProduct.brochureId.trim()
+      : typeof selectedProduct?.brochureId === "string"
+        ? selectedProduct.brochureId.trim()
+        : "";
+  const brochureAvailable =
+    assignedBrochureId.length > 0 &&
+    canonicalSelectedProduct?.hasBrochure !== false &&
+    selectedProduct?.hasBrochure !== false;
 
-    const canonical = machineData?.products?.[selectedProduct?.slug || ""];
+  const handleOpenBrochure = useCallback(() => {
+    if (!selectedProduct) return;
+
+    const canonical = machineData?.products?.[selectedProduct.slug || ""];
+    const brochureId =
+      typeof canonical?.brochureId === "string"
+        ? canonical.brochureId.trim()
+        : typeof selectedProduct.brochureId === "string"
+          ? selectedProduct.brochureId.trim()
+          : "";
+    const hasAssignedBrochure =
+      brochureId.length > 0 &&
+      canonical?.hasBrochure !== false &&
+      selectedProduct.hasBrochure !== false;
+
+    if (!hasAssignedBrochure) {
+      setIsBrochureOpen(false);
+      setIsBrochureUnavailableOpen(true);
+      return;
+    }
+
     const canonicalId =
       canonical?._id ||
+      selectedProduct._id ||
       (canonical as unknown as { id?: string })?.id ||
+      (selectedProduct as unknown as { id?: string })?.id ||
       undefined;
-
     const breadcrumbs = buildMachineComponentBreadcrumbs(
       machineData,
-      selectedProduct?.slug || "",
+      selectedProduct.slug || "",
       location.pathname,
     )
-      .map((b) => b.label)
-      .filter((l) => l && l !== "Home");
-
+      .map((breadcrumb) => breadcrumb.label)
+      .filter((label) => label && label !== "Home");
     const currentRoute = `${location.pathname}${location.search}${location.hash}`;
 
     setBrochureProductContext({
       productId: canonicalId,
-      productSlug: selectedProduct?.slug,
-      productName: selectedProduct?.name,
+      productSlug: selectedProduct.slug,
+      productName: selectedProduct.name,
       breadcrumbLabels:
-        breadcrumbs.length > 0 ? breadcrumbs : [selectedProduct?.name || ""],
+        breadcrumbs.length > 0 ? breadcrumbs : [selectedProduct.name || ""],
       currentRoute,
     });
-
+    setIsBrochureUnavailableOpen(false);
     setIsBrochureOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isRiplaBrochureProduct, selectedProduct?.slug]);
+  }, [
+    location.hash,
+    location.pathname,
+    location.search,
+    machineData,
+    selectedProduct,
+  ]);
+
+  useEffect(() => {
+    if (!isRiplaBrochureProduct) return;
+    handleOpenBrochure();
+  }, [handleOpenBrochure, isRiplaBrochureProduct, selectedProduct?.slug]);
 
   if (loading) return <LoadingState />;
   if (error)
@@ -331,6 +376,11 @@ export default function MachineComponentsPage() {
                   brochureProductContext || { currentRoute: location.pathname }
                 }
               />
+              <BrochureUnavailablePopup
+                open={isBrochureUnavailableOpen}
+                productName={selectedProduct.name || "Product"}
+                onClose={() => setIsBrochureUnavailableOpen(false)}
+              />
             </div>
           </section>
         </div>
@@ -340,6 +390,8 @@ export default function MachineComponentsPage() {
           quoteState={quoteState}
           whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
           downloadTarget="downloads"
+          brochureAvailable={brochureAvailable}
+          onBrochureClick={handleOpenBrochure}
           layout="sidebar"
         />
       </main>
@@ -624,12 +676,35 @@ export default function MachineComponentsPage() {
                   productId={selectedProduct?._id}
                   productSlug={selectedProduct?.slug}
                   productName={selectedProduct?.name}
+                  onBrochureClick={handleOpenBrochure}
                 />
               </div>
             )}
           </div>
         </section>
       </div>
+      {selectedProduct && (
+        <BrochureModal
+          open={isBrochureOpen}
+          onOpenChange={setIsBrochureOpen}
+          productContext={
+            brochureProductContext || {
+              productId: canonicalSelectedProduct?._id || selectedProduct._id,
+              productSlug: selectedProduct.slug,
+              productName: selectedProduct.name,
+              breadcrumbLabels: [selectedProduct.name || ""],
+              currentRoute: `${location.pathname}${location.search}${location.hash}`,
+            }
+          }
+        />
+      )}
+      {selectedProduct && (
+        <BrochureUnavailablePopup
+          open={isBrochureUnavailableOpen}
+          productName={selectedProduct.name || "Product"}
+          onClose={() => setIsBrochureUnavailableOpen(false)}
+        />
+      )}
       {!isOverviewPage && (
         <StickyProductActions
           productType="machine-components"
@@ -637,6 +712,8 @@ export default function MachineComponentsPage() {
           quoteState={quoteState}
           whatsAppUrl={MACHINE_COMPONENTS_WHATSAPP_URL}
           downloadTarget="downloads"
+          brochureAvailable={brochureAvailable}
+          onBrochureClick={handleOpenBrochure}
           layout="sidebar"
         />
       )}

@@ -21,7 +21,9 @@ export interface Product {
   specifications: Record<string, string | string[]>;
   materials?: ProductMaterial[];
   industries?: ProductIndustry[];
-  pdfUrl?: string;
+  brochureId?: string | null;
+  brochureInfo?: { name: string; description?: string } | null;
+  hasBrochure?: boolean;
   image?: string;
 }
 

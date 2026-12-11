@@ -1,15 +1,11 @@
-import { useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
 import { Download } from "lucide-react";
-import { BrochureModal } from "@/components/brochure";
-import { useMachineComponents } from "@/hooks/useMachineComponents";
-import { buildMachineComponentBreadcrumbs } from "@/lib/machineComponentBreadcrumbs";
 
 interface DocumentationCTAProps {
   title?: string;
   productId?: string;
   productSlug?: string;
   productName?: string;
+  onBrochureClick?: () => void;
 }
 
 export default function DocumentationCTA({
@@ -17,24 +13,11 @@ export default function DocumentationCTA({
   productId,
   productSlug,
   productName,
+  onBrochureClick,
 }: DocumentationCTAProps) {
-  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
-  const location = useLocation();
-  const { machineData } = useMachineComponents();
   const displayName = productName ?? title;
-  const currentRoute = `${location.pathname}${location.search}${location.hash}`;
-  const breadcrumbLabels = useMemo(() => {
-    const breadcrumbs = buildMachineComponentBreadcrumbs(
-      machineData,
-      productSlug ?? "",
-      location.pathname,
-    )
-      .map((breadcrumb) => breadcrumb.label)
-      .filter((label) => label && label !== "Home");
-
-    if (breadcrumbs.length > 0) return breadcrumbs;
-    return displayName ? [displayName] : [];
-  }, [displayName, location.pathname, machineData, productSlug]);
+  void productId;
+  void productSlug;
 
   return (
     <>
@@ -49,7 +32,7 @@ export default function DocumentationCTA({
 
             <button
               type="button"
-              onClick={() => setIsBrochureOpen(true)}
+              onClick={onBrochureClick}
               className="
               mt-5
               inline-flex
@@ -94,7 +77,7 @@ export default function DocumentationCTA({
               Click{" "}
               <button
                 type="button"
-                onClick={() => setIsBrochureOpen(true)}
+                onClick={onBrochureClick}
                 className="font-semibold text-[#279ECE] hover:underline hover:underline-offset-4 focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2"
               >
                 Get Product Brochure
@@ -109,18 +92,6 @@ export default function DocumentationCTA({
           </div>
         </div>
       </section>
-
-      <BrochureModal
-        open={isBrochureOpen}
-        onOpenChange={setIsBrochureOpen}
-        productContext={{
-          productId,
-          productSlug,
-          productName: displayName,
-          breadcrumbLabels,
-          currentRoute,
-        }}
-      />
     </>
   );
 }

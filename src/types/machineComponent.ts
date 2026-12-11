@@ -48,6 +48,8 @@ export interface MachineComponentProduct {
   downloads?: MachineComponentDownload[];
   materials?: MachineComponentMaterial[];
   industries?: MachineComponentIndustry[];
+  brochureId?: string | null;
+  hasBrochure?: boolean;
 }
 
 export interface MachineComponentDataDetails {

@@ -9,6 +9,7 @@ import whatsappLogo from "@/assets/whatsapp-logo.svg";
 interface StickyProductActionsProps {
   productType: "semi-finished" | "machine-components";
   onBrochureClick?: () => void;
+  brochureAvailable?: boolean;
   quoteUrl?: string;
   quoteState?: { productInterest: ProductInterestContext };
   whatsAppUrl: string;
@@ -20,6 +21,7 @@ interface StickyProductActionsProps {
 export default function StickyProductActions({
   productType,
   onBrochureClick,
+  brochureAvailable,
   quoteUrl = "/contact",
   quoteState,
   whatsAppUrl,
@@ -65,7 +67,21 @@ export default function StickyProductActions({
           <PenLine className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
         </Link>
 
-        {downloadTarget === "downloads" ? (
+        {onBrochureClick ? (
+          <button
+            type="button"
+            onClick={onBrochureClick}
+            aria-label={
+              brochureAvailable === false
+                ? "Brochure unavailable"
+                : "Get Product Brochure"
+            }
+            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
+          >
+            <span>Get Product Brochure</span>
+            <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+          </button>
+        ) : downloadTarget === "downloads" ? (
           <a
             href="#downloads"
             onClick={scrollToDownloads}
@@ -74,15 +90,6 @@ export default function StickyProductActions({
             <span>Get Product Brochure</span>
             <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
           </a>
-        ) : onBrochureClick ? (
-          <button
-            type="button"
-            onClick={onBrochureClick}
-            className="group inline-flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-[#279ECE] bg-white/80 px-1 text-center text-[10px] font-semibold text-[#1F7FA8] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.99] sm:h-12 sm:gap-1.5 sm:px-2 sm:text-sm"
-          >
-            <span>Get Product Brochure</span>
-            <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-          </button>
         ) : (
           <div aria-hidden="true" />
         )}

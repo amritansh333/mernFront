@@ -53,7 +53,7 @@ import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
 import StickyProductActions from "@/components/product/StickyProductActions";
-import { BrochureModal } from "@/components/brochure";
+import { BrochureModal, BrochureUnavailablePopup } from "@/components/brochure";
 import OverlayPortal from "@/components/overlay/OverlayPortal";
 import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
@@ -135,6 +135,8 @@ export default function ProductDetailPage() {
     useState(false);
   const [isImagePointerActive, setIsImagePointerActive] = useState(false);
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
+  const [isBrochureUnavailableOpen, setIsBrochureUnavailableOpen] =
+    useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
@@ -285,7 +287,16 @@ export default function ProductDetailPage() {
   const quoteState = productInterest ? { productInterest } : undefined;
   const currentRoute = `${location.pathname}${location.search}${location.hash}`;
   const handleOpenBrochure = useCallback(() => {
-    if (!product?._id || !product.slug) return;
+    if (!product) return;
+    if (
+      product.hasBrochure !== true ||
+      typeof product.brochureId !== "string" ||
+      product.brochureId.trim().length === 0
+    ) {
+      setIsBrochureUnavailableOpen(true);
+      return;
+    }
+    if (!product._id || !product.slug) return;
     setIsBrochureOpen(true);
   }, [product]);
 
@@ -692,18 +703,15 @@ export default function ProductDetailPage() {
                     <PenLine className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg]" />
                   </Link>
 
-                  {product.pdfUrl ? (
-                    <button
-                      type="button"
-                      onClick={handleOpenBrochure}
-                      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#279ECE] bg-white px-2 text-center text-sm font-semibold text-[#1F7FA8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3FAFD] hover:shadow-sm active:translate-y-0"
-                    >
-                      <span>Get Product Brochure</span>
-                      <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
-                    </button>
-                  ) : (
-                    <div aria-hidden="true" />
-                  )}
+                  <button
+                    type="button"
+                    onClick={handleOpenBrochure}
+                    aria-label={`Get ${product.name} brochure`}
+                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#279ECE] bg-white px-2 text-center text-sm font-semibold text-[#1F7FA8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3FAFD] hover:shadow-sm active:translate-y-0"
+                  >
+                    <span>Get Product Brochure</span>
+                    <Download className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  </button>
                 </div>
               </div>
             )}
@@ -1497,13 +1505,26 @@ export default function ProductDetailPage() {
         />
       )}
 
+      {product && (
+        <BrochureUnavailablePopup
+          open={isBrochureUnavailableOpen}
+          productName={product.name}
+          onClose={() => setIsBrochureUnavailableOpen(false)}
+        />
+      )}
+
       <StickyProductActions
         productType="semi-finished"
-        onBrochureClick={product?.pdfUrl ? handleOpenBrochure : undefined}
         quoteUrl="/contact"
         quoteState={quoteState}
         whatsAppUrl={WHATSAPP_URL}
         downloadTarget="pdf"
+        brochureAvailable={
+          product?.hasBrochure === true &&
+          typeof product.brochureId === "string" &&
+          product.brochureId.trim().length > 0
+        }
+        onBrochureClick={handleOpenBrochure}
         layout="full"
       />
     </div>
