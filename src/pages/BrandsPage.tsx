@@ -7,7 +7,7 @@ import api from "@/lib/api";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
 import manufacturingImage from "@/assets/csr-slider1.jpeg";
-
+import CustomisedPlasticSheets from "@/components/custom-design-writeup/CustomisedPlasticSheets";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
 function BrandImageCarousel({
@@ -171,6 +171,8 @@ function BrandImageCarousel({
 
 export default function BrandsPage() {
   const { categorySlug, subcategorySlug } = useParams();
+  const isCustomisedSheetsPage =
+    subcategorySlug === "custom-sized-plastic-sheets";
 
   const [brands, setBrands] = useState<Brand[]>([]);
   const [subcategory, setSubcategory] = useState<SubCategory | null>(null);
@@ -184,20 +186,40 @@ export default function BrandsPage() {
   };
 
   useEffect(() => {
+    let cancelled = false;
+
     const load = async () => {
+      setLoading(true);
+
+      // This page uses frontend-only hardcoded content.
+      if (subcategorySlug === "custom-sized-plastic-sheets") {
+        setBrands([]);
+        setSubcategory(null);
+        setLoading(false);
+        return;
+      }
+
       try {
         const res = await api.get(`/brands/by-subcategory/${subcategorySlug}`);
+
+        if (cancelled) return;
 
         setBrands(res.data.brands);
         setSubcategory(res.data.subcategory);
       } catch (err) {
         console.error(err);
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
-    load();
+    void load();
+
+    return () => {
+      cancelled = true;
+    };
   }, [subcategorySlug]);
 
   if (loading) {
@@ -238,7 +260,11 @@ export default function BrandsPage() {
 
       <PageHeroBanner
         eyebrow={`Explore available brands under ${subcategory?.name || formatText(subcategorySlug) || "this"} category. Browse materials, specifications and product ranges offered by this category.`}
-        title={subcategory?.name || formatText(subcategorySlug) || "Products"}
+        title={
+          isCustomisedSheetsPage
+            ? "Customised Plastic Sheets"
+            : subcategory?.name || formatText(subcategorySlug) || "Products"
+        }
         image={heroImageUrl}
         imageAlt="Brand image"
         imagePosition="center center"
@@ -256,46 +282,54 @@ export default function BrandsPage() {
       />
 
       {/* =====================================================
-          CARDS SECTION
-          EXISTING IMPLEMENTATION UNCHANGED
-      ===================================================== */}
+    CUSTOMISED PLASTIC SHEETS WRITEUP
+    FRONTEND ONLY - NO DATABASE/API DEPENDENCY
+===================================================== */}
 
-      <section className="py-14">
-        <div className="container max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {brands.map((brand) => (
-              <Link
-                key={brand._id}
-                to={`/products/${categorySlug}/${subcategorySlug}/${brand.slug}`}
-                className="product-card block group rounded-3xl overflow-hidden"
-              >
-                <BrandImageCarousel
-                  image={brand.image}
-                  slug={brand.slug}
-                  name={brand.name}
-                />
+      {isCustomisedSheetsPage ? (
+        <CustomisedPlasticSheets />
+      ) : (
+        /* =====================================================
+     EXISTING BRAND CARDS
+  ===================================================== */
 
-                <div className="p-5">
-                  <h3 className="font-heading font-bold text-charcoal text-md mb-2 group-hover:text-primary transition-colors duration-200">
-                    {brand.name}
-                  </h3>
+        <section className="py-14">
+          <div className="container max-w-7xl mx-auto px-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {brands.map((brand) => (
+                <Link
+                  key={brand._id}
+                  to={`/products/${categorySlug}/${subcategorySlug}/${brand.slug}`}
+                  className="product-card block group rounded-3xl overflow-hidden"
+                >
+                  <BrandImageCarousel
+                    image={brand.image}
+                    slug={brand.slug}
+                    name={brand.name}
+                  />
 
-                  <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
-                    {brand.description?.[0] || "No description available"}
-                  </p>
+                  <div className="p-5">
+                    <h3 className="font-heading font-bold text-charcoal text-md mb-2 group-hover:text-primary transition-colors duration-200">
+                      {brand.name}
+                    </h3>
 
-                  <div className="cta-link text-xs pt-3 border-t border-divider">
-                    View Products{" "}
-                    <ArrowRight className="w-3.5 h-3.5 explore-arrow" />
+                    <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
+                      {brand.description?.[0] || "No description available"}
+                    </p>
+
+                    <div className="cta-link text-xs pt-3 border-t border-divider">
+                      View Products{" "}
+                      <ArrowRight className="w-3.5 h-3.5 explore-arrow" />
+                    </div>
+
+                    <div className="card-border-bottom mt-3" />
                   </div>
-
-                  <div className="card-border-bottom mt-3" />
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
