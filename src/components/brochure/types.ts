@@ -6,6 +6,10 @@ export interface BrochureProductContext {
   productName?: string;
   breadcrumbLabels?: string[];
   currentRoute: string;
+  sourceType?: "product" | "resources";
+  brochureId?: string;
+  brochureSlug?: string;
+  brochureName?: string;
 }
 
 export const brochureFormSchema = z.object({
@@ -50,4 +54,11 @@ export interface BrochureSubmissionPayload extends BrochureFormValues {
   };
   currentRoute: string;
   submittedAt: string;
+  sourceType: "product" | "resources";
+  sourcePage: string;
+  brochure?: {
+    id?: string;
+    slug?: string;
+    name?: string;
+  };
 }

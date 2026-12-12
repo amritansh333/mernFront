@@ -8,9 +8,34 @@ export interface RequestOtpPayload {
   email: string;
   mobileNumber: string;
   productId?: string;
-  productSlug: string;
+  productSlug?: string;
   productName?: string;
   currentRoute?: string;
+  sourceType?: "product" | "resources";
+  sourcePage?: string;
+  brochureId?: string;
+  brochureSlug?: string;
+  brochureName?: string;
+}
+
+export interface PublicBrochure {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  previewUrl: string;
+  isActive: boolean;
+}
+
+export interface PublicBrochureListResponse {
+  success: boolean;
+  data: PublicBrochure[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    pages: number;
+  };
 }
 
 export interface RequestOtpResponse {
@@ -167,9 +192,19 @@ export async function checkBrochureSession(): Promise<boolean> {
     if (isBrochureAuthError(error)) {
       return false;
     }
-
     throw error;
   }
+}
+
+export async function listPublicBrochures(
+  page = 1,
+  search = "",
+): Promise<PublicBrochureListResponse> {
+  const response = await api.get<PublicBrochureListResponse>(
+    "/brochure/public/brochures",
+    { params: { page, search } },
+  );
+  return response.data;
 }
 
 export async function getBrochureSession(): Promise<BrochureSessionResponse | null> {
@@ -212,6 +247,67 @@ export function getAuthorizedBrochureViewUrl(productSlug: string) {
   const baseUrl = getBrochureApiBaseUrl();
 
   return `${baseUrl}/api/brochure/view/${encodeURIComponent(productSlug)}`;
+}
+
+export function getAuthorizedResourceBrochureViewUrl(brochureSlug: string) {
+  const baseUrl = getBrochureApiBaseUrl();
+  return `${baseUrl}/api/brochure/view/brochure/${encodeURIComponent(brochureSlug)}`;
+}
+
+export async function downloadAuthorizedResourceBrochure(
+  brochureSlug: string,
+  filename?: string,
+) {
+  const baseUrl = getBrochureApiBaseUrl();
+  const eventId =
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const response = await fetch(
+    `${baseUrl}/api/brochure/download/brochure/${encodeURIComponent(brochureSlug)}`,
+    {
+      credentials: "include",
+      headers: { "X-Brochure-Event-Id": eventId },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(
+      response.status === 401 || response.status === 403
+        ? "Your brochure authorization has expired."
+        : "Unable to download the brochure.",
+    );
+  }
+  const blob = await response.blob();
+  if (!blob.size) throw new Error("The brochure PDF is empty.");
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename || `${brochureSlug}-brochure.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
+
+export async function trackAuthorizedResourceBrochureView(
+  brochureSlug: string,
+  eventId: string,
+) {
+  const baseUrl = getBrochureApiBaseUrl();
+  const response = await fetch(
+    `${baseUrl}/api/brochure/view/brochure/${encodeURIComponent(brochureSlug)}/track`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Brochure-Event-Id": eventId,
+      },
+      body: JSON.stringify({ eventId }),
+    },
+  );
+  if (!response.ok) throw new Error("Unable to record the brochure view.");
+  return response.json();
 }
 
 export async function downloadAuthorizedBrochure(

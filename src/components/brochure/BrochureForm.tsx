@@ -72,12 +72,21 @@ export default function BrochureForm({
   }, [initialError, setError]);
 
   const onSubmit = async (values: BrochureFormValues) => {
+    const sourceType = productContext.sourceType || "product";
     const productSlug = productContext.productSlug?.trim();
+    const brochureSlug = productContext.brochureSlug?.trim();
 
-    if (!productSlug) {
+    if (sourceType === "product" && !productSlug) {
       setError("root", {
         type: "manual",
         message: "Brochure download is not available for this product.",
+      });
+      return;
+    }
+    if (sourceType === "resources" && !brochureSlug) {
+      setError("root", {
+        type: "manual",
+        message: "Brochure download is not available.",
       });
       return;
     }
@@ -92,6 +101,17 @@ export default function BrochureForm({
       },
       currentRoute: productContext.currentRoute,
       submittedAt: new Date().toISOString(),
+      sourceType,
+      sourcePage:
+        sourceType === "resources" ? "/resources" : productContext.currentRoute,
+      brochure:
+        sourceType === "resources"
+          ? {
+              id: productContext.brochureId,
+              slug: brochureSlug,
+              name: productContext.brochureName,
+            }
+          : undefined,
     };
 
     try {
@@ -105,6 +125,13 @@ export default function BrochureForm({
         productSlug,
         productName: productContext.productName,
         currentRoute: payload.currentRoute,
+        sourceType,
+        sourcePage: payload.sourcePage,
+        brochureId:
+          sourceType === "resources" ? productContext.brochureId : undefined,
+        brochureSlug: sourceType === "resources" ? brochureSlug : undefined,
+        brochureName:
+          sourceType === "resources" ? productContext.brochureName : undefined,
       });
 
       if (!response.success) {
@@ -313,9 +340,11 @@ export default function BrochureForm({
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Get{" "}
-        {productContext.productName
-          ? `${productContext.productName} Brochure`
-          : "Product Brochure"}
+        {productContext.sourceType === "resources"
+          ? `${productContext.brochureName || "Brochure"}`
+          : productContext.productName
+            ? `${productContext.productName} Brochure`
+            : "Product Brochure"}
       </button>
 
       {errors.root?.message && (

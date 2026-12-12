@@ -44,7 +44,9 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 
 function AppContent() {
   const location = useLocation();
-  const isBrochureViewer = location.pathname.startsWith("/brochure/view/");
+  const isBrochureViewer =
+    location.pathname.startsWith("/brochure/view/") ||
+    location.pathname.startsWith("/brochure/view-resource/");
 
   const [splashComplete, setSplashComplete] = useState(false);
 
@@ -105,6 +107,10 @@ function AppContent() {
         <Routes>
           <Route
             path="/brochure/view/:productSlug"
+            element={<BrochureViewerPage />}
+          />
+          <Route
+            path="/brochure/view-resource/:brochureSlug"
             element={<BrochureViewerPage />}
           />
           {/* Static pages */}

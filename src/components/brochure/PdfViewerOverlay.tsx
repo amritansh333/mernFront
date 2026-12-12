@@ -28,6 +28,9 @@ import {
   checkBrochureSession,
   getAuthorizedBrochureViewUrl,
   trackAuthorizedBrochureView,
+  downloadAuthorizedResourceBrochure,
+  getAuthorizedResourceBrochureViewUrl,
+  trackAuthorizedResourceBrochureView,
 } from "@/lib/brochureApi";
 
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -38,6 +41,7 @@ interface PdfViewerOverlayProps {
   publicLandingUrl?: string;
   onClose: () => void;
   onUnauthorized: () => void;
+  brochureSlug?: string;
 }
 
 interface SearchMatch {
@@ -192,6 +196,7 @@ export default function PdfViewerOverlay({
   publicLandingUrl,
   onClose,
   onUnauthorized,
+  brochureSlug,
 }: PdfViewerOverlayProps) {
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -290,7 +295,9 @@ export default function PdfViewerOverlay({
         }
 
         task = getDocument({
-          url: getAuthorizedBrochureViewUrl(productSlug),
+          url: brochureSlug
+            ? getAuthorizedResourceBrochureViewUrl(brochureSlug)
+            : getAuthorizedBrochureViewUrl(productSlug),
 
           // Send the existing HttpOnly authentication cookie.
           withCredentials: true,
@@ -319,10 +326,13 @@ export default function PdfViewerOverlay({
         setLoading(false);
 
         // Preserve existing view-event tracking.
-        void trackAuthorizedBrochureView(
-          productSlug,
-          viewerEventIdRef.current,
-        ).catch((trackingError) => {
+        const trackPromise = brochureSlug
+          ? trackAuthorizedResourceBrochureView(
+              brochureSlug,
+              viewerEventIdRef.current,
+            )
+          : trackAuthorizedBrochureView(productSlug, viewerEventIdRef.current);
+        void trackPromise.catch((trackingError) => {
           if (
             trackingError instanceof Error &&
             trackingError.message.includes("expired")
@@ -367,7 +377,7 @@ export default function PdfViewerOverlay({
         void task.destroy();
       }
     };
-  }, [productSlug, onUnauthorized]);
+  }, [productSlug, brochureSlug, onUnauthorized]);
 
   // Calculate fit-width and fit-page zoom.
   const calculateFitScales = useCallback(async () => {
@@ -476,10 +486,17 @@ export default function PdfViewerOverlay({
     try {
       setError(null);
 
-      await downloadAuthorizedBrochure(
-        productSlug,
-        `${productSlug}-brochure.pdf`,
-      );
+      if (brochureSlug) {
+        await downloadAuthorizedResourceBrochure(
+          brochureSlug,
+          `${brochureSlug}-brochure.pdf`,
+        );
+      } else {
+        await downloadAuthorizedBrochure(
+          productSlug,
+          `${productSlug}-brochure.pdf`,
+        );
+      }
     } catch (downloadError) {
       if (
         downloadError instanceof Error &&

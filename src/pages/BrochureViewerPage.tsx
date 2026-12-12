@@ -10,11 +10,14 @@ const formatProductName = (slug: string) =>
     .join(" ");
 
 export default function BrochureViewerPage() {
-  const { productSlug = "" } = useParams();
+  const { productSlug = "", brochureSlug = "" } = useParams();
   const navigate = useNavigate();
   const productName = useMemo(
-    () => formatProductName(productSlug) || "Product",
-    [productSlug],
+    () =>
+      brochureSlug
+        ? formatProductName(brochureSlug) || "Brochure"
+        : formatProductName(productSlug) || "Product",
+    [productSlug, brochureSlug],
   );
 
   useEffect(() => {
@@ -30,6 +33,7 @@ export default function BrochureViewerPage() {
     <PdfViewerOverlay
       productName={productName}
       productSlug={productSlug}
+      brochureSlug={brochureSlug || undefined}
       publicLandingUrl={window.location.origin}
       onClose={handleClose}
       onUnauthorized={() => navigate("/", { replace: true })}

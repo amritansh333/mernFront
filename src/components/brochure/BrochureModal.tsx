@@ -63,10 +63,12 @@ export default function BrochureModal({
     };
 
     const authorizeExistingSession = async () => {
+      const sourceType = productContext.sourceType || "product";
       const productSlug = productContext.productSlug?.trim();
+      const brochureSlug = productContext.brochureSlug?.trim();
 
-      if (!productSlug) {
-        returnToForm("Brochure access is not available for this product.");
+      if (sourceType === "resources" ? !brochureSlug : !productSlug) {
+        returnToForm("Brochure access is not available.");
         return;
       }
 
@@ -101,8 +103,9 @@ export default function BrochureModal({
         setSessionError(null);
 
         const viewerUrl =
-          `${window.location.origin}/brochure/view/` +
-          encodeURIComponent(productSlug);
+          sourceType === "resources"
+            ? `${window.location.origin}/brochure/view-resource/${encodeURIComponent(brochureSlug || "")}`
+            : `${window.location.origin}/brochure/view/${encodeURIComponent(productSlug || "")}`;
 
         window.open(viewerUrl, "_blank", "noopener,noreferrer");
 
@@ -139,7 +142,13 @@ export default function BrochureModal({
 
       document.body.removeAttribute("data-brochure-modal-open");
     };
-  }, [open, productContext.productSlug, onOpenChange]);
+  }, [
+    open,
+    productContext.productSlug,
+    productContext.brochureSlug,
+    productContext.sourceType,
+    onOpenChange,
+  ]);
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -276,7 +285,9 @@ export default function BrochureModal({
                         >
                           Get{" "}
                           <span className="text-[#279ECE]">
-                            {productContext.productName}
+                            {productContext.sourceType === "resources"
+                              ? productContext.brochureName
+                              : productContext.productName}
                           </span>{" "}
                           Brochure
                         </Dialog.Title>
@@ -310,17 +321,27 @@ export default function BrochureModal({
                         mobileNumber={otpRequest.payload.mobileNumber}
                         otpSessionId={otpRequest.otpSessionId}
                         productSlug={
-                          otpRequest.payload.product.slug ||
-                          productContext.productSlug ||
-                          ""
+                          otpRequest.payload.sourceType === "resources"
+                            ? otpRequest.payload.brochure?.slug ||
+                              productContext.brochureSlug ||
+                              ""
+                            : otpRequest.payload.product.slug ||
+                              productContext.productSlug ||
+                              ""
                         }
                         expiresAt={otpRequest.expiresAt}
                         message={otpRequest.message}
                         onAuthorized={(viewerWindow) => {
+                          const sourceType =
+                            otpRequest.payload.sourceType || "product";
                           const slug =
-                            otpRequest.payload.product.slug ||
-                            productContext.productSlug ||
-                            "";
+                            sourceType === "resources"
+                              ? otpRequest.payload.brochure?.slug ||
+                                productContext.brochureSlug ||
+                                ""
+                              : otpRequest.payload.product.slug ||
+                                productContext.productSlug ||
+                                "";
 
                           if (!slug) {
                             setSessionError(
@@ -331,8 +352,9 @@ export default function BrochureModal({
                           }
 
                           const viewerUrl =
-                            `${window.location.origin}/brochure/view/` +
-                            encodeURIComponent(slug);
+                            sourceType === "resources"
+                              ? `${window.location.origin}/brochure/view-resource/${encodeURIComponent(slug)}`
+                              : `${window.location.origin}/brochure/view/${encodeURIComponent(slug)}`;
 
                           if (viewerWindow) {
                             viewerWindow.location.href = viewerUrl;
