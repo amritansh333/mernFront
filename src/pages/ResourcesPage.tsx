@@ -180,9 +180,8 @@ export default function ResourcesPage() {
 
   return (
     <div className="min-h-screen bg-white pt-16" style={pageTexture}>
-      \
       <PageHeroBanner
-        eyebrow="Downloadable Resources"
+        eyebrow="Verify with OTP • Access Brochure • Download PDF"
         title="Catalogues"
         highlight="& Resources"
         image={resourcesHeroImage}
@@ -193,9 +192,9 @@ export default function ResourcesPage() {
           { label: "Resources & Downloads" },
         ]}
       />
-      <section className="py-16">
+      <section className="py-6">
         <div className="container mx-auto max-w-7xl px-6">
-          <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
                 <FileText className="h-5 w-5 text-primary" />
@@ -224,24 +223,24 @@ export default function ResourcesPage() {
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder="Search brochures..."
                 aria-label="Search brochures"
-                className="h-11 w-full rounded-2xl border border-primary/40 bg-white pl-10 pr-4 text-sm text-charcoal outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="h-10 w-full rounded-2xl border border-primary/40 bg-white pl-10 pr-4 text-sm text-charcoal outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>
 
           {loading ? (
             <div
-              className="py-20 text-center text-sm text-muted-foreground"
+              className="py-6 text-center text-sm text-muted-foreground"
               role="status"
             >
               Loading brochures...
             </div>
           ) : error ? (
-            <div className="rounded-3xl border border-red-200 bg-red-50 py-12 text-center text-sm text-red-700">
+            <div className="rounded-3xl border border-red-200 bg-red-50 py-6 text-center text-sm text-red-700">
               {error}
             </div>
           ) : brochures.length === 0 ? (
-            <div className="rounded-3xl border border-border bg-white/70 py-16 text-center">
+            <div className="rounded-3xl border border-border bg-white/70 py-6 text-center">
               <FileText className="mx-auto mb-3 h-8 w-8 text-primary" />
 
               <h3 className="font-heading text-lg font-semibold text-charcoal">
@@ -393,7 +392,7 @@ export default function ResourcesPage() {
             </h3>
 
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Send us your engineering drawing and our team will respond within
+              Request a Quote or send us your engineering drawing and our team will respond within
               48 hours.
             </p>
           </div>

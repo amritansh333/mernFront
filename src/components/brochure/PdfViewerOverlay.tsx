@@ -1033,7 +1033,6 @@ export default function PdfViewerOverlay({
                 {/* Continuously rotating loader */}
                 <div className="brochure-loader mb-6">
                   <div className="brochure-loader-ring" />
-                  <div className="brochure-loader-center" />
                 </div>
 
                 <p className="text-sm font-semibold tracking-wide text-[#276A96] sm:text-base">

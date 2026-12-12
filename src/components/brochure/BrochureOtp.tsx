@@ -63,6 +63,7 @@ export default function BrochureOtp({
   const [isVerifying, setIsVerifying] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const otpContainerRef = useRef<HTMLDivElement | null>(null);
+  const verificationInProgressRef = useRef(false);
   const maskedMobileNumber = `+${mobileNumber.slice(0, 2)} ${mobileNumber.slice(2, 5)}***${mobileNumber.slice(-4)}`;
 
   useEffect(() => {
@@ -99,11 +100,16 @@ export default function BrochureOtp({
   }, [countdown]);
 
   const handleVerify = async () => {
+    if (verificationInProgressRef.current) {
+      return;
+    }
+
     if (otp.length !== 6) {
       setErrorMessage("Enter the 6-digit OTP.");
       return;
     }
 
+    verificationInProgressRef.current = true;
     setIsVerifying(true);
     setErrorMessage(null);
     const viewerWindow = window.open("about:blank", "_blank");
@@ -129,11 +135,13 @@ export default function BrochureOtp({
         getBrochureErrorMessage(error, "Network error. Please try again."),
       );
       setIsVerifying(false);
+      verificationInProgressRef.current = false;
       return;
     }
 
     onAuthorized(viewerWindow);
     setIsVerifying(false);
+    verificationInProgressRef.current = false;
   };
 
   const handleResend = async () => {
@@ -167,7 +175,13 @@ export default function BrochureOtp({
   };
 
   return (
-    <div className="mt-3 space-y-5">
+    <form
+      className="mt-3 space-y-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void handleVerify();
+      }}
+    >
       <div>
         <h3 className="text-lg font-semibold text-[#0F2A3D]">
           Enter verification code
@@ -239,8 +253,7 @@ export default function BrochureOtp({
       </div>
 
       <button
-        type="button"
-        onClick={handleVerify}
+        type="submit"
         disabled={isVerifying || isResending}
         className={buttonClassName}
       >
@@ -257,6 +270,6 @@ export default function BrochureOtp({
         <RefreshCw className="h-4 w-4" aria-hidden="true" />
         {isResending ? "Resending..." : "Resend OTP"}
       </button>
-    </div>
+    </form>
   );
 }

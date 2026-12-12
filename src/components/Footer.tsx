@@ -140,7 +140,7 @@ export function Footer() {
   const productLinks = footerLinks.Products;
 
   return (
-    <footer className="bg-charcoal text-primary-foreground overflow-hidden">
+    <footer className="footer-professional-pattern bg-charcoal text-primary-foreground overflow-hidden">
       {/* ================= TRUST / CTA SECTION ================= */}
       <div className="relative overflow-hidden bg-primary border-b border-white/10">
         <div className="absolute inset-0 pointer-events-none">
