@@ -1,8 +1,16 @@
 {
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/api/seo-directives?kind=robots"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo-directives?kind=sitemap"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/api/seo"
     }
   ]
 }

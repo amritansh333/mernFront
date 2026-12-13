@@ -1,4 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useEffect } from "react";
+import { updateClientMetadata } from "@/lib/seoMetadata";
 
 import {
   BrowserRouter as Router,
@@ -44,6 +46,9 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 
 function AppContent() {
   const location = useLocation();
+  useEffect(() => {
+    void updateClientMetadata(location.pathname);
+  }, [location.pathname]);
   const isBrochureViewer =
     location.pathname.startsWith("/brochure/view/") ||
     location.pathname.startsWith("/brochure/view-resource/");
