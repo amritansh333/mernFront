@@ -69,11 +69,11 @@ import machineComponentsImage2 from "@/assets/machine-components_2.jpeg";
 import machineComponentsImage3 from "@/assets/machine-components_3.jpeg";
 import machineComponentsImage4 from "@/assets/machine-components_4.jpeg";
 import machineComponentsImage5 from "@/assets/machine-components_5.jpeg";
-import slider1 from "@/assets/slider1-Engineered-To-Perform.jpeg";
-import slider2 from "@/assets/slider2-Engineered-To-Perform.jpeg";
-import slider3 from "@/assets/slider3-Engineered-To-Perform.jpeg";
-import slider4 from "@/assets/slider4-Engineered-To-Perform.jpeg";
-import slider5 from "@/assets/slider5-Engineered-To-Perform.jpeg";
+import slider1 from "@/assets/slider1-Engineered-To-Perform.webp";
+import slider2 from "@/assets/slider2-Engineered-To-Perform.webp";
+import slider3 from "@/assets/slider3-Engineered-To-Perform.webp";
+import slider4 from "@/assets/slider4-Engineered-To-Perform.webp";
+import slider5 from "@/assets/slider5-Engineered-To-Perform.webp";
 
 import polyribV from "@/assets/polyribV.png";
 import polyribP from "@/assets/polyribP.png";
