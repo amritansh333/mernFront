@@ -103,7 +103,7 @@ const ScrollToTopButton: React.FC = () => {
         w-14 h-14 rounded-full
         flex items-center justify-center
         bg-primary text-white
-        shadow-lg
+        shadow-lg border border-white/20
         transition-all duration-300
         hover:scale-110 hover:shadow-xl
         ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}
