@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Download, Mail, Phone, UserRound } from "lucide-react";
 import "./brochure-phone.css";
@@ -37,12 +38,13 @@ export default function BrochureForm({
   initialError,
   onOtpRequested,
 }: BrochureFormProps) {
+  const [mandatoryConsent, setMandatoryConsent] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const {
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
-    setFocus,
+    formState: { errors, isSubmitting, isValid },
     setError,
   } = useForm<BrochureFormValues>({
     resolver: zodResolver(brochureFormSchema),
@@ -57,10 +59,6 @@ export default function BrochureForm({
   });
 
   useEffect(() => {
-    setFocus("firstName");
-  }, [setFocus]);
-
-  useEffect(() => {
     if (!initialError) {
       return;
     }
@@ -72,6 +70,13 @@ export default function BrochureForm({
   }, [initialError, setError]);
 
   const onSubmit = async (values: BrochureFormValues) => {
+    if (!mandatoryConsent) {
+      setError("root", {
+        type: "manual",
+        message: "Please give your consent before requesting the brochure.",
+      });
+      return;
+    }
     const sourceType = productContext.sourceType || "product";
     const productSlug = productContext.productSlug?.trim();
     const brochureSlug = productContext.brochureSlug?.trim();
@@ -115,7 +120,7 @@ export default function BrochureForm({
     };
 
     try {
-      const response = await requestOtp({
+      const otpPayload = {
         firstName: values.firstName,
         lastName: values.lastName,
         companyName: payload.companyName,
@@ -132,7 +137,10 @@ export default function BrochureForm({
         brochureSlug: sourceType === "resources" ? brochureSlug : undefined,
         brochureName:
           sourceType === "resources" ? productContext.brochureName : undefined,
-      });
+        mandatoryConsent: true,
+        marketingConsent,
+      };
+      const response = await requestOtp(otpPayload);
 
       if (!response.success) {
         throw new Error(response.message || "Unable to send OTP.");
@@ -333,10 +341,78 @@ export default function BrochureForm({
         )}
       </div>
 
+      <div className="flex items-start gap-3">
+        <input
+          id="brochure-mandatory-consent"
+          type="checkbox"
+          name="mandatoryConsent"
+          checked={mandatoryConsent}
+          onChange={(event) => setMandatoryConsent(event.target.checked)}
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C7D9E6] text-[#279ECE] accent-[#279ECE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+        />
+        <div className="min-w-0 text-xs leading-5 text-[#5C7696]">
+          <label
+            htmlFor="brochure-mandatory-consent"
+            className="cursor-pointer"
+          >
+            I have read and agree to the
+          </label>{" "}
+          <Link
+            to="/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#279ECE] hover:text-[#1F7FA8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+          >
+            Privacy Policy
+          </Link>{" "}
+          <label
+            htmlFor="brochure-mandatory-consent"
+            className="cursor-pointer"
+          >
+            and
+          </label>{" "}
+          <Link
+            to="/terms-and-conditions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#279ECE] hover:text-[#1F7FA8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+          >
+            Terms &amp; Conditions
+          </Link>
+          <label
+            htmlFor="brochure-mandatory-consent"
+            className="cursor-pointer"
+          >
+            . I understand that Khanna Polyrib will use the information I provide
+            to process and respond to my request. I confirm that I am 18 years
+            or older, where applicable.
+          </label>
+        </div>
+      </div>
+
+      <div className="flex items-start gap-3">
+        <input
+          id="brochure-marketing-consent"
+          type="checkbox"
+          name="marketingConsent"
+          checked={marketingConsent}
+          onChange={(event) => setMarketingConsent(event.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C7D9E6] text-[#279ECE] accent-[#279ECE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+        />
+        <label
+          htmlFor="brochure-marketing-consent"
+          className="cursor-pointer text-xs leading-5 text-[#5C7696]"
+        >
+          I would also like to receive product updates, company news, offers
+          and promotional communications from Khanna Polyrib.
+        </label>
+      </div>
+
       <button
         type="submit"
-        disabled={isSubmitting}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl"
+        disabled={isSubmitting || !isValid || !mandatoryConsent}
+        className="inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-[#279ECE] rounded-3xl"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Get{" "}

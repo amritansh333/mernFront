@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShieldCheck, X, LogIn } from "lucide-react";
@@ -36,6 +36,7 @@ export default function BrochureModal({
   onOpenChange,
   productContext,
 }: BrochureModalProps) {
+  const dialogContentRef = useRef<HTMLDivElement>(null);
   const [submittedPayload, setSubmittedPayload] =
     useState<BrochureSubmissionPayload | null>(null);
 
@@ -170,6 +171,12 @@ export default function BrochureModal({
 
             <Dialog.Content asChild forceMount>
               <motion.div
+                ref={dialogContentRef}
+                tabIndex={-1}
+                onOpenAutoFocus={(event) => {
+                  event.preventDefault();
+                  dialogContentRef.current?.focus({ preventScroll: true });
+                }}
                 className="
                   fixed inset-0 z-[var(--overlay-content-z-index)]
                   flex items-center justify-center
@@ -318,6 +325,7 @@ export default function BrochureModal({
                       </div>
                     ) : step === "otp" && otpRequest ? (
                       <BrochureOtp
+                        key={`brochure-otp-${otpRequest.otpSessionId || otpRequest.payload.mobileNumber}`}
                         mobileNumber={otpRequest.payload.mobileNumber}
                         otpSessionId={otpRequest.otpSessionId}
                         productSlug={
@@ -377,6 +385,7 @@ export default function BrochureModal({
                       />
                     ) : (
                       <BrochureForm
+                        key={`brochure-form-${productContext.sourceType || "product"}-${productContext.productSlug || productContext.brochureSlug || "none"}`}
                         productContext={productContext}
                         initialError={sessionError}
                         onOtpRequested={(details) => {

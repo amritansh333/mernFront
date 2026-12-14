@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { RefreshCw, ShieldCheck } from "lucide-react";
 import {
   InputOTP,
@@ -25,9 +26,9 @@ interface BrochureOtpProps {
 const labelClassName = "text-sm font-semibold text-[#0F2A3D]";
 const errorClassName = "mt-1.5 text-xs font-medium text-red-600";
 const buttonClassName =
-  "inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl";
+  "inline-flex h-12 w-full items-center justify-center gap-2 border border-[#279ECE] bg-[#279ECE] px-5 text-sm font-semibold text-white shadow-lg shadow-[#279ECE]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F7FA8] focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-[#279ECE] rounded-3xl";
 const secondaryButtonClassName =
-  "inline-flex h-11 w-full items-center justify-center gap-2 border border-[#279ECE] bg-white/75 px-5 text-sm font-semibold text-[#279ECE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 rounded-3xl";
+  "inline-flex h-11 w-full items-center justify-center gap-2 border border-[#279ECE] bg-white/75 px-5 text-sm font-semibold text-[#279ECE] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#279ECE] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-white/75 rounded-3xl";
 
 function getInitialCountdown(expiresAt?: string) {
   if (!expiresAt) {
@@ -62,7 +63,7 @@ export default function BrochureOtp({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isResending, setIsResending] = useState(false);
-  const otpContainerRef = useRef<HTMLDivElement | null>(null);
+  const [mandatoryConsent, setMandatoryConsent] = useState(false);
   const verificationInProgressRef = useRef(false);
   const maskedMobileNumber = `+${mobileNumber.slice(0, 2)} ${mobileNumber.slice(2, 5)}***${mobileNumber.slice(-4)}`;
 
@@ -71,12 +72,8 @@ export default function BrochureOtp({
     setStatusMessage(message);
     setErrorMessage(null);
     setOtp("");
-  }, [expiresAt, message]);
-
-  useEffect(() => {
-    const input = otpContainerRef.current?.querySelector("input");
-    input?.focus();
-  }, []);
+    setMandatoryConsent(false);
+  }, [expiresAt, message, otpSessionId, mobileNumber]);
 
   useEffect(() => {
     if (countdown <= 0) {
@@ -101,6 +98,11 @@ export default function BrochureOtp({
 
   const handleVerify = async () => {
     if (verificationInProgressRef.current) {
+      return;
+    }
+
+    if (!mandatoryConsent) {
+      setErrorMessage("Please give your consent before verifying the OTP.");
       return;
     }
 
@@ -145,6 +147,11 @@ export default function BrochureOtp({
   };
 
   const handleResend = async () => {
+    if (!mandatoryConsent) {
+      setErrorMessage("Please give your consent before resending the OTP.");
+      return;
+    }
+
     if (countdown > 0) {
       return;
     }
@@ -199,7 +206,7 @@ export default function BrochureOtp({
         <label htmlFor="brochure-otp" className={labelClassName}>
           OTP
         </label>
-        <div ref={otpContainerRef} className="mt-2">
+        <div className="mt-2">
           <InputOTP
             id="brochure-otp"
             name="otp"
@@ -252,9 +259,65 @@ export default function BrochureOtp({
         )}
       </div>
 
+      <div className="flex items-start gap-3">
+        <input
+          id="brochure-otp-mandatory-consent"
+          type="checkbox"
+          name="mandatoryConsent"
+          checked={mandatoryConsent}
+          onChange={(event) => setMandatoryConsent(event.target.checked)}
+          required
+          disabled={isVerifying || isResending}
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C7D9E6] text-[#279ECE] accent-[#279ECE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+        />
+        <div className="min-w-0 text-xs leading-5 text-[#5C7696]">
+          <label
+            htmlFor="brochure-otp-mandatory-consent"
+            className="cursor-pointer"
+          >
+            I have read and agree to the
+          </label>{" "}
+          <Link
+            to="/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#279ECE] hover:text-[#1F7FA8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+          >
+            Privacy Policy
+          </Link>{" "}
+          <label
+            htmlFor="brochure-otp-mandatory-consent"
+            className="cursor-pointer"
+          >
+            and
+          </label>{" "}
+          <Link
+            to="/terms-and-conditions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#279ECE] hover:text-[#1F7FA8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+          >
+            Terms &amp; Conditions
+          </Link>
+          <label
+            htmlFor="brochure-otp-mandatory-consent"
+            className="cursor-pointer"
+          >
+            . I understand that Khanna Polyrib will use the information I provide
+            to process and respond to my request. I confirm that I am 18 years
+            or older, where applicable.
+          </label>
+        </div>
+      </div>
+
       <button
         type="submit"
-        disabled={isVerifying || isResending}
+        disabled={
+          !mandatoryConsent ||
+          otp.length !== 6 ||
+          isVerifying ||
+          isResending
+        }
         className={buttonClassName}
       >
         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -264,7 +327,12 @@ export default function BrochureOtp({
       <button
         type="button"
         onClick={handleResend}
-        disabled={countdown > 0 || isResending || isVerifying}
+        disabled={
+          !mandatoryConsent ||
+          countdown > 0 ||
+          isResending ||
+          isVerifying
+        }
         className={secondaryButtonClassName}
       >
         <RefreshCw className="h-4 w-4" aria-hidden="true" />

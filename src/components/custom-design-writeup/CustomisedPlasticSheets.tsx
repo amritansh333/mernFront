@@ -299,9 +299,23 @@ function SpecificationWorkspace() {
 const CustomisedPlasticSheets: React.FC = () => {
   const reduceMotion = useReducedMotion();
 
+  const pageTexture = {
+    backgroundColor: "#FFFFFF",
+    backgroundImage: `
+      linear-gradient(
+        90deg,
+        #FFFFFF 0%,
+        #FDFEFF 25%,
+        #F5FAFC 55%,
+        #EAF5F9 80%,
+        #E3F1F7 100%
+      )
+    `,
+  };
+
   return (
-    <section
-      className="customised-sheets-page"
+    <section style={pageTexture}
+      className="min-h-screen bg-white customised-sheets-page"
       aria-labelledby="custom-sheets-heading"
     >
       <div className="cs-container">

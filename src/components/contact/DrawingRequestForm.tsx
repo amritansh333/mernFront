@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -84,6 +85,8 @@ export default function DrawingRequestForm() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const [mandatoryConsent, setMandatoryConsent] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const uploadingRef = useRef(false);
   const idempotencyKeyRef = useRef("");
@@ -136,6 +139,10 @@ export default function DrawingRequestForm() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (uploadingRef.current) return;
+    if (!mandatoryConsent) {
+      setError("Please give your consent before sending this drawing.");
+      return;
+    }
     if (files.length === 0) {
       setValidationErrors(["Please upload at least one drawing file."]);
       return;
@@ -156,6 +163,8 @@ export default function DrawingRequestForm() {
     form.append("phone", formData.phone.trim());
     form.append("notes", formData.notes.trim());
     form.append("honeypot", honeypot);
+    form.append("mandatoryConsent", "true");
+    form.append("marketingConsent", marketingConsent ? "true" : "false");
     files.forEach((file) => form.append("drawings", file));
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 60000);
@@ -183,6 +192,8 @@ export default function DrawingRequestForm() {
       setSubmitted(true);
       setFiles([]);
       setHoneypot("");
+      setMandatoryConsent(false);
+      setMarketingConsent(false);
       idempotencyKeyRef.current = "";
     } catch (submitError) {
       if (
@@ -234,6 +245,8 @@ export default function DrawingRequestForm() {
             });
             setError("");
             setValidationErrors([]);
+            setMandatoryConsent(false);
+            setMarketingConsent(false);
           }}
           className="cta-link inline-flex"
         >
@@ -431,19 +444,78 @@ export default function DrawingRequestForm() {
           placeholder="Describe the material, quantity, tolerance requirements, surface finish, or any other details that would help us quote accurately..."
         />
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-start gap-4 pt-2">
-        <button
-          type="submit"
-          disabled={uploading || files.length === 0}
-          className="w-full sm:w-auto justify-center px-7 py-3 bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-dark disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 inline-flex items-center gap-2 rounded-xl"
-        >
-          {uploading ? "Uploading..." : "Send Drawing"}
-          <Send className="w-4 h-4" />
-        </button>
-        <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
-          Please attach at least one file. Our team will respond with a detailed
-          quote within 48 hours.
-        </p>
+      <div className="flex flex-col gap-4 pt-2">
+        <div className="flex items-start gap-3">
+          <input
+            id="drawing-mandatory-consent"
+            type="checkbox"
+            name="mandatoryConsent"
+            checked={mandatoryConsent}
+            onChange={(event) => setMandatoryConsent(event.target.checked)}
+            required
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          />
+          <div className="min-w-0 text-xs leading-5 text-muted-foreground">
+            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
+              I have read and agree to the
+            </label>{" "}
+            <Link
+              to="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary hover:text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Privacy Policy
+            </Link>{" "}
+            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
+              and
+            </label>{" "}
+            <Link
+              to="/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary hover:text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
+              . I understand that Khanna Polyrib will use the information I provide
+              to process and respond to my request. I confirm that I am 18 years
+              or older, where applicable.
+            </label>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <input
+            id="drawing-marketing-consent"
+            type="checkbox"
+            name="marketingConsent"
+            checked={marketingConsent}
+            onChange={(event) => setMarketingConsent(event.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          />
+          <label
+            htmlFor="drawing-marketing-consent"
+            className="cursor-pointer text-xs leading-5 text-muted-foreground"
+          >
+            I would also like to receive product updates, company news, offers
+            and promotional communications from Khanna Polyrib.
+          </label>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <button
+            type="submit"
+            disabled={uploading || files.length === 0 || !mandatoryConsent}
+            className="w-full sm:w-auto justify-center px-7 py-3 bg-primary text-primary-foreground text-sm font-bold hover:bg-primary-dark disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary disabled:hover:translate-y-0 transition-colors duration-200 inline-flex items-center gap-2 rounded-xl"
+          >
+            {uploading ? "Uploading..." : "Send Drawing"}
+            <Send className="w-4 h-4" />
+          </button>
+          <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+            Please attach at least one file. Our team will respond with a detailed
+            quote within 48 hours.
+          </p>
+        </div>
       </div>
     </form>
   );
