@@ -53,7 +53,7 @@ import {
 } from "lucide-react";
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import materialSelectorImage from "@/assets/material-selector-hero-banner.jpeg";
+import materialSelectorImage from "@/assets/material-selector-hero-banner.webp";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 

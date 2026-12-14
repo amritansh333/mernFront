@@ -51,7 +51,7 @@ import type { Brand, Category, SubCategory } from "@/types/catalog";
 import api from "@/lib/api";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 import StickyProductActions from "@/components/product/StickyProductActions";
 import { BrochureModal, BrochureUnavailablePopup } from "@/components/brochure";
 import OverlayPortal from "@/components/overlay/OverlayPortal";
@@ -598,7 +598,7 @@ export default function ProductDetailPage() {
     ? product.image.startsWith("http")
       ? product.image
       : `${BASE_URL}${product.image}`
-    : manufacturingImage;
+    : bannerImage;
 
   const pageTexture = {
     backgroundColor: "#FFFFFF",

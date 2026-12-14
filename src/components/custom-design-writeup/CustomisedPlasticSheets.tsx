@@ -7,13 +7,13 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowRight, Factory, MoveRight, Sparkles } from "lucide-react";
-import semiFinishedProductsImage from "@/assets/sheets.jpg";
-import manufacturingFacilityImage from "@/assets/manufacturing-facility.jpg";
-import precisionCuttingImage from "@/assets/precision-cutting.jpg";
-import bandSawCuttingImage from "@/assets/band-saw-cutting.jpg";
-import precisionPlanningImage from "@/assets/precision-planning.jpg";
-import surfaceFinishingImage from "@/assets/surface-finishing.jpg";
-import preDrillingAndMillingImage from "@/assets/pre-drilling-and-milling.jpg";
+import semiFinishedProductsImage from "@/assets/sheets.webp";
+import manufacturingFacilityImage from "@/assets/manufacturing-facility.webp";
+import precisionCuttingImage from "@/assets/precision-cutting.webp";
+import bandSawCuttingImage from "@/assets/band-saw-cutting.webp";
+import precisionPlanningImage from "@/assets/precision-planning.webp";
+import surfaceFinishingImage from "@/assets/surface-finishing.webp";
+import preDrillingAndMillingImage from "@/assets/pre-drilling-and-milling.webp";
 import "./CustomisedPlasticSheets.css";
 
 const materials = ["PP", "HDPE", "UHMWPE", "ABS", "PC"];

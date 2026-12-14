@@ -21,7 +21,7 @@ import {
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 
-import careersImage from "@/assets/careers.jpeg";
+import careersImage from "@/assets/careers.webp";
 import whatsappBg from "@/assets/whatsapp-bg.png";
 import whatsappLogo from "@/assets/whatsapp-logo.svg";
 

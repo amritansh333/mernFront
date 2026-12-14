@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useActiveTocSection } from "@/hooks/useActiveTocSection";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 
 const sections = [
   {
@@ -161,7 +161,7 @@ export default function PrivacyPolicy() {
         eyebrow="Legal Information"
         title="Privacy"
         highlight="Policy"
-        image={manufacturingImage}
+        image={bannerImage}
         imageAlt="Khanna Polyrib manufacturing facility"
         imagePosition="center center"
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Privacy Policy" }]}

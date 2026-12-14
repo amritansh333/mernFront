@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, MapPin, Building2, Plus } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import AboutUsImage from "@/assets/about-us-hero-banner.jpeg";
+import AboutUsImage from "@/assets/about-us-hero-banner.webp";
 import aboutVideo from "@/assets/about-us.mp4";
 import { useScrollFade } from "@/hooks/useScrollFade";
 

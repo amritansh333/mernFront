@@ -14,7 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blogApi";
 import type { BlogPost, PostType } from "@/lib/blogApi";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 
 const TYPE_COLOURS: Record<PostType, string> = {
   Blog: "bg-blue-50 text-blue-700",
@@ -163,7 +163,7 @@ export default function BlogDetailPage() {
         image={
           post.galleryImages?.length
             ? post.galleryImages[0]
-            : post.image || manufacturingImage
+            : post.image || bannerImage
         }
         imageAlt={`${post.title} hero banner`}
         imagePosition="center center"

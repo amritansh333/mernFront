@@ -32,7 +32,7 @@ import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
 import { resolveApiAssetUrl } from "@/lib/assetUrl";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 
 /* =========================================================
    TYPES
@@ -356,7 +356,7 @@ export default function EventDetailPage() {
         <PageHeroBanner
           eyebrow={item.type || "News & Events"}
           title={item.title}
-          image={coverImageUrl || manufacturingImage}
+          image={coverImageUrl || bannerImage}
           imageAlt={item.title || "Khanna Polyrib event"}
           imagePosition="center center"
           breadcrumbs={[

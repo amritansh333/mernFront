@@ -5,7 +5,7 @@ import api from "@/lib/api";
 import type { SubCategory } from "@/types/catalog";
 import LoadingState from "@/components/machine-components/LoadingState";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -232,7 +232,7 @@ export default function SubcategoriesPage() {
 
     return firstSubcategoryWithImage
       ? `${API_BASE_URL}${firstSubcategoryWithImage.image}`
-      : manufacturingImage;
+      : bannerImage;
   }, [subcategories]);
 
   const heroImageAlt = useMemo(() => {

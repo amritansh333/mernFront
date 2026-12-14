@@ -15,11 +15,11 @@ import {
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 
-import csrImage from "@/assets/csr-hero-banner.jpeg";
-import csr1 from "@/assets/csr-slider1.jpeg";
-import csr2 from "@/assets/csr-slider2.jpeg";
-import csr3 from "@/assets/csr-slider3.jpeg";
-import csr4 from "@/assets/csr-slider4.jpeg";
+import csrImage from "@/assets/csr-hero-banner.webp";
+import csr1 from "@/assets/csr-slider1.webp";
+import csr2 from "@/assets/csr-slider2.webp";
+import csr3 from "@/assets/csr-slider3.webp";
+import csr4 from "@/assets/csr-slider4.webp";
 
 /* =========================================================
    CSR PILLARS

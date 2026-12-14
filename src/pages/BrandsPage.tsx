@@ -6,7 +6,7 @@ import api from "@/lib/api";
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 import CustomisedPlasticSheets from "@/components/custom-design-writeup/CustomisedPlasticSheets";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -235,7 +235,7 @@ export default function BrandsPage() {
     ? heroImage.startsWith("http")
       ? heroImage
       : `${API_BASE_URL}${heroImage}`
-    : manufacturingImage;
+    : bannerImage;
 
   const pageTexture = {
     backgroundColor: "#FFFFFF",

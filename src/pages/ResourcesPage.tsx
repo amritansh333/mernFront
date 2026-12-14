@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Download, FileText, Search } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import resourcesHeroImage from "@/assets/resources-hero-banner.jpeg";
+import resourcesHeroImage from "@/assets/resources-hero-banner.webp";
 import { BrochureModal } from "@/components/brochure";
 import { listPublicBrochures, type PublicBrochure } from "@/lib/brochureApi";
 

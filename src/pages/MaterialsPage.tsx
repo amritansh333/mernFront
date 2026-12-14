@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ChevronRight, FlaskConical, Package } from "lucide-react";
 import { useScrollFade } from "@/hooks/useScrollFade";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingImage from "@/assets/polymer-materials.jpeg";
+import manufacturingImage from "@/assets/polymer-materials.webp";
 import LoadingState from "@/components/machine-components/LoadingState";
 interface Material {
   _id: string;

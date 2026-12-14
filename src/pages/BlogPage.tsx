@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Camera, Calendar } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import BlogHeroImage from "@/assets/blog-hero-banner.jpeg";
+import BlogHeroImage from "@/assets/blog-hero-banner.webp";
 import { useScrollFade } from "@/hooks/useScrollFade";
 import { getBlogPosts } from "@/lib/blogApi";
 import type { BlogPost, PostType } from "@/lib/blogApi";

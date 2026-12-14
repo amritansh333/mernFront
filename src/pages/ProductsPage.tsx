@@ -6,20 +6,20 @@ import { ArrowRight } from "lucide-react";
 import type { Category } from "@/types/catalog";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
-import manufacturingImage from "@/assets/csr-slider1.jpeg";
+import bannerImage from "@/assets/hero-banner.webp";
 // Semi-finished product gallery
-import semiFinishedImage1 from "@/assets/semi-finished-products_1.jpeg";
-import semiFinishedImage2 from "@/assets/semi-finished-products_2.jpeg";
-import semiFinishedImage3 from "@/assets/semi-finished-products_3.jpeg";
-import semiFinishedImage4 from "@/assets/semi-finished-products_4.jpeg";
-import semiFinishedImage5 from "@/assets/semi-finished-products_5.jpeg";
+import semiFinishedImage1 from "@/assets/semi-finished-products_1.webp";
+import semiFinishedImage2 from "@/assets/semi-finished-products_2.webp";
+import semiFinishedImage3 from "@/assets/semi-finished-products_3.webp";
+import semiFinishedImage4 from "@/assets/semi-finished-products_4.webp";
+import semiFinishedImage5 from "@/assets/semi-finished-products_5.webp";
 
 // Engineered product gallery
-import machineComponentsImage1 from "@/assets/machine-components_1.jpeg";
-import machineComponentsImage2 from "@/assets/machine-components_2.jpeg";
-import machineComponentsImage3 from "@/assets/machine-components_3.jpeg";
-import machineComponentsImage4 from "@/assets/machine-components_4.jpeg";
-import machineComponentsImage5 from "@/assets/machine-components_5.jpeg";
+import machineComponentsImage1 from "@/assets/machine-components_1.webp";
+import machineComponentsImage2 from "@/assets/machine-components_2.webp";
+import machineComponentsImage3 from "@/assets/machine-components_3.webp";
+import machineComponentsImage4 from "@/assets/machine-components_4.webp";
+import machineComponentsImage5 from "@/assets/machine-components_5.webp";
 
 import { useScrollFade } from "@/hooks/useScrollFade";
 import { useMachineComponentRouting } from "@/lib/product-experience/useMachineComponentRouting";
@@ -195,7 +195,7 @@ export default function ProductsPage() {
         eyebrow="Two comprehensive product divisions - Thermoplastic Semi-Finished materials across all Polyrib brand families, and precision Thermoplastic Engineered Products for industrial applications."
         title="Polyrib"
         highlight="Products"
-        image={manufacturingImage}
+        image={bannerImage}
         imageAlt="Khanna Polyrib manufacturing facility"
         imagePosition="center center"
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Products" }]}

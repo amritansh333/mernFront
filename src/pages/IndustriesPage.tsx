@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import LoadingState from "@/components/machine-components/LoadingState";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import industryImage from "@/assets/industryHeroBanner.jpeg";
+import industryImage from "@/assets/industryHeroBanner.webp";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 

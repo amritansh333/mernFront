@@ -57,40 +57,40 @@ import { useScrollFade } from "@/hooks/useScrollFade";
 import { useMachineComponentRouting } from "@/lib/product-experience/useMachineComponentRouting";
 import heroVideo from "@/assets/hero-landingpage.mp4";
 // Semi-finished product gallery
-import semiFinishedImage1 from "@/assets/semi-finished-products_1.jpeg";
-import semiFinishedImage2 from "@/assets/semi-finished-products_2.jpeg";
-import semiFinishedImage3 from "@/assets/semi-finished-products_3.jpeg";
-import semiFinishedImage4 from "@/assets/semi-finished-products_4.jpeg";
-import semiFinishedImage5 from "@/assets/semi-finished-products_5.jpeg";
+import semiFinishedImage1 from "@/assets/semi-finished-products_1.webp";
+import semiFinishedImage2 from "@/assets/semi-finished-products_2.webp";
+import semiFinishedImage3 from "@/assets/semi-finished-products_3.webp";
+import semiFinishedImage4 from "@/assets/semi-finished-products_4.webp";
+import semiFinishedImage5 from "@/assets/semi-finished-products_5.webp";
 
 // Engineered product gallery
-import machineComponentsImage1 from "@/assets/machine-components_1.jpeg";
-import machineComponentsImage2 from "@/assets/machine-components_2.jpeg";
-import machineComponentsImage3 from "@/assets/machine-components_3.jpeg";
-import machineComponentsImage4 from "@/assets/machine-components_4.jpeg";
-import machineComponentsImage5 from "@/assets/machine-components_5.jpeg";
+import machineComponentsImage1 from "@/assets/machine-components_1.webp";
+import machineComponentsImage2 from "@/assets/machine-components_2.webp";
+import machineComponentsImage3 from "@/assets/machine-components_3.webp";
+import machineComponentsImage4 from "@/assets/machine-components_4.webp";
+import machineComponentsImage5 from "@/assets/machine-components_5.webp";
 import slider1 from "@/assets/slider1-Engineered-To-Perform.webp";
 import slider2 from "@/assets/slider2-Engineered-To-Perform.webp";
 import slider3 from "@/assets/slider3-Engineered-To-Perform.webp";
 import slider4 from "@/assets/slider4-Engineered-To-Perform.webp";
 import slider5 from "@/assets/slider5-Engineered-To-Perform.webp";
 
-import polyribV from "@/assets/polyribV.png";
-import polyribP from "@/assets/polyribP.png";
-import polyribH from "@/assets/polyribH.png";
-import hitech from "@/assets/hitech.png";
-import pcclear from "@/assets/pcclear.png";
-import cutrite from "@/assets/cutrite.png";
-import dipra from "@/assets/dipra.png";
-import arete from "@/assets/arete.png";
-import ripla from "@/assets/ripla.png";
-import polylimb from "@/assets/polylimb.png";
-import kaylon from "@/assets/kaylon.png";
-import plasconV from "@/assets/plasconV.png";
+import polyribV from "@/assets/polyrib.webp";
+import polyribP from "@/assets/polyrib.webp";
+import polyribH from "@/assets/polyrib.webp";
+import hitech from "@/assets/hitech.webp";
+import pcclear from "@/assets/pcclear.webp";
+import cutrite from "@/assets/cutrite.webp";
+import dipra from "@/assets/dipra.webp";
+import arete from "@/assets/arete.webp";
+import ripla from "@/assets/ripla.webp";
+import polylimb from "@/assets/polylimb.webp";
+import kaylon from "@/assets/kaylon.webp";
+import plascon from "@/assets/plascon.webp";
 
-import polymerImg from "@/assets/polymer-materials.jpeg";
+import polymerImg from "@/assets/polymer-materials.webp";
 import isoBadge from "@/assets/iso-badge.png";
-import certImg from "@/assets/isoCertificate2015.jpg";
+import certImg from "@/assets/isoCertificate2015.webp";
 
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 
@@ -233,12 +233,12 @@ const brandFamilies = [
     image: cutrite,
   },
   {
-    abbr: "PLASCON V",
-    slug: "plascon-v",
+    abbr: "PLASCON",
+    slug: "plascon",
     path: "/products/thermoplastics-semi-finished-products/sheets-blocks/plascon-v",
     name: "Ultra-High Molecular Weight Polyethylene (UHMWPE)",
     prop: "Low-friction, high-abrasion-resistance UHMW PE for machined engineering components",
-    image: plasconV,
+    image: plascon,
   },
   {
     abbr: "KAYLON",

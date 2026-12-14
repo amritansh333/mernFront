@@ -22,7 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import ContactUsImage from "@/assets/contact-us.jpeg";
+import ContactUsImage from "@/assets/contact-us.webp";
 import QuoteRequestForm from "@/components/contact/QuoteRequestForm";
 import DrawingRequestForm from "@/components/contact/DrawingRequestForm";
 import type { ProductInterestContext } from "@/types/product";

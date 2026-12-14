@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
-import manufacturingFacility from "@/assets/manufacturing-facility.jpg";
+import manufacturingFacility from "@/assets/manufacturing-facility.webp";
 
 import {
   getManufacturingCapabilities,

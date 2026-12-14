@@ -5,7 +5,7 @@ import { ChevronDown, Clock3, Search } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import EventCard from "@/components/EventCard";
 
-import heroImage from "@/assets/EventsHeroBanner.jpeg";
+import heroImage from "@/assets/EventsHeroBanner.webp";
 
 import {
   fetchNewsEvents,
