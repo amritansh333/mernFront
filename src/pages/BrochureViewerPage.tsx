@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import PdfViewerOverlay from "@/components/brochure/PdfViewerOverlay";
 
@@ -19,10 +19,6 @@ export default function BrochureViewerPage() {
         : formatProductName(productSlug) || "Product",
     [productSlug, brochureSlug],
   );
-
-  useEffect(() => {
-    document.title = `${productName} Brochure | Khanna Polyrib`;
-  }, [productName]);
 
   const handleClose = () => {
     window.close();

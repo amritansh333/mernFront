@@ -16,6 +16,7 @@ import ScrollToTopButton from "@/components/ScrollToTopButton";
 import FloatingCTA from "@/components/FloatingCTA";
 import { CookieConsentManager } from "@/components/cookie-consent";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
+import SeoMetadataManager from "@/components/SeoMetadataManager";
 
 import SplashScreen from "@/components/splash/SplashScreen";
 
@@ -169,6 +170,7 @@ function AppContent() {
 function App() {
   return (
     <Router>
+      <SeoMetadataManager />
       <AppContent />
     </Router>
   );
