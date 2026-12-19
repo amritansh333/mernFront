@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { ArrowRight, Save } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getOrderedApiImages } from "@/lib/assetUrl";
 
 interface ProductCard {
   name?: string;
   slug?: string;
   path?: string;
   image?: string;
+  images?: { id: string; url: string; order: number }[];
+  primaryImageId?: string | null;
   description?: string | string[];
   keyFeatures?: string[];
 }
@@ -59,97 +62,22 @@ function getImageExtensions(image?: string): string[] {
 }
 
 function useProductImages(product: ProductCard) {
-  const slug = product.slug?.trim().toLowerCase() ?? "";
   const originalImage = product.image
     ? resolveImageUrl(product.image)
     : "/placeholder-product.jpg";
-
-  const extensions = useMemo(
-    () => getImageExtensions(product.image),
-    [product.image],
-  );
 
   const [images, setImages] = useState<string[]>([originalImage]);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
-    let consecutiveMisses = 0;
-    let nextNumber = 1;
-
-    const discovered: string[] = [];
-    const validImages = new Set<string>();
-
-    setImages([originalImage]);
-    setActiveIndex(0);
-
-    // The original image is always retained as a fallback.
-    validImages.add(originalImage);
-
-    if (!slug || !product.image || /^https?:\/\//i.test(product.image)) {
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    const cleanImagePath = product.image.split("?")[0];
-    const directory = cleanImagePath.slice(
-      0,
-      cleanImagePath.lastIndexOf("/") + 1,
+    const ordered = getOrderedApiImages(product);
+    setImages(
+      ordered.length
+        ? ordered.map((image) => resolveImageUrl(image.url))
+        : [originalImage],
     );
-
-    const scan = async () => {
-      while (
-        !cancelled &&
-        nextNumber <= MAX_IMAGE_COUNT &&
-        consecutiveMisses < MAX_CONSECUTIVE_MISSES
-      ) {
-        const currentNumber = nextNumber++;
-        let foundImage: string | undefined;
-
-        for (const extension of extensions) {
-          if (cancelled) return;
-
-          const candidate = resolveImageUrl(
-            `${directory}${slug}_${currentNumber}.${extension}`,
-          );
-
-          const exists = await new Promise<boolean>((resolve) => {
-            const probe = new Image();
-
-            probe.onload = () => resolve(true);
-            probe.onerror = () => resolve(false);
-            probe.src = candidate;
-          });
-
-          if (cancelled) return;
-
-          if (exists) {
-            foundImage = candidate;
-            break;
-          }
-        }
-
-        if (cancelled) return;
-
-        if (foundImage && !validImages.has(foundImage)) {
-          validImages.add(foundImage);
-          discovered.push(foundImage);
-          consecutiveMisses = 0;
-
-          setImages([originalImage, ...discovered]);
-        } else {
-          consecutiveMisses++;
-        }
-      }
-    };
-
-    void scan();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [slug, originalImage, product.image, extensions]);
+    setActiveIndex(0);
+  }, [product, originalImage]);
 
   useEffect(() => {
     if (images.length < 2) return;

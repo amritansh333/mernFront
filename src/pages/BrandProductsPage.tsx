@@ -11,46 +11,29 @@ import api from "@/lib/api";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
 import bannerImage from "@/assets/hero-banner.webp";
-import { resolveApiAssetUrl } from "@/lib/assetUrl";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
 
 interface ProductImageCarouselProps {
   image?: string;
   name: string;
 }
 
-const getNextNumberedImageCandidates = (image: string) => {
-  const suffixIndex = image.search(/[?#]/);
-  const imagePath = suffixIndex < 0 ? image : image.slice(0, suffixIndex);
-  const urlSuffix = suffixIndex < 0 ? "" : image.slice(suffixIndex);
-  const lastSlash = imagePath.lastIndexOf("/");
-  const directory = imagePath.slice(0, lastSlash + 1);
-  const filename = imagePath.slice(lastSlash + 1);
-  const extensionIndex = filename.lastIndexOf(".");
-  const extension = extensionIndex > 0 ? filename.slice(extensionIndex) : "";
-  const stem =
-    extensionIndex > 0 ? filename.slice(0, extensionIndex) : filename;
-  const numberedSuffix = stem.match(/([_-])(\d+)$/);
-  const baseName = numberedSuffix
-    ? stem.slice(0, -numberedSuffix[0].length)
-    : stem;
-  const separator = numberedSuffix?.[1] ?? "_";
-  const firstNumber = numberedSuffix ? Number(numberedSuffix[2]) + 1 : 1;
-
-  return Array.from({ length: 20 }, (_, index) => {
-    const number = firstNumber + index;
-
-    return `${directory}${baseName}${separator}${number}${extension}${urlSuffix}`;
-  });
-};
-
 const getImageUrl = (src: string) =>
   src.startsWith("//")
     ? `${window.location.protocol}${src}`
     : resolveApiAssetUrl(src);
 
-function ProductImageCarousel({ image, name }: ProductImageCarouselProps) {
+function ProductImageCarousel({
+  entity,
+  name,
+}: {
+  entity: Product & {
+    images?: { id: string; url: string; order: number }[];
+    primaryImageId?: string | null;
+  };
+  name: string;
+}) {
+  const image = entity.image;
   const [galleryImages, setGalleryImages] = useState<string[]>(() =>
     image ? [image] : [],
   );
@@ -73,41 +56,17 @@ function ProductImageCarousel({ image, name }: ProductImageCarouselProps) {
     };
   }, []);
 
-  // Discover the primary image and any numbered gallery images.
   useEffect(() => {
-    let cancelled = false;
-
-    setGalleryImages(image ? [image] : []);
+    const ordered = getOrderedApiImages(entity);
+    setGalleryImages(
+      ordered.length
+        ? ordered.map((item) => getImageUrl(item.url))
+        : image
+          ? [getImageUrl(image)]
+          : [],
+    );
     setActiveIndex(0);
-
-    if (!image) return;
-
-    const discoverImages = async () => {
-      for (const candidate of getNextNumberedImageCandidates(image)) {
-        if (cancelled) return;
-
-        const loaded = await new Promise<boolean>((resolve) => {
-          const img = new Image();
-
-          img.onload = () => resolve(true);
-          img.onerror = () => resolve(false);
-          img.src = getImageUrl(candidate);
-        });
-
-        if (cancelled || !loaded) return;
-
-        setGalleryImages((current) =>
-          current.includes(candidate) ? current : [...current, candidate],
-        );
-      }
-    };
-
-    void discoverImages();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [image]);
+  }, [entity, image]);
 
   // Automatically switch images every 2 seconds.
   useEffect(() => {
@@ -162,12 +121,12 @@ function ProductImageCarousel({ image, name }: ProductImageCarouselProps) {
         />
       ))}
 
-      {/* Progress line - matches the other product galleries */}
+      {/* Image indicators - matches SubcategoriesPage.tsx */}
       {galleryImages.length > 1 && (
         <div
-          className="absolute bottom-0 left-0 right-0 z-10 flex h-1.5 gap-0.5"
+          className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5"
           role="group"
-          aria-label={`${name} image progress`}
+          aria-label={`${name} image selection`}
         >
           {galleryImages.map((src, index) => (
             <button
@@ -180,16 +139,10 @@ function ProductImageCarousel({ image, name }: ProductImageCarouselProps) {
               }}
               aria-label={`Show image ${index + 1} of ${galleryImages.length}`}
               aria-current={index === activeIndex ? "true" : undefined}
-              className="relative h-full min-w-0 flex-1 overflow-hidden bg-white/60 transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#279ECE]"
-            >
-              <span
-                className={`absolute inset-0 origin-left transition-transform duration-300 ease-out ${
-                  index === activeIndex
-                    ? "scale-x-100 bg-[#279ECE]"
-                    : "scale-x-0 bg-[#279ECE]"
-                }`}
-              />
-            </button>
+              className={`h-2 w-2 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] ${
+                index === activeIndex ? "bg-[#279ECE]" : "bg-white/80"
+              }`}
+            />
           ))}
         </div>
       )}
@@ -232,15 +185,9 @@ export default function BrandProductsPage() {
     return <LoadingState />;
   }
 
-  // Use the first available product image for the hero banner.
-  const heroImage = products.find(
-    (product) => product.image && product.image.trim() !== "",
-  )?.image;
-
+  const heroImage = getOrderedApiImages(brand)[0]?.url || brand?.image;
   const heroImageUrl = heroImage
-    ? heroImage.startsWith("http")
-      ? heroImage
-      : `${API_BASE_URL}${heroImage}`
+    ? resolveApiAssetUrl(heroImage) || bannerImage
     : bannerImage;
 
   const pageTexture = {
@@ -301,10 +248,7 @@ export default function BrandProductsPage() {
                 to={`/products/${categorySlug}/${subcategorySlug}/${brandSlug}/${product.slug}`}
                 className="product-card block group rounded-3xl overflow-hidden"
               >
-                <ProductImageCarousel
-                  image={product.image}
-                  name={product.name}
-                />
+                <ProductImageCarousel entity={product} name={product.name} />
 
                 <div className="p-5">
                   <h3 className="font-heading font-bold text-charcoal text-md mb-2 group-hover:text-primary transition-colors duration-200">

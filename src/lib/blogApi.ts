@@ -25,7 +25,8 @@ export type BlogPost = {
   intro: string;
   sections: ArticleSection[];
   keyTakeaways: string[];
-  galleryImages: string[];
+  images: { id: string; url: string; order: number }[];
+  primaryImageId?: string | null;
   status?: "draft" | "published";
   seo?: {
     metaTitle?: string;
@@ -40,7 +41,6 @@ type BlogPostApiResponse = {
   type: PostType;
   title: string;
   publishedAt: string;
-  image: string;
   excerpt: string;
   tags?: string[];
   readTimeMinutes: number;
@@ -48,7 +48,8 @@ type BlogPostApiResponse = {
   intro: string;
   sections?: ArticleSection[];
   keyTakeaways?: string[];
-  galleryImages?: string[];
+  images?: { id: string; url: string; order: number }[];
+  primaryImageId?: string | null;
   status?: "draft" | "published";
   seo?: {
     metaTitle?: string;
@@ -80,8 +81,6 @@ function normalizeBlogPost(post: BlogPostApiResponse): BlogPost {
     publishedAt: post.publishedAt,
     date: formatPublishedDate(post.publishedAt),
 
-    image: resolveApiAssetUrl(post.image),
-
     excerpt: post.excerpt,
 
     tags: Array.isArray(post.tags) ? post.tags : [],
@@ -96,9 +95,13 @@ function normalizeBlogPost(post: BlogPostApiResponse): BlogPost {
 
     keyTakeaways: Array.isArray(post.keyTakeaways) ? post.keyTakeaways : [],
 
-    galleryImages: Array.isArray(post.galleryImages)
-      ? post.galleryImages.map((image) => resolveApiAssetUrl(image))
+    images: Array.isArray(post.images)
+      ? post.images.map((image) => ({
+          ...image,
+          url: resolveApiAssetUrl(image.url),
+        }))
       : [],
+    primaryImageId: post.primaryImageId || null,
 
     status: post.status,
 

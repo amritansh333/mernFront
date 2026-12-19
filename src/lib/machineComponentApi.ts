@@ -1,6 +1,7 @@
 import api from "@/lib/api";
 import type {
   MachineComponentProduct,
+  MachineComponentSubcategoryData,
   MachineSidebarNode,
   MachineComponentsData,
   MachineComponentsResponse,
@@ -131,8 +132,12 @@ export async function getMachineComponents(): Promise<MachineComponentsData> {
   return pendingRequest;
 }
 
-export async function getMachineComponentSubcategory(slug: string) {
-  const response = await api.get(`/machine-components/subcategory/${slug}`);
+export async function getMachineComponentSubcategory(
+  slug: string,
+): Promise<MachineComponentSubcategoryData> {
+  const response = await api.get<{ data: MachineComponentSubcategoryData }>(
+    `/machine-components/subcategory/${slug}`,
+  );
 
   return response.data.data;
 }

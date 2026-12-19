@@ -1,3 +1,17 @@
+export interface EntityImage {
+  id: string;
+  filename: string;
+  url: string;
+  alt?: string;
+  format?: string;
+  mimeType?: string;
+  size?: number;
+  width?: number;
+  height?: number;
+  order: number;
+  createdAt?: string | null;
+}
+
 export interface ProductMaterial {
   _id: string;
   name: string;
@@ -25,6 +39,8 @@ export interface Product {
   brochureInfo?: { name: string; description?: string } | null;
   hasBrochure?: boolean;
   image?: string;
+  images?: EntityImage[];
+  primaryImageId?: string | null;
 }
 
 export interface ProductInterestContext {

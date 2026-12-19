@@ -384,9 +384,9 @@ export default function BrochureForm({
             htmlFor="brochure-mandatory-consent"
             className="cursor-pointer"
           >
-            . I understand that Khanna Polyrib will use the information I provide
-            to process and respond to my request. I confirm that I am 18 years
-            or older, where applicable.
+            . I understand that Khanna Polyrib will use the information I
+            provide to process and respond to my request. I confirm that I am 18
+            years or older, where applicable.
           </label>
         </div>
       </div>
@@ -404,8 +404,8 @@ export default function BrochureForm({
           htmlFor="brochure-marketing-consent"
           className="cursor-pointer text-xs leading-5 text-[#5C7696]"
         >
-          I would also like to receive product updates, company news, offers
-          and promotional communications from Khanna Polyrib.
+          I would also like to receive product updates, company news, offers and
+          promotional communications from Khanna Polyrib.
         </label>
       </div>
 

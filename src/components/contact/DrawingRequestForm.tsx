@@ -456,7 +456,10 @@ export default function DrawingRequestForm() {
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           />
           <div className="min-w-0 text-xs leading-5 text-muted-foreground">
-            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
+            <label
+              htmlFor="drawing-mandatory-consent"
+              className="cursor-pointer"
+            >
               I have read and agree to the
             </label>{" "}
             <Link
@@ -467,7 +470,10 @@ export default function DrawingRequestForm() {
             >
               Privacy Policy
             </Link>{" "}
-            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
+            <label
+              htmlFor="drawing-mandatory-consent"
+              className="cursor-pointer"
+            >
               and
             </label>{" "}
             <Link
@@ -478,10 +484,13 @@ export default function DrawingRequestForm() {
             >
               Terms &amp; Conditions
             </Link>
-            <label htmlFor="drawing-mandatory-consent" className="cursor-pointer">
-              . I understand that Khanna Polyrib will use the information I provide
-              to process and respond to my request. I confirm that I am 18 years
-              or older, where applicable.
+            <label
+              htmlFor="drawing-mandatory-consent"
+              className="cursor-pointer"
+            >
+              . I understand that Khanna Polyrib will use the information I
+              provide to process and respond to my request. I confirm that I am
+              18 years or older, where applicable.
             </label>
           </div>
         </div>
@@ -512,8 +521,8 @@ export default function DrawingRequestForm() {
             <Send className="w-4 h-4" />
           </button>
           <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
-            Please attach at least one file. Our team will respond with a detailed
-            quote within 48 hours.
+            Please attach at least one file. Our team will respond with a
+            detailed quote within 48 hours.
           </p>
         </div>
       </div>

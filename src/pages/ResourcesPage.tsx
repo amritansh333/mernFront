@@ -392,8 +392,8 @@ export default function ResourcesPage() {
             </h3>
 
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Request a Quote or send us your engineering drawing and our team will respond within
-              48 hours.
+              Request a Quote or send us your engineering drawing and our team
+              will respond within 48 hours.
             </p>
           </div>
 

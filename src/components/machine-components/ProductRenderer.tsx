@@ -80,6 +80,8 @@ export default function ProductRenderer({
         title={product?.name}
         description={description}
         image={product?.image}
+        images={product?.images}
+        primaryImageId={product?.primaryImageId}
         features={normalizeStringList(product?.keyFeatures)}
         downloads={downloads}
         materials={product.materials ?? []}

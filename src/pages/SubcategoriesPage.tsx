@@ -6,174 +6,29 @@ import type { SubCategory } from "@/types/catalog";
 import LoadingState from "@/components/machine-components/LoadingState";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import bannerImage from "@/assets/hero-banner.webp";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
+import EntityImageCarousel from "@/components/image-gallery/EntityImageCarousel";
 
 function SubcategoryImageCarousel({
-  image,
-  slug,
+  entity,
   name,
 }: {
-  image?: string;
-  slug: string;
+  entity: {
+    images?: { id: string; url: string; order: number }[];
+    primaryImageId?: string | null;
+    image?: string;
+  };
   name: string;
 }) {
-  const [discoveredImages, setDiscoveredImages] = useState<string[]>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  const galleryImages = useMemo(
-    () => Array.from(new Set(discoveredImages)),
-    [discoveredImages],
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const updateMotionPreference = () => {
-      setReduceMotion(mediaQuery.matches);
-    };
-
-    updateMotionPreference();
-    mediaQuery.addEventListener("change", updateMotionPreference);
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateMotionPreference);
-    };
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    if (!image) {
-      setDiscoveredImages([]);
-      setActiveIndex(0);
-      return;
-    }
-
-    const directory = image.slice(0, image.lastIndexOf("/") + 1);
-    const extensionIndex = image.lastIndexOf(".");
-    const extension = extensionIndex >= 0 ? image.slice(extensionIndex) : "";
-    const filename = image.slice(
-      image.lastIndexOf("/") + 1,
-      extensionIndex >= 0 ? extensionIndex : undefined,
-    );
-
-    // Use the subcategory slug as the image filename base.
-    // Example: vacuum-formed-plastic-parts_1.jpeg
-    const baseSlug = slug || filename.replace(/[_-]\d+$/, "");
-
-    const candidates = [
-      image,
-      ...Array.from(
-        { length: 20 },
-        (_, index) => `${directory}${baseSlug}_${index + 1}${extension}`,
-      ),
-    ];
-
-    const checkImage = (src: string) =>
-      new Promise<boolean>((resolve) => {
-        const img = new Image();
-
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = `${API_BASE_URL}${src}`;
-      });
-
-    const discoverImages = async () => {
-      const results = await Promise.all(
-        candidates.map(async (src) => ({
-          src,
-          exists: await checkImage(src),
-        })),
-      );
-
-      if (cancelled) return;
-
-      const validImages = Array.from(
-        new Set(
-          results.filter((result) => result.exists).map((result) => result.src),
-        ),
-      );
-
-      setDiscoveredImages(validImages);
-      setActiveIndex(0);
-    };
-
-    void discoverImages();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [image, slug]);
-
-  useEffect(() => {
-    if (reduceMotion || galleryImages.length <= 1) return;
-
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % galleryImages.length);
-    }, 2000);
-
-    return () => window.clearInterval(interval);
-  }, [galleryImages.length, reduceMotion]);
-
   return (
-    <div className="card-image product-gallery relative aspect-[4/3] overflow-hidden">
-      {galleryImages.map((src, index) => {
-        const isActive = index === activeIndex;
-
-        return (
-          <img
-            key={src}
-            src={`${API_BASE_URL}${src}`}
-            alt={`${name} - image ${index + 1}`}
-            aria-hidden={!isActive}
-            className={`product-gallery-image absolute inset-0 h-full w-full object-cover ${
-              isActive ? "product-gallery-image-active" : ""
-            }`}
-            style={
-              {
-                "--gallery-index": index,
-              } as React.CSSProperties
-            }
-            loading={index === 0 ? "eager" : "lazy"}
-            decoding="async"
-          />
-        );
-      })}
-
-      {/* Image Progress Line */}
-      {galleryImages.length > 1 && (
-        <div
-          className="absolute bottom-0 left-0 right-0 z-10 flex h-1.5 gap-0.5"
-          role="group"
-          aria-label="Subcategory image progress"
-        >
-          {galleryImages.map((src, index) => (
-            <button
-              key={src}
-              type="button"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setActiveIndex(index);
-              }}
-              aria-label={`Show image ${index + 1} of ${galleryImages.length}`}
-              aria-current={index === activeIndex ? "true" : undefined}
-              className="relative h-full min-w-0 flex-1 overflow-hidden bg-white/60 transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#279ECE]"
-            >
-              <span
-                className={`absolute inset-0 origin-left transition-transform duration-300 ease-out ${
-                  index === activeIndex
-                    ? "scale-x-100 bg-[#279ECE]"
-                    : "scale-x-0 bg-[#279ECE]"
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <EntityImageCarousel
+      entity={entity}
+      name={name}
+      autoPlay
+      intervalMs={2000}
+      showNavigation={false}
+      className="card-image product-gallery aspect-[4/3]"
+    />
   );
 }
 
@@ -227,21 +82,26 @@ export default function SubcategoriesPage() {
   // This image will be displayed in the hero banner.
   const heroImage = useMemo(() => {
     const firstSubcategoryWithImage = subcategories.find(
-      (sub) => sub.image && sub.image.trim() !== "",
+      (sub) => getOrderedApiImages(sub).length > 0 || sub.image?.trim(),
     );
+    const primaryImage = firstSubcategoryWithImage
+      ? getOrderedApiImages(firstSubcategoryWithImage)[0]?.url ||
+        firstSubcategoryWithImage.image
+      : undefined;
 
-    return firstSubcategoryWithImage
-      ? `${API_BASE_URL}${firstSubcategoryWithImage.image}`
-      : bannerImage;
+    return primaryImage ? resolveApiAssetUrl(primaryImage) : bannerImage;
   }, [subcategories]);
 
   const heroImageAlt = useMemo(() => {
     const firstSubcategoryWithImage = subcategories.find(
-      (sub) => sub.image && sub.image.trim() !== "",
+      (sub) => getOrderedApiImages(sub).length > 0 || sub.image?.trim(),
     );
 
+    const primaryImage = firstSubcategoryWithImage
+      ? getOrderedApiImages(firstSubcategoryWithImage)[0]
+      : undefined;
     return firstSubcategoryWithImage
-      ? `${firstSubcategoryWithImage.name} product image`
+      ? primaryImage?.alt || `${firstSubcategoryWithImage.name} product image`
       : "Khanna Polyrib manufacturing facility";
   }, [subcategories]);
 
@@ -298,11 +158,7 @@ export default function SubcategoriesPage() {
                 to={`/products/${categorySlug}/${sub.slug}`}
                 className="product-card block group rounded-3xl overflow-hidden"
               >
-                <SubcategoryImageCarousel
-                  image={sub.image}
-                  slug={sub.slug}
-                  name={sub.name}
-                />
+                <SubcategoryImageCarousel entity={sub} name={sub.name} />
 
                 <div className="p-5">
                   <h3 className="font-heading font-bold text-charcoal text-md mb-2 group-hover:text-primary transition-colors duration-200">

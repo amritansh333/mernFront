@@ -4,6 +4,8 @@ export interface Category {
   slug: string;
   description?: string[];
   image?: string;
+  images?: EntityImage[];
+  primaryImageId?: string | null;
   order?: number;
 }
 
@@ -13,6 +15,8 @@ export interface SubCategory {
   slug: string;
   description?: string[];
   image?: string;
+  images?: EntityImage[];
+  primaryImageId?: string | null;
   order?: number;
 }
 
@@ -22,6 +26,8 @@ export interface Brand {
   slug: string;
   description?: string[];
   image?: string;
+  images?: EntityImage[];
+  primaryImageId?: string | null;
   order?: number;
 }
 
@@ -31,4 +37,19 @@ export interface Product {
   slug: string;
   description?: string[];
   image?: string;
+  images?: EntityImage[];
+  primaryImageId?: string | null;
+}
+export interface EntityImage {
+  id: string;
+  filename: string;
+  url: string;
+  alt?: string;
+  format?: string;
+  mimeType?: string;
+  size?: number;
+  width?: number;
+  height?: number;
+  order: number;
+  createdAt?: string | null;
 }

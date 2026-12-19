@@ -303,9 +303,9 @@ export default function BrochureOtp({
             htmlFor="brochure-otp-mandatory-consent"
             className="cursor-pointer"
           >
-            . I understand that Khanna Polyrib will use the information I provide
-            to process and respond to my request. I confirm that I am 18 years
-            or older, where applicable.
+            . I understand that Khanna Polyrib will use the information I
+            provide to process and respond to my request. I confirm that I am 18
+            years or older, where applicable.
           </label>
         </div>
       </div>
@@ -313,10 +313,7 @@ export default function BrochureOtp({
       <button
         type="submit"
         disabled={
-          !mandatoryConsent ||
-          otp.length !== 6 ||
-          isVerifying ||
-          isResending
+          !mandatoryConsent || otp.length !== 6 || isVerifying || isResending
         }
         className={buttonClassName}
       >
@@ -328,10 +325,7 @@ export default function BrochureOtp({
         type="button"
         onClick={handleResend}
         disabled={
-          !mandatoryConsent ||
-          countdown > 0 ||
-          isResending ||
-          isVerifying
+          !mandatoryConsent || countdown > 0 || isResending || isVerifying
         }
         className={secondaryButtonClassName}
       >

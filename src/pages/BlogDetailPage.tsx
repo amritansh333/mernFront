@@ -15,6 +15,7 @@ import { getBlogPostBySlug, getBlogPosts } from "@/lib/blogApi";
 import type { BlogPost, PostType } from "@/lib/blogApi";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import bannerImage from "@/assets/hero-banner.webp";
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
 
 const TYPE_COLOURS: Record<PostType, string> = {
   Blog: "bg-blue-50 text-blue-700",
@@ -161,9 +162,9 @@ export default function BlogDetailPage() {
         eyebrow={post.category || "Knowledge & Updates"}
         title={post.title}
         image={
-          post.galleryImages?.length
-            ? post.galleryImages[0]
-            : post.image || bannerImage
+          getOrderedApiImages(post)[0]?.url
+            ? resolveApiAssetUrl(getOrderedApiImages(post)[0].url)
+            : bannerImage
         }
         imageAlt={`${post.title} hero banner`}
         imagePosition="center center"
@@ -340,7 +341,9 @@ export default function BlogDetailPage() {
             <div className="overflow-hidden border border-primary bg-card shadow-sm rounded-3xl">
               <div className="aspect-[16/9] sm:aspect-[16/8] overflow-hidden">
                 <img
-                  src={post.image}
+                  src={resolveApiAssetUrl(
+                    getOrderedApiImages(post)[0]?.url || "",
+                  )}
                   alt={post.title}
                   className="h-full w-full object-cover"
                 />
@@ -459,22 +462,22 @@ export default function BlogDetailPage() {
 
             {/* Gallery */}
 
-            {isGallery &&
-              post.galleryImages &&
-              post.galleryImages.length > 0 && (
-                <section className="mt-12 sm:mt-14">
-                  <div className="mb-6">
-                    <p className="section-label">Gallery</p>
+            {isGallery && getOrderedApiImages(post).length > 1 && (
+              <section className="mt-12 sm:mt-14">
+                <div className="mb-6">
+                  <p className="section-label">Gallery</p>
 
-                    <h2 className="mt-1 text-2xl sm:text-3xl font-heading font-bold text-charcoal">
-                      Behind the scenes
-                    </h2>
-                  </div>
+                  <h2 className="mt-1 text-2xl sm:text-3xl font-heading font-bold text-charcoal">
+                    Behind the scenes
+                  </h2>
+                </div>
 
-                  <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-                    {post.galleryImages.map((image, index) => (
+                <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+                  {getOrderedApiImages(post)
+                    .slice(1)
+                    .map((image, index) => (
                       <div
-                        key={`${image}-${index}`}
+                        key={`${image.id}-${index}`}
                         className={`group overflow-hidden border border-border bg-card rounded-xl ${
                           index === 0 ? "sm:col-span-2" : ""
                         }`}
@@ -487,16 +490,16 @@ export default function BlogDetailPage() {
                           }
                         >
                           <img
-                            src={image}
+                            src={resolveApiAssetUrl(image.url)}
                             alt={`${post.title} gallery ${index + 1}`}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
                       </div>
                     ))}
-                  </div>
-                </section>
-              )}
+                </div>
+              </section>
+            )}
           </article>
 
           {/* SIDEBAR */}
@@ -656,7 +659,9 @@ export default function BlogDetailPage() {
                 >
                   <div className="aspect-video overflow-hidden">
                     <img
-                      src={related.image}
+                      src={resolveApiAssetUrl(
+                        getOrderedApiImages(related)[0]?.url || "",
+                      )}
                       alt={related.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

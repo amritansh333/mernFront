@@ -7353,8 +7353,14 @@
       rgba(39, 158, 206, 0.022) 19px,
       rgba(39, 158, 206, 0.022) 20px
     );
-  background-size: 32px 32px, 32px 32px, 64px 64px;
-  background-position: 0 0, 0 0, 0 0;
+  background-size:
+    32px 32px,
+    32px 32px,
+    64px 64px;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
 }
 
 .footer-professional-pattern > * {

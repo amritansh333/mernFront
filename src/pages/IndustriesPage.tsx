@@ -28,6 +28,7 @@ import {
 import LoadingState from "@/components/machine-components/LoadingState";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import industryImage from "@/assets/industryHeroBanner.webp";
+import EntityImageCarousel from "@/components/image-gallery/EntityImageCarousel";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
@@ -51,6 +52,8 @@ interface Industry {
   slug: string;
   subtitle: string;
   image: string;
+  images?: Array<{ id: string; url: string; alt?: string; order?: number }>;
+  primaryImageId?: string | null;
   intro: string;
   capabilities: string[];
   details: IndustryDetail[];
@@ -219,15 +222,15 @@ export default function IndustriesPage() {
                     className="category-card group !grid !grid-rows-[auto_minmax(0,1fr)] h-full min-w-0 overflow-hidden rounded-3xl sm:rounded-3xl border border-primary/70 bg-white !p-0 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                   >
                     {/* Industry Image - Edge to Edge, No White Gaps */}
-                    <div className="w-full shrink-0 overflow-hidden bg-white p-0 m-0 leading-[0]">
-                      {ind.image && (
-                        <img
-                          src={getImageUrl(ind.image)}
-                          alt={ind.title || ind.name}
-                          className="block w-full h-auto m-0 p-0 object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                          loading="lazy"
-                        />
-                      )}
+                    <div className="w-full h-32 sm:h-40 lg:h-48 shrink-0 overflow-hidden bg-white p-0 m-0 leading-[0]">
+                      <EntityImageCarousel
+                        entity={ind}
+                        name={ind.title || ind.name}
+                        autoPlay
+                        intervalMs={2200}
+                        showNavigation={false}
+                        className="h-full w-full"
+                      />
                     </div>
 
                     {/* Industry Content */}

@@ -527,9 +527,9 @@ export default function QuoteRequestForm({
               Terms &amp; Conditions
             </Link>
             <label htmlFor="quote-mandatory-consent" className="cursor-pointer">
-              . I understand that Khanna Polyrib will use the information I provide
-              to process and respond to my request. I confirm that I am 18 years
-              or older, where applicable.
+              . I understand that Khanna Polyrib will use the information I
+              provide to process and respond to my request. I confirm that I am
+              18 years or older, where applicable.
             </label>
           </div>
         </div>

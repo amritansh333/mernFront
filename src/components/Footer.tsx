@@ -466,7 +466,7 @@ export function Footer() {
               href="https://www.vigyapanam.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 text-white/95 hover:text-primary-light transition-colors duration-200 text-[10px] sm:text-xs hover:underline lg:justify-self-end whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1 text-white hover:text-amber-300 transition-colors duration-200 text-[10px] sm:text-xs underline lg:justify-self-end whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5 text-primary-light shrink-0" />
               Designed & Developed by Vigyapanam Digi Solutions

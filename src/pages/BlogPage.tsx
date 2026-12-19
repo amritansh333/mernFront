@@ -7,6 +7,7 @@ import { useScrollFade } from "@/hooks/useScrollFade";
 import { getBlogPosts } from "@/lib/blogApi";
 import type { BlogPost, PostType } from "@/lib/blogApi";
 import { resolveApiAssetUrl } from "@/lib/assetUrl";
+import { getOrderedApiImages } from "@/lib/assetUrl";
 
 type FilterType = "All" | PostType;
 
@@ -249,7 +250,9 @@ export default function BlogPage() {
                 ================================================= */}
                 <div className="aspect-video overflow-hidden">
                   <img
-                    src={resolveApiAssetUrl(post.image)}
+                    src={resolveApiAssetUrl(
+                      getOrderedApiImages(post)[0]?.url || "",
+                    )}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"

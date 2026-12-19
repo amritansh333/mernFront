@@ -4,6 +4,8 @@
 // ============================================================
 
 import { useMemo } from "react";
+import basePlatePcclear from "@/assets/pcclear-base-plate-standard-profiles.webp";
+import louversPcclear from "@/assets/pcclear-louvers-standard-profiles.webp";
 
 interface PCClearBasePlateLouversSectionProps {
   productSlug?: string;
@@ -60,7 +62,7 @@ export default function PCClearBasePlateLouversSection({
     if (slug === "pcclear-base-plate") {
       return {
         title: "BASE PLATES",
-        image: "/images/pc-clear/pcclear-base-plate-standard-profiles.png",
+        image: basePlatePcclear,
         alt: "PCClear Base Plates standard profiles",
         productionProgram: basePlateProductionProgram,
       };
@@ -69,7 +71,7 @@ export default function PCClearBasePlateLouversSection({
     if (slug === "pcclear-louvers") {
       return {
         title: "LOUVERS",
-        image: "/images/pc-clear/pcclear-louvers-standard-profiles.png",
+        image: louversPcclear,
         alt: "PCClear Louvers standard profiles",
         productionProgram: louversProductionProgram,
       };

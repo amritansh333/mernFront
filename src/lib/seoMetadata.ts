@@ -26,7 +26,8 @@ export interface SeoResolveEnvelope {
 
 export const DEFAULT_SEO_METADATA: SeoMetadataResponse = {
   title: "Khanna Polyrib Pvt. Ltd.",
-  description: "Khanna Polyrib Pvt. Ltd. – Engineering Thermoplastic Solutions.",
+  description:
+    "Khanna Polyrib Pvt. Ltd. – Engineering Thermoplastic Solutions.",
   canonical: "",
   robots: "",
   og: {
@@ -151,15 +152,17 @@ function setLink(selector: string, rel: string, href: string): void {
 }
 
 function setJsonLd(values: unknown[] | null | undefined): void {
-  const scripts = Array.from(document.head.querySelectorAll<HTMLScriptElement>(
-    'script[type="application/ld+json"][data-seo-managed="true"]',
-  ));
+  const scripts = Array.from(
+    document.head.querySelectorAll<HTMLScriptElement>(
+      'script[type="application/ld+json"][data-seo-managed="true"]',
+    ),
+  );
   let script = scripts[0] ?? null;
   scripts.slice(1).forEach((duplicate) => duplicate.remove());
 
   if (!script) {
     script = document.head.querySelector<HTMLScriptElement>(
-    'script[type="application/ld+json"][data-seo-managed="true"]',
+      'script[type="application/ld+json"][data-seo-managed="true"]',
     );
   }
   const cleanValues = Array.isArray(values)

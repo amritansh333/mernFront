@@ -30,6 +30,8 @@ import {
 import LoadingState from "@/components/machine-components/LoadingState";
 import type { LucideIcon } from "lucide-react";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
+import EntityImageCarousel from "@/components/image-gallery/EntityImageCarousel";
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
@@ -55,6 +57,8 @@ interface Industry {
   slug: string;
   subtitle: string;
   image: string;
+  images?: Array<{ id: string; url: string; alt?: string; order?: number }>;
+  primaryImageId?: string | null;
   gallery?: string[];
   intro: string;
   capabilities: string[];
@@ -258,8 +262,12 @@ export default function IndustryDetailPage() {
   const data = industry;
 
   // Use the industry image as the gallery fallback when no gallery is provided.
-  const galleryImages =
-    data.gallery?.length > 0 ? data.gallery : data.image ? [data.image] : [];
+  const galleryImages = getOrderedApiImages(data).map((image) => image.url);
+  if (galleryImages.length === 0 && data.image) galleryImages.push(data.image);
+  const orderedImages = getOrderedApiImages(data);
+  const primaryUrl = orderedImages[0]?.url
+    ? resolveApiAssetUrl(orderedImages[0].url)
+    : getImageUrl(data.image);
 
   // Materials are returned separately by the backend.
   const materials = data.materials || [];
@@ -271,9 +279,19 @@ export default function IndustryDetailPage() {
         eyebrow={data.subtitle || ""}
         title={data.title || data.name}
         highlight="Industry"
-        image={getImageUrl(data.image)}
+        image={primaryUrl}
         imageAlt={`${data.title || data.name} industry`}
         imagePosition="center center"
+        imageContent={
+          <EntityImageCarousel
+            entity={data}
+            name={`${data.title || data.name} industry`}
+            autoPlay
+            intervalMs={2600}
+            showNavigation
+            className="h-full w-full"
+          />
+        }
         breadcrumbs={[
           { label: "Home", to: "/" },
           { label: "Industries", to: "/industries" },

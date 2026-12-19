@@ -56,14 +56,10 @@ import StickyProductActions from "@/components/product/StickyProductActions";
 import { BrochureModal, BrochureUnavailablePopup } from "@/components/brochure";
 import OverlayPortal from "@/components/overlay/OverlayPortal";
 import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
-
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
-const MAX_ADDITIONAL_IMAGES = 12;
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
 
 const resolveProductImageUrl = (src: string) => {
-  if (/^(?:https?:)?\/\//i.test(src)) return src;
-  const baseUrl = BASE_URL.replace(/\/$/, "");
-  return `${baseUrl}${src.startsWith("/") ? src : `/${src}`}`;
+  return resolveApiAssetUrl(src);
 };
 
 const clampZoom = (value: number) => Math.min(3, Math.max(1, value));
@@ -122,7 +118,6 @@ export default function ProductDetailPage() {
   const [subcategory, setSubcategory] = useState<SubCategory | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
-  const [discoveredImages, setDiscoveredImages] = useState<string[]>([]);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [failedImages, setFailedImages] = useState<Set<string>>(
     () => new Set(),
@@ -209,16 +204,10 @@ export default function ProductDetailPage() {
   }, [categorySlug, productSlug, subcategorySlug]);
 
   const images = useMemo(() => {
-    const additionalImages =
-      discoveredImages[0] === product?.image ? discoveredImages.slice(1) : [];
-    return Array.from(
-      new Set(
-        [product?.image, ...additionalImages].filter((image): image is string =>
-          Boolean(image),
-        ),
-      ),
-    );
-  }, [discoveredImages, product?.image]);
+    const ordered = getOrderedApiImages(product);
+    if (ordered.length) return ordered.map((image) => image.url);
+    return product?.image ? [product.image] : [];
+  }, [product]);
 
   const galleryImages = useMemo(
     () => images.filter((image) => !failedImages.has(image)),
@@ -302,7 +291,6 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     setCurrentImage(0);
-    setDiscoveredImages([]);
     setFailedImages(new Set());
     setIsLightboxOpen(false);
     setZoomScale(1);
@@ -323,94 +311,6 @@ export default function ProductDetailPage() {
       mediaQuery.removeEventListener("change", updateMotionPreference);
     };
   }, []);
-
-  useEffect(() => {
-    if (!product?.image) {
-      setDiscoveredImages([]);
-      return;
-    }
-
-    let cancelled = false;
-    const primaryImage = product.image;
-    const cleanImage = primaryImage.split(/[?#]/, 1)[0];
-    const imageDirectory = cleanImage.slice(0, cleanImage.lastIndexOf("/") + 1);
-    const imageFilename = cleanImage.slice(cleanImage.lastIndexOf("/") + 1);
-    const extensionIndex = imageFilename.lastIndexOf(".");
-    const extension =
-      extensionIndex >= 0 ? imageFilename.slice(extensionIndex) : "";
-    const filenameWithoutExtension =
-      extensionIndex >= 0
-        ? imageFilename.slice(0, extensionIndex)
-        : imageFilename;
-    const baseFilename = filenameWithoutExtension.replace(/[_-]\d+$/, "");
-    const urlSuffix = primaryImage.match(/[?#].*$/)?.[0] ?? "";
-    const seen = new Set([primaryImage]);
-    const discovered = [primaryImage];
-    let activeProbeController: AbortController | null = null;
-    let activeProbeTimer: number | null = null;
-
-    setDiscoveredImages([primaryImage]);
-    setFailedImages(new Set());
-    setCurrentImage(0);
-
-    const checkImage = (candidate: string) =>
-      new Promise<boolean>((resolve) => {
-        const controller = new AbortController();
-        activeProbeController = controller;
-        activeProbeTimer = window.setTimeout(() => controller.abort(), 8000);
-        void fetch(resolveProductImageUrl(candidate), {
-          method: "HEAD",
-          signal: controller.signal,
-        })
-          .then((response) => resolve(response.ok))
-          .catch(() => resolve(false))
-          .finally(() => {
-            if (activeProbeTimer !== null) {
-              window.clearTimeout(activeProbeTimer);
-              activeProbeTimer = null;
-            }
-            activeProbeController = null;
-          });
-      });
-
-    const discoverImages = async () => {
-      let additionalCount = 0;
-      for (
-        let number = 1;
-        number <= MAX_ADDITIONAL_IMAGES &&
-        additionalCount < MAX_ADDITIONAL_IMAGES;
-        number += 1
-      ) {
-        let foundAtThisIndex = false;
-        for (const separator of ["_", "-"]) {
-          if (cancelled) return;
-          const candidate = `${imageDirectory}${baseFilename}${separator}${number}${extension}${urlSuffix}`;
-          if (seen.has(candidate)) {
-            foundAtThisIndex = true;
-            continue;
-          }
-          seen.add(candidate);
-          if (await checkImage(candidate)) {
-            if (cancelled) return;
-            foundAtThisIndex = true;
-            additionalCount += 1;
-            discovered.push(candidate);
-            setDiscoveredImages([...discovered]);
-            if (additionalCount >= MAX_ADDITIONAL_IMAGES) break;
-          }
-        }
-        if (!foundAtThisIndex) break;
-      }
-    };
-
-    void discoverImages();
-
-    return () => {
-      cancelled = true;
-      if (activeProbeTimer !== null) window.clearTimeout(activeProbeTimer);
-      activeProbeController?.abort();
-    };
-  }, [product?.image]);
 
   useEffect(() => {
     if (
@@ -593,11 +493,10 @@ export default function ProductDetailPage() {
     return <Navigate to="/products" replace />;
   }
 
-  // Use the respective product image in the hero banner.
-  const heroImage = product?.image
-    ? product.image.startsWith("http")
-      ? product.image
-      : `${BASE_URL}${product.image}`
+  const heroImageSource =
+    getOrderedApiImages(product)[0]?.url || product?.image;
+  const heroImage = heroImageSource
+    ? resolveProductImageUrl(heroImageSource) || bannerImage
     : bannerImage;
 
   const pageTexture = {

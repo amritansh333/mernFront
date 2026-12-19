@@ -13,3 +13,29 @@ export function resolveApiAssetUrl(value?: unknown) {
 
   return `${baseUrl}${path}`;
 }
+
+export interface ApiImageObject {
+  id: string;
+  url: string;
+  order: number;
+}
+
+export function getOrderedApiImages(
+  entity:
+    | { images?: ApiImageObject[]; primaryImageId?: string | null }
+    | null
+    | undefined,
+): ApiImageObject[] {
+  const images = Array.isArray(entity?.images) ? [...entity.images] : [];
+  const ordered = images.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  if (!entity?.primaryImageId) return ordered;
+  const primaryIndex = ordered.findIndex(
+    (image) => image.id === entity.primaryImageId,
+  );
+  if (primaryIndex <= 0) return ordered;
+  return [
+    ordered[primaryIndex],
+    ...ordered.slice(0, primaryIndex),
+    ...ordered.slice(primaryIndex + 1),
+  ];
+}

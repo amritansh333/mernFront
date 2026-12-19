@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import type { Category } from "@/types/catalog";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
 import LoadingState from "@/components/machine-components/LoadingState";
-import bannerImage from "@/assets/hero-banner.webp";
+import bannerImage from "@/assets/products-polyrib.webp";
 // Semi-finished product gallery
 import semiFinishedImage1 from "@/assets/semi-finished-products_1.webp";
 import semiFinishedImage2 from "@/assets/semi-finished-products_2.webp";

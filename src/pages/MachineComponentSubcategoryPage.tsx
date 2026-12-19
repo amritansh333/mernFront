@@ -31,12 +31,7 @@ import SidebarSearch from "@/components/machine-components/SidebarSearch";
 import { useMachineComponents } from "@/hooks/useMachineComponents";
 import { getMachineComponentSubcategory } from "@/lib/machineComponentApi";
 
-import type {
-  MachineComponentDownload,
-  MachineComponentHierarchy,
-  MachineComponentMaterial,
-  MachineComponentValue,
-} from "@/types/machineComponent";
+import type { MachineComponentSubcategoryData } from "@/types/machineComponent";
 import type { ProductInterestContext } from "@/types/product";
 import useOverlayLifecycle from "@/hooks/useOverlayLifecycle";
 
@@ -48,39 +43,6 @@ const WHATSAPP_MESSAGE =
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   WHATSAPP_MESSAGE,
 )}`;
-
-interface SubcategoryProduct {
-  name: string;
-  slug: string;
-  path: string;
-  image: string;
-  description: string[];
-  keyFeatures: string[];
-}
-
-interface SubcategoryPageData {
-  name: string;
-  slug: string;
-  path: string;
-  image: string;
-
-  heroTitle: string;
-  heroSubtitle: string;
-
-  description: string[];
-
-  applications: string[];
-
-  technicalCharacteristics: string[];
-
-  specifications: Record<string, MachineComponentValue>;
-
-  downloads: MachineComponentDownload[];
-
-  products: SubcategoryProduct[];
-  hierarchy?: MachineComponentHierarchy;
-  materials?: MachineComponentMaterial[];
-}
 
 // ============================================================
 // RIPLA CUTTING BOARD - SOURCE TABLE DATA
@@ -880,7 +842,7 @@ export default function MachineComponentSubcategoryPage() {
   }, [location.pathname]);
 
   const [subcategoryData, setSubcategoryData] =
-    useState<SubcategoryPageData | null>(null);
+    useState<MachineComponentSubcategoryData | null>(null);
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -1241,6 +1203,8 @@ export default function MachineComponentSubcategoryPage() {
               title={subcategoryData.heroTitle || subcategoryData.name}
               description={subcategoryData.description}
               image={subcategoryData.image}
+              images={subcategoryData.images}
+              primaryImageId={subcategoryData.primaryImageId}
               imageSlug={subcategoryData.slug || subcategory}
               features={subcategoryData.technicalCharacteristics}
               downloads={subcategoryData.downloads}

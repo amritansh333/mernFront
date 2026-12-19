@@ -314,7 +314,8 @@ const CustomisedPlasticSheets: React.FC = () => {
   };
 
   return (
-    <section style={pageTexture}
+    <section
+      style={pageTexture}
       className="min-h-screen bg-white customised-sheets-page"
       aria-labelledby="custom-sheets-heading"
     >

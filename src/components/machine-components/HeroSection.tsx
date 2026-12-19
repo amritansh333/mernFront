@@ -13,9 +13,10 @@ import {
   ZoomIn,
 } from "lucide-react";
 import MachineBreadcrumbs from "@/components/machine-components/MachineBreadcrumbs";
-import { resolveApiAssetUrl } from "@/lib/assetUrl";
+import { getOrderedApiImages, resolveApiAssetUrl } from "@/lib/assetUrl";
 import type {
   MachineComponentDownload,
+  MachineComponentImage,
   MachineComponentMaterial,
 } from "@/types/machineComponent";
 import type { ProductInterestContext } from "@/types/product";
@@ -25,6 +26,8 @@ interface HeroSectionProps {
   title?: string;
   description: string[];
   image?: string;
+  images?: MachineComponentImage[];
+  primaryImageId?: string | null;
   imageSlug?: string;
   features: string[];
   downloads: MachineComponentDownload[];
@@ -32,12 +35,14 @@ interface HeroSectionProps {
   showActionButtons?: boolean;
   quoteState?: { productInterest: ProductInterestContext };
 }
-const AUTOPLAY_INTERVAL = 1500;
+const AUTOPLAY_INTERVAL = 2000;
 const MAX_IMAGE_COUNT = 1000;
 export default function HeroSection({
   title,
   description,
   image,
+  images = [],
+  primaryImageId,
   imageSlug,
   features,
   downloads,
@@ -45,7 +50,10 @@ export default function HeroSection({
   showActionButtons = false,
   quoteState,
 }: HeroSectionProps) {
-  const imageUrl = resolveApiAssetUrl(image);
+  const orderedImages = getOrderedApiImages({ images, primaryImageId });
+  const imageUrl = orderedImages.length
+    ? resolveApiAssetUrl(orderedImages[0].url)
+    : resolveApiAssetUrl(image);
   const pdf = downloads[0];
   const materialNames = useMemo(
     () =>
@@ -73,20 +81,21 @@ export default function HeroSection({
     const match = cleanPath.match(/\.(jpe?g|png|webp|avif|gif)$/i);
     return match?.[1]?.toLowerCase() ?? "jpeg";
   }, [image]);
-  const [discoveredImages, setDiscoveredImages] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
   useOverlayLifecycle(isZoomed);
   const galleryImages = useMemo(() => {
-    const images = discoveredImages.length
-      ? discoveredImages
+    const allImages = orderedImages.length
+      ? orderedImages
+          .map((image) => resolveApiAssetUrl(image.url))
+          .filter(Boolean)
       : imageUrl
         ? [imageUrl]
         : [];
-    return Array.from(new Set(images));
-  }, [discoveredImages, imageUrl]);
+    return Array.from(new Set(allImages));
+  }, [orderedImages, imageUrl]);
   const activeImage = galleryImages[activeIndex] ?? imageUrl;
   const showPrevious = useCallback(() => {
     if (galleryImages.length < 2) return;
@@ -101,86 +110,6 @@ export default function HeroSection({
   const closeZoom = useCallback(() => {
     setIsZoomed(false);
   }, []);
-  // Discover numbered product images without requiring a backend change.
-  //
-  // Expected files:
-  // placoss_1.jpeg
-  // placoss_2.jpeg
-  // placoss_3.jpeg
-  //
-  // Missing image numbers are skipped. The scan stops after a consecutive
-  // run of missing files so it doesn't request all 1000 images unnecessarily.
-  useEffect(() => {
-    if (!productSlug || !imageUrl) {
-      setDiscoveredImages(imageUrl ? [imageUrl] : []);
-      return;
-    }
-    let cancelled = false;
-    let consecutiveMisses = 0;
-    let nextIndex = 1;
-    const discovered: string[] = [];
-    const directory = imageUrl.substring(0, imageUrl.lastIndexOf("/") + 1);
-    const extensions = Array.from(
-      new Set([imageExtension, "jpeg", "jpg", "png", "webp", "avif"]),
-    );
-    const scanNext = async () => {
-      while (
-        !cancelled &&
-        nextIndex <= MAX_IMAGE_COUNT &&
-        consecutiveMisses < 3
-      ) {
-        const currentIndex = nextIndex++;
-        let foundImage: string | null = null;
-        for (const extension of extensions) {
-          if (cancelled) return;
-          const candidate = resolveApiAssetUrl(
-            `${directory}${productSlug}_${currentIndex}.${extension}`,
-          );
-          if (!candidate) continue;
-          try {
-            const exists = await new Promise<boolean>((resolve) => {
-              const probe = new Image();
-              probe.onload = () => resolve(true);
-              probe.onerror = () => resolve(false);
-              probe.src = candidate;
-            });
-            if (exists) {
-              foundImage = candidate;
-              break;
-            }
-          } catch {
-            // Continue checking supported extensions.
-          }
-        }
-        if (cancelled) return;
-        if (foundImage) {
-          discovered.push(foundImage);
-          consecutiveMisses = 0;
-          setDiscoveredImages([...discovered]);
-        } else {
-          consecutiveMisses++;
-        }
-      }
-      if (!cancelled) {
-        setDiscoveredImages((current) => {
-          const combined = Array.from(
-            new Set([
-              ...(current.length ? current : imageUrl ? [imageUrl] : []),
-              ...discovered,
-            ]),
-          );
-          return combined;
-        });
-      }
-    };
-    // Include the original product image while numbered images are loading.
-    setDiscoveredImages([imageUrl]);
-    setActiveIndex(0);
-    void scanNext();
-    return () => {
-      cancelled = true;
-    };
-  }, [productSlug, imageUrl, imageExtension]);
   // Keep the selected index valid if the available gallery changes.
   useEffect(() => {
     setActiveIndex((current) =>

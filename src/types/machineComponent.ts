@@ -32,6 +32,20 @@ export interface MachineComponentIndustry {
   path?: string;
 }
 
+export interface MachineComponentImage {
+  id: string;
+  filename?: string;
+  url: string;
+  alt?: string;
+  format?: string;
+  mimeType?: string;
+  size?: number;
+  width?: number;
+  height?: number;
+  order: number;
+  createdAt?: string | null;
+}
+
 export interface MachineComponentProduct {
   hierarchy: MachineComponentHierarchy;
   _id?: string;
@@ -40,6 +54,8 @@ export interface MachineComponentProduct {
   description?: string | string[];
   path?: string;
   image?: string;
+  images?: MachineComponentImage[];
+  primaryImageId?: string | null;
   keyFeatures?: string[];
   specifications?: Record<string, MachineComponentValue>;
   applications?: string[];
@@ -50,6 +66,36 @@ export interface MachineComponentProduct {
   industries?: MachineComponentIndustry[];
   brochureId?: string | null;
   hasBrochure?: boolean;
+}
+
+export interface MachineComponentSubcategoryProduct {
+  name: string;
+  slug: string;
+  path: string;
+  image?: string;
+  images?: MachineComponentImage[];
+  primaryImageId?: string | null;
+  description: string[];
+  keyFeatures: string[];
+}
+
+export interface MachineComponentSubcategoryData {
+  name: string;
+  slug: string;
+  path: string;
+  image?: string;
+  images?: MachineComponentImage[];
+  primaryImageId?: string | null;
+  heroTitle: string;
+  heroSubtitle: string;
+  description: string[];
+  applications: string[];
+  technicalCharacteristics: string[];
+  specifications: Record<string, MachineComponentValue>;
+  downloads: MachineComponentDownload[];
+  products: MachineComponentSubcategoryProduct[];
+  hierarchy?: MachineComponentHierarchy;
+  materials?: MachineComponentMaterial[];
 }
 
 export interface MachineComponentDataDetails {

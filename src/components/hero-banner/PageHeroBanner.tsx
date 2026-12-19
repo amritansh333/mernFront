@@ -30,6 +30,7 @@ interface PageHeroBannerProps {
 
   /* Optional class for page-specific customization */
   className?: string;
+  imageContent?: React.ReactNode;
 }
 
 export default function PageHeroBanner({
@@ -52,6 +53,7 @@ export default function PageHeroBanner({
   height = "clamp(190px, 18vw, 275px)",
 
   className = "",
+  imageContent,
 }: PageHeroBannerProps) {
   const defaultBreadcrumbs: PageHeroBreadcrumb[] = [
     { label: "Home", to: "/" },
@@ -117,13 +119,15 @@ export default function PageHeroBanner({
 
       {/* RIGHT: IMAGE */}
       <div className="page-hero-image">
-        <img
-          src={image}
-          alt={imageAlt}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
+        {imageContent ?? (
+          <img
+            src={image}
+            alt={imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
 
         <div className="page-hero-image-overlay" />
       </div>
