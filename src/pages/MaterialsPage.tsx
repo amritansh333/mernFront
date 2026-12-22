@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, ChevronRight, FlaskConical, Package } from "lucide-react";
 import { useScrollFade } from "@/hooks/useScrollFade";
 import PageHeroBanner from "@/components/hero-banner/PageHeroBanner";
@@ -57,10 +57,10 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
 export default function MaterialsPage() {
   const { slug } = useParams();
-
-  const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
   const [materials, setMaterials] = useState<Material[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const detailRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -116,9 +116,19 @@ export default function MaterialsPage() {
     };
   }, []);
 
+  // Automatically scroll to the selected material's expanded details
   useEffect(() => {
-    setSelected(slug ?? null);
-  }, [slug]);
+    if (!slug || isLoading || !materials.length) return;
+
+    const animationFrame = requestAnimationFrame(() => {
+      detailRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [slug, isLoading, materials]);
 
   // Always call hooks before conditional returns
   const ref = useScrollFade() as React.RefObject<HTMLElement>;
@@ -161,13 +171,20 @@ export default function MaterialsPage() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10"
         >
           {materials.map((m) => {
-            const isSelected = selected === m.slug;
+            const isSelected = slug === m.slug;
 
             return (
               <React.Fragment key={m.slug}>
                 {/* CARD */}
                 <button
-                  onClick={() => setSelected(isSelected ? null : m.slug)}
+                  type="button"
+                  onClick={() => {
+                    if (isSelected) {
+                      navigate("/materials");
+                    } else {
+                      navigate(`/materials/${m.slug}`);
+                    }
+                  }}
                   className={`group text-left p-5 border-2 transition-all duration-200 rounded-3xl ${
                     isSelected
                       ? "border-primary bg-primary/5 shadow-card"
@@ -213,7 +230,11 @@ export default function MaterialsPage() {
 
                 {/* INLINE EXPANDED SECTION */}
                 {isSelected && (
-                  <div className="col-span-1 sm:col-span-2 lg:col-span-3 border border border-primary p-8 animate-fade-in rounded-3xl bg-white">
+                  <div
+                    ref={detailRef}
+                    id={`material-details-${m.slug}`}
+                    className="col-span-1 sm:col-span-2 lg:col-span-3 border border-primary p-8 animate-fade-in rounded-3xl bg-white scroll-mt-32"
+                  >
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                       <div className="lg:col-span-2">
                         <div className="flex flex-wrap items-start gap-3 mb-4">
