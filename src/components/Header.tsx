@@ -734,7 +734,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               to="/contact?tab=quote"
-              className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+              className="group inline-flex items-center justify-center gap-2 rounded-3xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
             >
               <PenLine className="h-4 w-4" />
 
@@ -925,7 +925,7 @@ export function Header() {
             <div className="pt-4 flex justify-center">
               <Link
                 to="/contact"
-                className="group inline-flex w-fit items-center justify-center gap-2 rounded-2xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#279ECE]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
+                className="group inline-flex w-fit items-center justify-center gap-2 rounded-3xl border border-primary bg-gradient-to-r from-[#279ECE] to-[#1F7FA8] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#279ECE]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#279ECE] focus-visible:ring-offset-2"
               >
                 <PenLine className="h-4 w-4" />
 

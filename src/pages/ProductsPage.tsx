@@ -270,7 +270,7 @@ export default function ProductsPage() {
               <Link
                 key={b.name}
                 to={b.href}
-                className="p-4 border border-primary bg-card hover:border-primary hover:shadow-card group transition-all duration-200 text-center rounded-xl"
+                className="p-4 border border-primary bg-card hover:border-primary hover:shadow-card group transition-all duration-200 text-center rounded-3xl"
               >
                 <div className="font-heading font-bold text-charcoal group-hover:text-primary text-sm transition-colors duration-200">
                   {b.name}

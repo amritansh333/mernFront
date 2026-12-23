@@ -1480,7 +1480,7 @@ function IndustriesSection() {
               <Link
                 key={ind.abbr}
                 to={`/industries/${ind.slug}`}
-                className="industries-motion-card group flex items-center gap-2.5 px-4 py-2.5 border border-primary bg-card hover:border-primary hover:text-primary text-sm font-medium text-charcoal-light transition-all duration-200 rounded-2xl"
+                className="industries-motion-card group flex items-center gap-2.5 px-4 py-2.5 border border-primary bg-card hover:border-primary hover:text-primary text-sm font-medium text-charcoal-light transition-all duration-200 rounded-3xl"
                 style={
                   {
                     "--industry-index": index,
@@ -1567,7 +1567,7 @@ function InfrastructureSection() {
           </p>
           <Link
             to="/manufacturing-capabilities"
-            className="mt-5 inline-flex items-center gap-2 border border-primary/50 bg-primary/60 text-white px-5 py-3 text-sm font-semibold transition-colors hover:bg-primary rounded-xl"
+            className="mt-5 inline-flex items-center gap-2 border border-primary/50 bg-primary/60 text-white px-5 py-3 text-sm font-semibold transition-colors hover:bg-primary rounded-3xl"
           >
             Explore Manufacturing Capabilities
             <ArrowRight className="h-4 w-4" />
@@ -2150,7 +2150,7 @@ const Index = () => {
           <div className="polyrib-cta-button-wrapper flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               to="/contact?tab=quote"
-              className="inline-flex items-center gap-2 px-7 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-surface-subtle transition-colors duration-200 rounded-xl"
+              className="inline-flex items-center gap-2 px-7 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-surface-subtle transition-colors duration-200 rounded-3xl"
             >
               Request a Quote <PenLine className="w-4 h-4" />
             </Link>

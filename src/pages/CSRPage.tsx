@@ -616,14 +616,14 @@ export default function CSRPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-gray-100 transition-colors duration-200 rounded-2xl"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground text-primary text-sm font-bold hover:bg-gray-100 transition-colors duration-200 rounded-3xl"
             >
               Download Report <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-primary-foreground text-sm font-semibold hover:bg-white/10 transition-colors duration-200 rounded-2xl"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-primary-foreground text-sm font-semibold hover:bg-white/10 transition-colors duration-200 rounded-3xl"
             >
               Contact Us
             </Link>

@@ -639,7 +639,7 @@ export default function CareersPage() {
                       openApplicationForm("General / Speculative Application")
                     }
 
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] text-white text-sm font-semibold hover:bg-green-700 transition-colors duration-200 rounded-xl shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] text-white text-sm font-semibold hover:bg-green-700 transition-colors duration-200 rounded-3xl shadow-sm"
                   >
                     Submit Your Profile
                     <ArrowRight className="w-4 h-4" />
@@ -652,7 +652,7 @@ export default function CareersPage() {
 
                     rel="noopener noreferrer"
 
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-green-300 text-[#25D366] text-sm font-semibold backdrop-blur-md hover:bg-green-50 transition-colors duration-200 rounded-xl "
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-green-300 text-[#25D366] text-sm font-semibold backdrop-blur-md hover:bg-green-50 transition-colors duration-200 rounded-3xl "
                   >
                     <MessageCircle className="w-4 h-4" />
                     Chat on WhatsApp

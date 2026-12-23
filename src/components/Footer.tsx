@@ -175,7 +175,7 @@ export function Footer() {
                   w-full sm:w-auto
                   gap-2 px-4 py-2.5
                   bg-white text-primary
-                  rounded-xl
+                  rounded-3xl
                   font-semibold text-xs sm:text-sm
                   shadow-md shadow-black/10
                   hover:bg-white/90

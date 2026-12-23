@@ -159,7 +159,7 @@ export default function ContactPage() {
                 type="button"
                 onClick={() => handleTabChange("quote")}
                 aria-pressed={activeTab === "quote"}
-                className={`group ${tabButtonBase} transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
+                className={`group ${tabButtonBase} transition-all duration-300 rounded-3xl ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
                   activeTab === "quote"
                     ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20"
                     : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
@@ -174,7 +174,7 @@ export default function ContactPage() {
                 type="button"
                 onClick={() => handleTabChange("drawing")}
                 aria-pressed={activeTab === "drawing"}
-                className={`group ${tabButtonBase} transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
+                className={`group ${tabButtonBase} transition-all duration-300 rounded-3xl ease-out hover:scale-[1.04] hover:-translate-y-0.5 active:scale-[0.98] ${
                   activeTab === "drawing"
                     ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20"
                     : "bg-white text-charcoal border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
